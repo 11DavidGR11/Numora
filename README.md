@@ -2,6 +2,7 @@
   <img src="Numora/www/logo.svg" width="84" alt="">
   <h1>Numora</h1>
   <p><strong>Group comparison, on your own computer.</strong></p>
+  <p><a href="https://doi.org/10.5281/zenodo.24720508"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24720508.svg" alt="DOI 10.5281/zenodo.24720508"></a></p>
 </div>
 
 Numora is a local, bilingual (English and Spanish) Shiny application for
@@ -71,10 +72,18 @@ tests on Linux on demand (*Actions › Pruebas de Numora › Run workflow*).
 
 ## Cite it
 
-See [`CITATION.cff`](CITATION.cff) (GitHub shows it as *Cite this
-repository*). Please state the version as well, together with the seed and
-the exclusion criteria you used: Numora writes them into the methods
-paragraph and the analysis record it exports.
+Numora is archived in Zenodo. Please cite the version you used:
+
+- **Numora 2.0.0:** Garrido Rodríguez, D. (2026). *Numora: adaptive group
+  comparison with estimation and sensitivity analysis* (version 2.0.0)
+  [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24720509
+- **All versions** (always resolves to the latest):
+  https://doi.org/10.5281/zenodo.24720508
+
+GitHub shows the same reference as *Cite this repository*, from
+[`CITATION.cff`](CITATION.cff). State the seed and the exclusion criteria you
+used as well: Numora writes them into the methods paragraph and the analysis
+record it exports.
 
 ## Licence
 

@@ -47,5 +47,13 @@ keywords:
   - reproducible-research
 license: GPL-3.0-or-later
 repository-code: "https://github.com/11DavidGR11/Numora"
+doi: 10.5281/zenodo.24720509
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24720509
+    description: "Numora 2.0.0, archived in Zenodo"
+  - type: doi
+    value: 10.5281/zenodo.24720508
+    description: "All versions of Numora (always resolves to the latest)"
 version: "2.0.0"
 date-released: "2026-10-06"
