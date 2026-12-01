@@ -1,0 +1,81 @@
+"botella","sustrato","día","CH4 acumulado (mL/g SV)"
+"L1","lodo",0,0
+"L1","lodo",1,56.8
+"L1","lodo",2,86.3
+"L1","lodo",3,125.5
+"L1","lodo",5,198.5
+"L1","lodo",7,256.6
+"L1","lodo",10,291.6
+"L1","lodo",14,300.4
+"L1","lodo",21,315.6
+"L1","lodo",28,315.6
+"L2","lodo",0,0
+"L2","lodo",1,20.3
+"L2","lodo",2,48
+"L2","lodo",3,95.1
+"L2","lodo",5,167.9
+"L2","lodo",7,221.5
+"L2","lodo",10,274.8
+"L2","lodo",14,288.1
+"L2","lodo",21,298.5
+"L2","lodo",28,298.5
+"L3","lodo",0,0
+"L3","lodo",1,24.5
+"L3","lodo",2,53.6
+"L3","lodo",3,84.7
+"L3","lodo",5,174.8
+"L3","lodo",7,229.5
+"L3","lodo",10,284.3
+"L3","lodo",14,313.4
+"L3","lodo",21,313.4
+"L3","lodo",28,316.4
+"L4","lodo",0,0
+"L4","lodo",1,30.2
+"L4","lodo",2,57.8
+"L4","lodo",3,96.3
+"L4","lodo",5,170.9
+"L4","lodo",7,239.1
+"L4","lodo",10,270.4
+"L4","lodo",14,294.9
+"L4","lodo",21,299.2
+"L4","lodo",28,299.2
+"G1","lodo + grasa",0,0
+"G1","lodo + grasa",1,8.5
+"G1","lodo + grasa",2,15.1
+"G1","lodo + grasa",3,35.3
+"G1","lodo + grasa",5,84.7
+"G1","lodo + grasa",7,156.4
+"G1","lodo + grasa",10,273.7
+"G1","lodo + grasa",14,365.5
+"G1","lodo + grasa",21,414.1
+"G1","lodo + grasa",28,422.4
+"G2","lodo + grasa",0,0
+"G2","lodo + grasa",1,6.4
+"G2","lodo + grasa",2,18.7
+"G2","lodo + grasa",3,24.6
+"G2","lodo + grasa",5,74.9
+"G2","lodo + grasa",7,149.7
+"G2","lodo + grasa",10,256.8
+"G2","lodo + grasa",14,358.3
+"G2","lodo + grasa",21,431.6
+"G2","lodo + grasa",28,436.8
+"G3","lodo + grasa",0,0
+"G3","lodo + grasa",1,0
+"G3","lodo + grasa",2,17.1
+"G3","lodo + grasa",3,26
+"G3","lodo + grasa",5,83.1
+"G3","lodo + grasa",7,176
+"G3","lodo + grasa",10,292.5
+"G3","lodo + grasa",14,373
+"G3","lodo + grasa",21,409.1
+"G3","lodo + grasa",28,409.1
+"G4","lodo + grasa",0,0
+"G4","lodo + grasa",1,5.8
+"G4","lodo + grasa",2,18.5
+"G4","lodo + grasa",3,29.1
+"G4","lodo + grasa",5,100.3
+"G4","lodo + grasa",7,193.5
+"G4","lodo + grasa",10,302.3
+"G4","lodo + grasa",14,393.4
+"G4","lodo + grasa",21,430.7
+"G4","lodo + grasa",28,439.4

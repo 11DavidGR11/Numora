@@ -1,0 +1,12 @@
+# Line endings are normalised to LF inside the repository and checked out in
+# whatever the platform uses. Without this, the same file committed from Windows
+# and from Linux looks like a rewrite of every line.
+* text=auto
+
+# Everything here is UTF-8 text, accents included, and must stay diffable.
+*.R      text
+*.Rmd    text
+*.md     text
+*.svg    text
+*.cff    text
+LICENSE  text

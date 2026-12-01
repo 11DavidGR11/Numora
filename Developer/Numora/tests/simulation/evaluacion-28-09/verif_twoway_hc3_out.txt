@@ -1,0 +1,15 @@
+2x2, n = 2 por celda, 2000 replicas
+  HC3 no calculable (se usa el clásico): 2 de 2000 
+            A     B   A:B
+hc3     0.094 0.102 0.016
+clasico 0.040 0.047 0.050
+2x2, n = 3 por celda, 2000 replicas
+  HC3 no calculable (se usa el clásico): 0 de 2000 
+            A     B   A:B
+hc3     0.067 0.055 0.016
+clasico 0.047 0.042 0.048
+2x2, n = 10 por celda, 2000 replicas
+  HC3 no calculable (se usa el clásico): 0 de 2000 
+            A     B   A:B
+hc3     0.053 0.048 0.040
+clasico 0.052 0.049 0.054

@@ -1,0 +1,7 @@
+"job","script","reps","cores","minutes","status"
+"engine","validate_engine.R",1000,24,17.31,0
+"a","fase_a/fase_a_app.R",500,24,7.73,0
+"b","fase_b/fase_b_app.R",2000,24,3.87,0
+"c","fase_c/fase_c_app.R",5000,24,2.31,0
+"d","fase_d/fase_d_app.R",5000,24,12.18,0
+"mixto","fase_d/fase_d_mixto_app.R",2000,24,5.75,0

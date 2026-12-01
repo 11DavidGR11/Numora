@@ -1,0 +1,70 @@
+sim_glm.R -- 2026-10-02 06:54:02 -- R version 4.6.1 (2026-06-24 ucrt) 
+
+disp: binomial = rho (0 = binomial pura); poisson = size de la binomial negativa (Inf = Poisson).
+Error Monte Carlo de 0.05: 0.004 ; de 0.95: 0.004 
+
+Error de tipo I global (alfa = 0.05)
+   family k  disp phi_medio global_none global_test global_floor
+ binomial 3  0.00      1.01      0.0517      0.0487       0.0040
+ binomial 4  0.00      1.02      0.0547      0.0533       0.0143
+ binomial 6  0.00      1.02      0.0457      0.0443       0.0167
+ binomial 3  0.05      1.97      0.2177      0.1340       0.0220
+ binomial 4  0.05      1.97      0.2227      0.1217       0.0363
+ binomial 6  0.05      1.97      0.2130      0.0897       0.0400
+ binomial 3  0.20      4.85      0.5470      0.0837       0.0490
+ binomial 4  0.20      4.90      0.5540      0.0493       0.0430
+ binomial 6  0.20      4.91      0.5460      0.0523       0.0517
+  poisson 3   Inf      1.01      0.0510      0.0483       0.0067
+  poisson 4   Inf      1.00      0.0443      0.0413       0.0080
+  poisson 6   Inf      1.00      0.0583      0.0557       0.0223
+  poisson 3 20.00      1.46      0.1443      0.1170       0.0180
+  poisson 4 20.00      1.47      0.1327      0.0973       0.0257
+  poisson 6 20.00      1.47      0.1447      0.1027       0.0440
+  poisson 3  5.00      2.83      0.3843      0.1503       0.0423
+  poisson 4  5.00      2.88      0.3847      0.1070       0.0473
+  poisson 6  5.00      2.90      0.3710      0.0743       0.0553
+
+FWER de los pares (Holm)
+   family k  disp pairs_none pairs_test pairs_floor
+ binomial 3  0.00     0.0390     0.0373      0.0013
+ binomial 4  0.00     0.0433     0.0420      0.0080
+ binomial 6  0.00     0.0343     0.0330      0.0103
+ binomial 3  0.05     0.1873     0.1153      0.0077
+ binomial 4  0.05     0.1923     0.1023      0.0247
+ binomial 6  0.05     0.1913     0.0770      0.0277
+ binomial 3  0.20     0.5117     0.0643      0.0207
+ binomial 4  0.20     0.5207     0.0273      0.0200
+ binomial 6  0.20     0.5217     0.0320      0.0310
+  poisson 3   Inf     0.0390     0.0373      0.0007
+  poisson 4   Inf     0.0353     0.0337      0.0027
+  poisson 6   Inf     0.0463     0.0437      0.0140
+  poisson 3 20.00     0.1193     0.0963      0.0063
+  poisson 4 20.00     0.1077     0.0783      0.0117
+  poisson 6 20.00     0.1303     0.0920      0.0323
+  poisson 3  5.00     0.3447     0.1347      0.0173
+  poisson 4  5.00     0.3477     0.0903      0.0293
+  poisson 6  5.00     0.3480     0.0557      0.0350
+
+Cobertura del IC 95 % de la razón Control-B
+   family k  disp cob_none cob_test cob_floor
+ binomial 3  0.00   0.9597   0.9617    0.9907
+ binomial 4  0.00   0.9483   0.9507    0.9820
+ binomial 6  0.00   0.9497   0.9530    0.9727
+ binomial 3  0.05   0.8467   0.9043    0.9753
+ binomial 4  0.05   0.8417   0.9167    0.9653
+ binomial 6  0.05   0.8307   0.9217    0.9523
+ binomial 3  0.20   0.6120   0.9417    0.9640
+ binomial 4  0.20   0.6187   0.9550    0.9603
+ binomial 6  0.20   0.6320   0.9510    0.9517
+  poisson 3   Inf   0.9417   0.9467    0.9910
+  poisson 4   Inf   0.9510   0.9533    0.9840
+  poisson 6   Inf   0.9533   0.9547    0.9773
+  poisson 3 20.00   0.8740   0.9057    0.9747
+  poisson 4 20.00   0.8667   0.9143    0.9647
+  poisson 6 20.00   0.8770   0.9243    0.9530
+  poisson 3  5.00   0.7103   0.9150    0.9600
+  poisson 4  5.00   0.7077   0.9280    0.9530
+  poisson 6  5.00   0.6933   0.9430    0.9483
+
+Máximos del error global: none = 0.554 ; test = 0.1503 ; floor = 0.0553 
+Mínimos de cobertura: none = 0.612 ; test = 0.9043 ; floor = 0.9483 

@@ -1,0 +1,46 @@
+R R version 4.6.1 (2026-06-24 ucrt)  car 3.1.5 
+
+== columnas global ==
+ [1] "Parameter"       "k"               "N"               "n_min"           "n_max"           "Balanced"        "Imbalance"       "Size_tier"      
+ [9] "Estimand"        "Test"            "Statistic"       "df1"             "df2"             "P_value"         "Contrast"        "Est_type"       
+[17] "Estimate"        "CI_low"          "CI_high"         "Conf_level"      "Effect_size"     "ES_low"          "ES_high"         "ES_type"        
+[25] "ES_magnitude"    "Shapiro_p"       "Shapiro_status"  "Levene_p"        "Var_ratio"       "Max_skew"        "N_extreme"       "Influence"      
+[33] "Sens_flag"       "Robust_test"     "Robust_est"      "Robust_low"      "Robust_high"     "Robust_p"        "P_perm"          "Perm_stat"      
+[41] "N_perm"          "Perm_exact"      "P_perm_min"      "Family"          "P_adj"           "P_adjust_method" "Family_size"    
+         Test Statistic df1      df2    P_value Effect_size     ES_low   ES_high      ES_type
+1 welch_anova  7.310407   2 8.246921 0.01491387   0.4121645 0.02583431 0.6910448 omega2_welch
+
+oneway.test: F = 7.310407  df = 2 8.246921  p = 0.01491387 
+omega2 a mano = 0.4121645  IC = 0.02583431 0.6910448 
+
+== posthoc app ==
+  Contrast  Estimate     CI_low  CI_high P_adjusted Effect_size     ES_low  ES_high       Method
+1    b − a 1.5200821 -1.1606949 4.200859  0.3032236   0.8023435 -0.2779272 1.844925 Games-Howell
+2    c − a 2.1885854  0.4919349 3.885236  0.0176099   2.1364063  0.5150970 3.686368 Games-Howell
+3    c − b 0.6685033 -1.8763095 3.213316  0.7304801   0.3694719 -0.5992418 1.313544 Games-Howell
+
+== Games-Howell a mano ==
+  pair       est         lo       hi      p_gh p_welch_unadj     d_raw   J_welch  J_pooled
+1  a-b 1.5200821 -1.1606949 4.200859 0.3032236   0.148760036 0.8752058 0.9167483 0.9230769
+2  a-c 2.1885854  0.4919349 3.885236 0.0176099   0.007507504 2.4596586 0.8685784 0.9142857
+3  b-c 0.6685033 -1.8763095 3.213316 0.7304801   0.464971792 0.4153121 0.8896246 0.9302326
+
+Welch t app: stat = 1.575032  p = 0.14876  est = 1.520082  CI = -0.6538847 3.694049 
+t.test       : stat = 1.575032  p = 0.14876  est = 1.520082  CI = -0.6538847 3.694049 
+
+KW app: H = 6.142857  p = 0.04635489  eps2 = 0.3613445  IC = NA NA 
+kruskal.test: H = 6.142857  p = 0.04635489  H/(N-1) = 0.3613445  E[eps2|H0]~(k-1)/(N-1) = 0.1176471 
+posthoc rank:
+  Contrast Estimate      CI_low  CI_high P_adjusted Effect_size    ES_low   ES_high
+1    b − a 0.945470 -1.74957225 5.400045 0.40404040   0.7428571 0.4053175 0.9186788
+2    c − a 2.423544  0.01654932 3.984094 0.02597403   0.9666667 0.6212191 0.9976878
+3    c − b 1.225274 -2.80038524 2.854223 0.40404040   0.6666667 0.3561150 0.8727907
+MW exacto + Holm a mano: 0.4040404 0.02597403 0.4040404 
+
+Yuen app: stat = 1.249461  p = 0.2589387 
+        t        df         p 
+1.2494608 5.8789429 0.2589387 
+
+Shapiro residuos a mano p = 0.3323492 
+Brown-Forsythe a mano p = 0.08019096 
+NULL

@@ -1,0 +1,102 @@
+Numora 2.0.0 -- simulation study, 1000 replicates per scenario
+
+  S01 done (normal, equal variances, 10 + 10, null)
+  S02 done (normal, equal variances, 10 + 10, shift 1)
+  S03 done (normal, SD 1 vs 3, 20 + 20, null)
+  S04 done (normal, small group with large SD (8 vs 24), null)
+  S05 done (normal, small group with small SD (8 vs 24), null)
+  S06 done (normal, tiny groups 4 + 4, null)
+  S07 done (normal, very small unbalanced 3 + 6, null)
+  S08 done (lognormal, 15 + 15, null)
+  S09 done (lognormal, 15 + 15, shift 1)
+  S10 done (t (3 df), 20 + 20, null)
+  S11 done (t (3 df), 20 + 20, shift 1)
+  S12 done (10% contaminated normal, 20 + 20, shift 0.8)
+  S13 done (normal, k = 3, n 6/12/18 with SD 3/2/1, null)
+  S14 done (normal, k = 3, 15 each, shifts 0/0.5/1)
+  S15 done (exponential, k = 4, 10 each, null)
+  S16 done (normal, k = 3, 3 each, mean 10, SD 1, null)
+  S17 done (normal, k = 3, 3 each, means 10/11/12, SD 1)
+  S18 done (normal, k = 3, 3 each, means 10/11/9 (ratios on the margin), SD 0.5)
+  S19 done (normal, k = 3, 3 each, mean 10, SD 1/2/3, null)
+  S20 done (normal, k = 3, 3 each, mean 10, SD 0.3, null)
+
+ Sc  Truth  Estimand Test          Reject Cover Bias   FWER  SimCov Pooled Flag                 
+ S01 null   mean     welch_t       0.047  0.953 0.020               0.048                       
+ S01 null   trimmed  yuen          0.050  0.950 0.011               0.048                       
+ S01 null   rank     mann_whitney  0.040  0.960 0.014               0.048                       
+ S02 effect mean     welch_t       0.547  0.951 -0.000              0.555                       
+ S02 effect trimmed  yuen          0.470  0.955 -0.001              0.555                       
+ S02 effect rank     mann_whitney  0.530  0.955 -0.001              0.555                       
+ S03 null   mean     welch_t       0.046  0.954 0.035               0.049                       
+ S03 null   trimmed  yuen          0.042  0.958 0.029               0.049                       
+ S03 null   rank     mann_whitney  0.057  0.943 0.021               0.049                       
+ S04 null   mean     welch_t       0.036  0.964 -0.012              0.192                       
+ S04 null   trimmed  yuen          0.048  0.952 -0.013              0.192                       
+ S04 null   rank     mann_whitney  0.096  0.904 -0.009              0.192  type I coverage      
+ S05 null   mean     welch_t       0.053  0.947 0.009               0.007                       
+ S05 null   trimmed  yuen          0.044  0.956 0.009               0.007                       
+ S05 null   rank     mann_whitney  0.014  0.986 0.005               0.007  type I coverage      
+ S06 null   mean     welch_t       0.034  0.966 0.001               0.045                       
+ S06 null   trimmed  yuen          0.034  0.966 0.001               0.045                       
+ S06 null   rank     mann_whitney  0.021  0.979 -0.005              0.045  type I coverage      
+ S07 null   mean     welch_t       0.043  0.957 0.013               0.043                       
+ S07 null   trimmed  yuen          0.042  0.958 0.023               0.043                       
+ S07 null   rank     mann_whitney  0.040  0.960 0.020               0.043                       
+ S08 null   mean     welch_t       0.038  0.962 0.015               0.043                       
+ S08 null   trimmed  yuen          0.042  0.958 0.018               0.043                       
+ S08 null   rank     mann_whitney  0.046  0.954 0.013               0.043                       
+ S09 effect mean     welch_t       0.388  0.973 0.030               0.403                       
+ S09 effect trimmed  yuen          0.582  0.970 -0.000              0.403                       
+ S09 effect rank     mann_whitney  0.699  0.955 -0.000              0.403                       
+ S10 null   mean     welch_t       0.050  0.950 0.018               0.050                       
+ S10 null   trimmed  yuen          0.054  0.946 0.002               0.050                       
+ S10 null   rank     mann_whitney  0.050  0.950 -0.002              0.050                       
+ S11 effect mean     welch_t       0.505  0.958 0.004               0.509                       
+ S11 effect trimmed  yuen          0.685  0.943 -0.003              0.509                       
+ S11 effect rank     mann_whitney  0.670  0.952 0.000               0.509                       
+ S12 effect mean     welch_t       0.320  0.960 -0.006              0.327                       
+ S12 effect trimmed  yuen          0.498  0.955 -0.017              0.327                       
+ S12 effect rank     mann_whitney  0.512  0.950 -0.015              0.327                       
+ S13 null   mean     welch_anova   0.056               0.057 0.943  0.162                       
+ S13 null   trimmed  trimmed_anova 0.077               0.075 0.925  0.162  type I               
+ S13 null   rank     kruskal       0.101               0.087 0.913  0.162  type I FWER sim. cov.
+ S14 effect mean     welch_anova   0.634                     0.945  0.660                       
+ S14 effect trimmed  trimmed_anova 0.554                     0.960  0.660                       
+ S14 effect rank     kruskal       0.622                     0.957  0.660                       
+ S15 null   mean     welch_anova   0.059               0.029 0.971  0.050                       
+ S15 null   trimmed  trimmed_anova 0.044               0.025 0.975  0.050                       
+ S15 null   rank     kruskal       0.047               0.036 0.964  0.050                       
+ S16 null   mean     welch_anova   0.031               0.034 0.966  0.046                       
+ S16 null   trimmed  trimmed_anova 0.031               0.022 0.978  0.046                       
+ S16 null   rank     kruskal       0.012               0.000        0.046  type I               
+ S17 effect mean     welch_anova   0.254                     0.949  0.377                       
+ S17 effect trimmed  trimmed_anova 0.254                     0.969  0.377                       
+ S17 effect rank     kruskal       0.112                            0.377                       
+ S18 effect mean     welch_anova   0.749                     0.963  0.913                       
+ S18 effect trimmed  trimmed_anova 0.749                     0.973  0.913                       
+ S18 effect rank     kruskal       0.537                            0.913                       
+ S19 null   mean     welch_anova   0.048               0.048 0.952  0.067                       
+ S19 null   trimmed  trimmed_anova 0.048               0.031 0.969  0.067                       
+ S19 null   rank     kruskal       0.023               0.000        0.067  type I               
+ S20 null   mean     welch_anova   0.034               0.038 0.962  0.054                       
+ S20 null   trimmed  trimmed_anova 0.034               0.029 0.971  0.054                       
+ S20 null   rank     kruskal       0.011               0.000        0.054  type I               
+
+Reject: type I error (null) or power (effect). Cover: coverage of the 95% CI (k = 2).
+FWER / SimCov: familywise error and simultaneous coverage of the pairwise comparisons (k > 2).
+
+Against the control (mean estimand, Welch t + Holm, margin +/-10%):
+ Scenario Truth  Ctrl_reject Ctrl_simcov Pct_cov Pct_bias Tost_equiv Perm_reject
+ S16      null   0.024       0.976       0.978   0.328    0.013      0.043      
+ S17      effect 0.222       0.967       0.967   -0.019   0.004      0.275      
+ S18      effect 0.338       0.974       0.977   -0.205   0.029      0.802      
+ S19      null   0.038       0.962       0.960   0.236    0.001      0.074      
+ S20      null   0.028       0.972       0.973   0.101    0.759      0.049      
+Ctrl_reject: familywise error (null) or at least one rejection (effect). Ctrl_simcov / Pct_cov:
+simultaneous coverage of the differences and of the percentage changes. Tost_equiv: equivalence
+declared for at least one treatment. Perm_reject: exact permutation test (1680 allocations).
+
+8 of 60 rows flagged. Elapsed: 15.1 min.
+Pooled: Student's t (k = 2) or the classical ANOVA (k > 2), which the engine no longer uses.
+Results written to Developer/Numora/tests/simulation/results/validate_engine_1000reps.csv 

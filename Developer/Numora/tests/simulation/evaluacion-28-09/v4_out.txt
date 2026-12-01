@@ -1,0 +1,47 @@
+== app ==
+   Term Df Df_res F_value   P_value Test_type F_classical P_classical Partial_eta2 PE2_low PE2_high
+1     A  1     14 4.24316 0.0585057       hc3    3.716814   0.0744015    0.2097902       0 0.497675
+2     B  2     14 1.75240 0.2093128       hc3    0.728648   0.4999905    0.0942788       0 0.335307
+3 A × B  2     14 3.75138 0.0495949       hc3    3.684160   0.0518207    0.3448245       0 0.569648
+
+tipo II a mano: F_A = 3.71681  F_B = 0.728648  F_AB = 3.68416 
+eta2 parcial a mano: 0.20979 0.0942788 0.344825 
+tipo III (contr.sum, drop1):
+Single term deletions
+
+Model:
+y ~ A * B
+       Df Sum of Sq   RSS    AIC F value Pr(>F)  
+<none>              18.82 10.782                 
+A       1     4.500 23.32 13.070   3.348 0.0887 .
+B       2     1.920 20.74  8.726   0.714 0.5065  
+A:B     2     9.904 28.72 15.239   3.684 0.0518 .
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+HC3 a mano, interacción: F = 3.75138  p = 0.0495949 
+Coefficient covariances computed by hccm()
+Analysis of Deviance Table (Type II tests)
+
+Response: y
+          Df     F Pr(>F)  
+A          1 4.243 0.0585 .
+B          2 1.752 0.2093  
+A:B        2 3.751 0.0496 *
+Residuals 14               
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+contrastes app (primeras filas):
+    Family     At Contrast  Estimate       SE      df   P_value   CI_low CI_high     P_adj Family_size
+1 simple_A B = b1  a2 − a1 -0.249680 0.789460 5.67796 0.7631018 -2.89800 2.39864 1.0000000           3
+2 simple_A B = b2  a2 − a1  2.926900 0.736045 4.25838 0.0145469  0.11259 5.74121 0.0436407           3
+3 simple_A B = b3  a2 − a1  0.285143 0.723891 2.99749 0.7200009 -3.23304 3.80333 1.0000000           3
+4 simple_B A = a1  b2 − b1 -0.885063 0.757361 4.51917 0.3004852 -4.27259 2.50246 1.0000000           6
+a mano a2-a1 | b1: est = -0.24968  se = 0.78946  df = 5.67796  IC Bonf = -2.898 2.39864  p = 0.763102 
+Error en checkForRemoteErrors(val): 
+  one node produced an error: hccm estimator is singular with rank 3.
+It is inconsistent as an estimate of the covariance matrix
+of the regression coefficients, which has rank 4.
+This is caused by ill-conditioning of the model matrix.
+Calls: parLapply ... clusterApply -> staticClusterApply -> checkForRemoteErrors
+Ejecución interrumpida

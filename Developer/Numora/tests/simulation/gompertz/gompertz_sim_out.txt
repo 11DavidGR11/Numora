@@ -1,0 +1,41 @@
+Gompertz: P, Rm y lambda, antes (cada uno a alfa) y ahora (Holm sobre los tres)
+Réplicas por escenario: 1000  núcleos: 6  minutos: 4.1 
+Error de Monte Carlo cerca de 0,05: 0.0069 
+
+H0 
+ id k   cv noise antes ahora antes_P antes_Rm antes_lambda
+ H0 3 0.05     3 0.102 0.020   0.031    0.036        0.041
+ H0 4 0.05     3 0.101 0.032   0.039    0.029        0.037
+ H0 6 0.05     3 0.123 0.038   0.042    0.053        0.034
+ H0 3 0.15     3 0.104 0.033   0.030    0.038        0.040
+ H0 4 0.15     3 0.100 0.025   0.034    0.031        0.035
+ H0 6 0.15     3 0.156 0.046   0.044    0.062        0.052
+ H0 3 0.05    10 0.121 0.037   0.050    0.043        0.035
+ H0 4 0.05    10 0.110 0.031   0.035    0.046        0.041
+ H0 6 0.05    10 0.124 0.049   0.045    0.053        0.045
+ H0 3 0.15    10 0.111 0.030   0.044    0.030        0.042
+ H0 4 0.15    10 0.112 0.035   0.037    0.043        0.041
+ H0 6 0.15    10 0.138 0.047   0.044    0.046        0.055
+
+DP 
+ id k   cv noise pot_antes pot_ahora nulos_antes nulos_ahora
+ DP 3 0.15    10     0.210     0.078       0.060       0.019
+ DP 4 0.15    10     0.362     0.178       0.092       0.031
+ DP 6 0.15    10     0.600     0.365       0.091       0.023
+
+DR 
+ id k   cv noise potRm_antes potRm_ahora potL_antes potL_ahora nuloP_antes
+ DR 3 0.15    10      0.2963      0.1471     0.8498     0.5506       0.043
+ DR 4 0.15    10      0.5430      0.3700     0.9920     0.9010       0.027
+ DR 6 0.15    10      0.8068      0.6797     1.0000     1.0000       0.038
+ nuloP_ahora
+       0.021
+       0.020
+       0.031
+
+INH 
+  id k   cv noise pot_antes pot_ahora nulos_antes nulos_ahora
+ INH 3 0.15    10     0.000         0       0.059       0.018
+ INH 4 0.15    10     0.000         0       0.089       0.029
+ INH 6 0.15    10     0.003         0       0.090       0.025
+

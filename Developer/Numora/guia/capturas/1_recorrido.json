@@ -1,0 +1,116 @@
+{
+ "url": "http://127.0.0.1:7842/",
+ "w": 1440,
+ "h": 900,
+ "out": "{{GUIA}}/img",
+ "firstWait": 9000,
+ "steps": [
+  {
+   "js": "window.scrollTo(0, 0); return /Empezar el análisis/.test(document.body.innerText) ? 'introducción' : 'sin la introducción'"
+  },
+  {
+   "name": "01_intro"
+  },
+  {
+   "js": "const b = [...document.querySelectorAll('button')].find(b => /Empezar el análisis/.test(b.innerText)); if (!b) return 'sin botón «Empezar el análisis»'; b.click(); return 'datos';",
+   "wait": 3000
+  },
+  {
+   "js": "const espera = ms => new Promise(r => setTimeout(r, ms)); const side = document.querySelector('.bslib-sidebar-layout.sidebar-collapsed .collapse-toggle'); if (side) { side.click(); await espera(800); } for (let i = 0; i < 20 && !document.getElementById('data-example'); i++) await espera(500); const s = document.getElementById('data-example'); if (!s) return 'sin selector «Cargar un ejemplo»'; if (s.selectize) s.selectize.setValue('biotracker_bmp.xlsx'); else { s.value = 'biotracker_bmp.xlsx'; s.dispatchEvent(new Event('change', {bubbles: true})); } await espera(1000); const b = document.getElementById('data-example_open'); if (!b || !/Abrir el ejemplo/.test(b.innerText)) return 'sin botón «Abrir el ejemplo»'; b.click(); return 'ejemplo BMP (Excel para Numora)';",
+   "wait": 8000
+  },
+  {
+   "w": 1440,
+   "h": 1120,
+   "js": "const re = /(?:(?<![A-Za-z])[A-Za-z]:[\\\\/]|\\/(?:tmp|home|Users|var|private|opt|root)\\/)[^\\s\"'<>|]*/g; let n = 0; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const t = w.currentNode; const v = t.nodeValue.replace(re, () => { n++; return '…'; }); if (v !== t.nodeValue) t.nodeValue = v; } document.querySelectorAll('input, textarea').forEach(e => { const v = e.value.replace(re, () => { n++; return '…'; }); if (v !== e.value) e.value = v; }); window.scrollTo(0, 0); return /Origen: Excel para Numora/.test(document.body.innerText) ? 'Excel abierto; rutas ocultas: ' + n : 'sin «Origen: Excel para Numora de BioTracker»'",
+   "wait": 800
+  },
+  {
+   "name": "02_datos"
+  },
+  {
+   "w": 1440,
+   "h": 900,
+   "js": "window.scrollTo(0, document.body.scrollHeight); const b = document.getElementById('data-go'); if (!b || !/Continuar/.test(b.innerText)) return 'sin botón «Continuar» (data-go)'; b.click(); return 'variables';",
+   "wait": 5000
+  },
+  {
+   "js": "window.scrollTo(0, 0); const t = document.getElementById('vars-body')?.innerText || ''; return /Unidad experimental/.test(t) && /Dise.o detectado/.test(t) ? 'variables listas' : 'sin el paso Variables'",
+   "wait": 600
+  },
+  {
+   "name": "03_variables"
+  },
+  {
+   "js": "window.scrollTo(0, document.body.scrollHeight); const b = document.getElementById('vars-go'); if (!b || !/Continuar/.test(b.innerText)) return 'sin botón «Continuar» (vars-go)'; b.click(); return 'depuración';",
+   "wait": 5000
+  },
+  {
+   "js": "window.scrollTo(0, 0); const b = document.getElementById('filter-apply'); return b && /Aplicar y continuar/.test(b.innerText) ? 'depuración' : 'sin botón «Aplicar y continuar»'",
+   "wait": 600
+  },
+  {
+   "name": "04_depuracion"
+  },
+  {
+   "js": "window.scrollTo(0, document.body.scrollHeight); const b = document.getElementById('filter-apply'); if (!b || !/Aplicar y continuar/.test(b.innerText)) return 'sin botón «Aplicar y continuar» (filter-apply)'; b.click(); return 'análisis';",
+   "wait": 5000
+  },
+  {
+   "js": "window.scrollTo(0, 0); const side = document.querySelector('.tab-pane.active .sidebar'); if (!side) return 'sin panel lateral del análisis'; const h = [...side.querySelectorAll('h5, h6, .h6')].find(e => /Pregunta del análisis/.test(e.innerText)); if (!h) return 'sin «Pregunta del análisis»'; const fin = ['analysis-comparisons', 'analysis-tost'].map(i => document.getElementById(i)).filter(e => e && e.offsetParent).map(e => (e.closest('.form-group, .shiny-input-container') || e).getBoundingClientRect().bottom); if (!fin.length) return 'sin «Qué comparar»'; const s = side.getBoundingClientRect(), a = h.getBoundingClientRect(), alto = Math.max(...fin) - a.top + 30; const d = document.createElement('div'); d.id = 'guia-clip'; d.style.cssText = `position:absolute;pointer-events:none;left:${s.left + scrollX}px;top:${a.top + scrollY - 14}px;width:${s.width}px;height:${alto}px`; document.body.appendChild(d); return 'recorte de la pregunta ' + Math.round(s.width) + ' x ' + Math.round(alto);"
+  },
+  {
+   "name": "05_analisis",
+   "clip": "#guia-clip",
+   "pad": 0
+  },
+  {
+   "js": "document.getElementById('guia-clip')?.remove(); window.scrollTo(0, 0); const b = document.getElementById('analysis-run'); if (!b || !/Analizar/.test(b.innerText)) return 'sin botón «Analizar»'; b.click(); return 'ejecutando'",
+   "wait": 20000
+  },
+  {
+   "js": "const d = [...document.querySelectorAll('#results-body details')].find(e => /Por qué se eligió este análisis/.test(e.querySelector('summary')?.innerText || '')); if (!d) return 'sin tarjetas de resultados'; d.id = 'guia-porque'; d.parentElement.parentElement.id = 'guia-tarjetas'; window.scrollTo(0, 0); return 'tarjetas: ' + d.parentElement.parentElement.children.length;"
+  },
+  {
+   "name": "06_resultados",
+   "clip": "#guia-tarjetas",
+   "pad": 6,
+   "maxh": 1000
+  },
+  {
+   "js": "const d = document.getElementById('guia-porque'); d.open = true; return d.innerText.split('\\n').length + ' líneas'",
+   "wait": 800
+  },
+  {
+   "name": "07_porque",
+   "clip": "#guia-porque",
+   "pad": 10,
+   "maxh": 900
+  },
+  {
+   "js": "window.scrollTo(0, document.body.scrollHeight); const b = document.getElementById('results-go'); if (!b || !/Continuar/.test(b.innerText)) return 'sin botón «Continuar» (results-go)'; b.click(); return 'exportar';",
+   "wait": 5000
+  },
+  {
+   "js": "const re = /(?:(?<![A-Za-z])[A-Za-z]:[\\\\/]|\\/(?:tmp|home|Users|var|private|opt|root)\\/)[^\\s\"'<>|]*/g; let n = 0; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const t = w.currentNode; const v = t.nodeValue.replace(re, () => { n++; return '…'; }); if (v !== t.nodeValue) t.nodeValue = v; } document.querySelectorAll('input, textarea').forEach(e => { const v = e.value.replace(re, () => { n++; return '…'; }); if (v !== e.value) e.value = v; }); window.scrollTo(0, 0); return /Descargar informe/.test(document.body.innerText) ? 'exportar; rutas ocultas: ' + n : 'sin «Descargar informe (HTML)»'",
+   "wait": 600
+  },
+  {
+   "name": "08_exportar"
+  },
+  {
+   "js": "const a = [...document.querySelectorAll('a')].find(a => /Descargar informe/.test(a.innerText)); if (!a) return 'sin «Descargar informe (HTML)»'; const r = await fetch(a.href); if (!r.ok) return 'sin informe (HTTP ' + r.status + ')'; window.__informe = await r.text(); return 'informe: ' + window.__informe.length + ' caracteres';"
+  },
+  {
+   "js": "document.open(); document.write(window.__informe); document.close(); return 'informe abierto'",
+   "wait": 4000
+  },
+  {
+   "js": "const re = /(?:(?<![A-Za-z])[A-Za-z]:[\\\\/]|\\/(?:tmp|home|Users|var|private|opt|root)\\/)[^\\s\"'<>|]*/g; let n = 0; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const t = w.currentNode; const v = t.nodeValue.replace(re, () => { n++; return '…'; }); if (v !== t.nodeValue) t.nodeValue = v; } document.querySelectorAll('input, textarea').forEach(e => { const v = e.value.replace(re, () => { n++; return '…'; }); if (v !== e.value) e.value = v; }); const h = [...document.querySelectorAll('h1, h2')].find(e => /^Resultado principal/.test(e.innerText.trim())); if (!h) return 'sin «Resultado principal» en el informe'; h.scrollIntoView({block: 'start'}); window.scrollBy(0, -20); return 'informe; rutas ocultas: ' + n;",
+   "wait": 800
+  },
+  {
+   "name": "09_informe"
+  }
+ ]
+}

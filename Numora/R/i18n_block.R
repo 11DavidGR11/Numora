@@ -1,0 +1,105 @@
+## ---------------------------------------------------------------------------
+## i18n_block.R -- texts of Numora 2.8.0: a block factor. (UTF-8)
+##
+## Phase B of Developer/Numora/PLAN_AMPLIACION.md (stats_block.R,
+## ui_block.R and their place in the steps 2 to 6). Loaded after i18n.R,
+## which defines the dictionary this file extends.
+## ---------------------------------------------------------------------------
+
+I18N <- c(I18N, list(
+
+  ## --- step 2 -------------------------------------------------------------------------
+  vars_block = c(es = "Bloque (opcional)", en = "Block (optional)"),
+  vars_block_help = c(es = "Una columna que agrupa unidades montadas juntas: el inóculo, la tanda, el día de montaje. No es un factor que quieras comparar: lo que comparten las unidades de un bloque se descuenta del error, y la comparación de tratamientos gana precisión. Cada tratamiento debería estar en cada bloque.",
+      en = "A column that groups units set up together: the inoculum, the batch, the day of setup. It is not a factor you want to compare: what the units of a block share is taken out of the error, and the comparison of treatments gains precision. Each treatment should be in each block."),
+
+  ## --- checks (stats_block.R) ------------------------------------------------------
+  val_block_same_factor = c(es = "El bloque no puede ser la misma columna que el factor.",
+      en = "The block cannot be the same column as the factor."),
+  val_block_with_factor2 = c(es = "Con un bloque ({block}) solo se analiza un factor de tratamiento; quita el segundo factor ({f2}) o el bloque.",
+      en = "With a block ({block}) only one treatment factor is analysed; remove the second factor ({f2}) or the block."),
+  val_block_is_unit = c(es = "{block} es el identificador de la unidad experimental: una unidad no es un bloque. El bloque agrupa varias unidades (las botellas de un mismo inóculo o de una misma tanda).",
+      en = "{block} is the identifier of the experimental unit: a unit is not a block. A block groups several units (the bottles of one inoculum or one batch)."),
+  val_block_one_level = c(es = "{block} tiene un solo nivel: no hay bloques que descontar y se ignora.",
+      en = "{block} has a single level: there are no blocks to take out and it is ignored."),
+  val_block_confounded = c(es = "Cada bloque de {block} tiene un solo tratamiento de {group}: bloque y tratamiento van juntos y no se pueden separar. Quita el bloque o revisa el diseño.",
+      en = "Each block of {block} holds a single treatment of {group}: block and treatment go together and cannot be told apart. Remove the block or check the design."),
+  val_block_single_treatment = c(es = "{levels} ({block}) tiene un solo tratamiento: no aporta a la comparación entre tratamientos.",
+      en = "{levels} ({block}) holds a single treatment: it adds nothing to the comparison of treatments."),
+  val_block_incomplete = c(es = "Algún tratamiento de {group} falta en algún bloque de {block} (bloques incompletos). Se analiza igual, pero los tratamientos que no comparten bloque se comparan con menos precisión.",
+      en = "Some treatment of {group} is missing from some block of {block} (incomplete blocks). It is analysed all the same, but treatments that share no block are compared with less precision.")
+))
+I18N <- c(I18N, list(
+
+  ## --- analysis, cards and tables (stats_block.R, ui_block.R) --------------------------
+  an_block = c(es = "Tratamientos por bloques", en = "Treatments in blocks"),
+  bk_an_note = c(es = "Con bloque, los tratamientos se comparan dentro de cada bloque (modelo aditivo con errores robustos HC2). Se aplican la familia de cada variable, «Todos los pares» o «Cada tratamiento frente al control», la referencia y el nivel α. El estimando, las permutaciones y el análisis de dos factores no se aplican.",
+      en = "With a block, the treatments are compared within each block (additive model with HC2 robust errors). The family of each variable, «Every pair» or «Each treatment against the control», the reference and the α level apply. The estimand, the permutations and the two-factor analysis do not."),
+  bk_badge = c(es = "Ajustado por {block}", en = "Adjusted for {block}"),
+  bk_badge_tip = c(es = "Los tratamientos se comparan dentro de cada bloque: lo que comparten las unidades de un mismo bloque (el inóculo, la tanda) no cuenta como error.",
+      en = "The treatments are compared within each block: what the units of one block share (the inoculum, the batch) does not count as error."),
+  bk_sig_tip_yes = c(es = "En al menos un par de tratamientos, la diferencia dentro de los bloques es mayor de lo que explica el azar (p corregido < {alpha}).",
+      en = "In at least one pair of treatments, the difference within blocks is larger than chance explains (adjusted p < {alpha})."),
+  bk_sig_tip_no = c(es = "Ninguna diferencia entre tratamientos supera lo que explica el azar dentro de los bloques (p corregido ≥ {alpha}). No demuestra que sean iguales.",
+      en = "No difference between treatments exceeds what chance explains within blocks (adjusted p ≥ {alpha}). It does not show that they are equal."),
+  bk_method_short = c(es = "modelo aditivo con bloque, errores HC2", en = "additive model with block, HC2 errors"),
+  bk_pct = c(es = "% de la referencia", en = "% of the reference"),
+  bk_reason_no_fit = c(es = "Sin p: el modelo con bloque no tiene grados de libertad para estimar el error (muy pocas unidades para tantos bloques y tratamientos).",
+      en = "No p-value: the model with block has no degrees of freedom to estimate the error (too few units for so many blocks and treatments)."),
+  bk_n = c(es = "Unidades", en = "Units"),
+  bk_n_value = c(es = "{n} ({ntrt} tratamientos × {nblk} bloques; al menos {ncell} por celda)",
+      en = "{n} ({ntrt} treatments × {nblk} blocks; at least {ncell} per cell)"),
+  bk_spread = c(es = "Variación entre bloques y residual (DE)", en = "Variation between blocks and residual (SD)"),
+  bk_spread_value = c(es = "{block} entre bloques; {resid} dentro", en = "{block} between blocks; {resid} within"),
+  bk_interaction = c(es = "¿Cambia el efecto entre bloques? (p)", en = "Does the effect change between blocks? (p)"),
+  bk_interp_yes = c(es = "Comparando dentro de cada bloque, al menos un tratamiento difiere de otro más de lo que explica el azar.",
+      en = "Comparing within each block, at least one treatment differs from another more than chance explains."),
+  bk_interp_no = c(es = "Comparando dentro de cada bloque, las diferencias entre tratamientos no superan lo que explica el azar.",
+      en = "Comparing within each block, the differences between treatments do not exceed what chance explains."),
+  bk_naive_title = c(es = "Sin tener en cuenta el bloque", en = "Ignoring the block"),
+  bk_naive_help = c(es = "Lo que daría una t de Welch mezclando los bloques. Si los bloques difieren, el intervalo sale más ancho: esa diferencia entre bloques queda como error.",
+      en = "What a Welch t-test pooling the blocks would give. When the blocks differ, the interval comes out wider: the difference between blocks stays as error."),
+  bk_why_block = c(es = "Las unidades se montaron en bloques ({block}): lo que comparten las de un mismo bloque se descuenta antes de comparar tratamientos.",
+      en = "The units were set up in blocks ({block}): what the units of one block share is taken out before comparing treatments."),
+  bk_why_model = c(es = "Modelo aditivo tratamiento + bloque con errores estándar robustos HC2 y los grados de libertad de Bell-McCaffrey, que no suponen que todos los tratamientos y bloques varíen igual; en la simulación de validación de Numora el error de familia de los pares no pasó de 0,056.",
+      en = "Additive model treatment + block with HC2 robust standard errors and the Bell-McCaffrey degrees of freedom, which do not assume that every treatment and block varies equally; in Numora's validation simulation the familywise error of the pairs did not exceed 0.056."),
+  bk_why_holm = c(es = "Los p se corrigen dentro de la familia de la variable, y los intervalos van al nivel correspondiente.",
+      en = "The p-values are corrected within the family of the variable, and the intervals are at the matching level."),
+  bk_tab_desc = c(es = "Tratamientos", en = "Treatments"),
+  bk_tab_desc_help = c(es = "Cada tratamiento: unidades, media, DE y en cuántos bloques está.",
+      en = "Each treatment: units, mean, SD and how many blocks it is in."),
+  bk_tab_contrasts = c(es = "Contrastes", en = "Contrasts"),
+  bk_tab_contrasts_help = c(es = "Cada diferencia entre tratamientos ajustada por el bloque, con su intervalo y su p, y al lado lo que daría sin tener en cuenta el bloque (solo para comparar).",
+      en = "Each difference between treatments adjusted for the block, with its interval and its p-value, and beside it what ignoring the block would give (for comparison only)."),
+  bk_tab_model = c(es = "Modelo", en = "Model"),
+  bk_tab_model_help = c(es = "Cuánto difieren los bloques entre sí (DE entre bloques) y cuánta variación queda dentro (DE residual). Con réplicas en cada celda, se comprueba si el efecto del tratamiento cambia de un bloque a otro.",
+      en = "How much the blocks differ from each other (SD between blocks) and how much variation is left within (residual SD). With replicates in every cell, whether the effect of the treatment changes from block to block is checked."),
+  bk_tbl_blocks = c(es = "Bloques", en = "Blocks"),
+  bk_tbl_min_cell = c(es = "Unidades en la celda más pequeña", en = "Units in the smallest cell"),
+  bk_tbl_block_sd = c(es = "DE entre bloques", en = "SD between blocks"),
+  bk_tbl_resid_sd = c(es = "DE residual", en = "Residual SD"),
+  bk_status_ok = c(es = "Ajustado", en = "Fitted"),
+  bk_status_no_fit = c(es = "Sin grados de libertad", en = "No degrees of freedom"),
+  bk_plot_caption = c(es = "Cada punto es una unidad; cada línea une las medias de un bloque.\nLíneas paralelas: el efecto es el mismo en cada bloque.",
+      en = "Each point is a unit; each line joins the means of one block.\nParallel lines: the effect is the same in every block."),
+  bk_rep_title = c(es = "Tratamientos por bloques", en = "Treatments in blocks"),
+  bk_rep_lead = c(es = "Los tratamientos se compararon dentro de cada bloque: lo que comparten las unidades de un mismo bloque no cuenta como error.",
+      en = "The treatments were compared within each block: what the units of one block share does not count as error."),
+  src_block_model = c(es = "Comparación por bloques con errores robustos (HC2, Bell-McCaffrey)", en = "Blocked comparison with robust errors (HC2, Bell-McCaffrey)"),
+  val_block_no_fit = c(es = "{var}: el modelo con bloque no tiene grados de libertad para estimar el error; sin p.",
+      en = "{var}: the model with block has no degrees of freedom to estimate the error; no p-value."),
+  val_block_one_per_cell = c(es = "{var}: una sola unidad por tratamiento y bloque. Se analiza, pero con errores robustos y tan pocos grados de libertad el resultado detecta poco; con 2 o 3 unidades por celda gana mucho.",
+      en = "{var}: a single unit per treatment and block. It is analysed, but with robust errors and so few degrees of freedom the result detects little; 2 or 3 units per cell gain a lot."),
+  val_block_interaction = c(es = "{var}: el efecto del tratamiento parece cambiar de un bloque a otro (p = {p}). La diferencia media entre tratamientos resume bloques que no responden igual; mira el gráfico.",
+      en = "{var}: the effect of the treatment seems to change from block to block (p = {p}). The mean difference between treatments summarises blocks that do not respond alike; look at the figure."),
+
+  ## --- methods paragraph ----------------------------------------------------------------
+  bk_meth_model = c(es = "Las unidades se montaron en bloques ({block}). Los niveles de {group} se compararon con un modelo lineal aditivo tratamiento + bloque, con errores estándar robustos a la heterocedasticidad HC2 y t con los grados de libertad de Bell-McCaffrey de cada contraste (Bell y McCaffrey, 2002; Imbens y Kolesár, 2016); en una simulación de validación (2 a 6 bloques, 1 a 3 unidades por celda, efectos de bloque de 0 a 3 DE y un tratamiento o un bloque tres veces más variable) el error de familia de los pares con Holm no superó 0,056.",
+      en = "The units were set up in blocks ({block}). The levels of {group} were compared with an additive linear model treatment + block, with HC2 heteroscedasticity-consistent standard errors and t with the Bell-McCaffrey degrees of freedom of each contrast (Bell & McCaffrey, 2002; Imbens & Kolesár, 2016); in a validation simulation (2 to 6 blocks, 1 to 3 units per cell, block effects of 0 to 3 SD and one treatment or one block three times as variable) the familywise error of the pairs with Holm did not exceed 0.056."),
+  bk_meth_pairs = c(es = "Se compararon todos los pares de tratamientos.", en = "Every pair of treatments was compared."),
+  bk_meth_control = c(es = "Cada tratamiento se comparó con la referencia ({ref}).", en = "Each treatment was compared with the reference ({ref})."),
+  bk_meth_interaction = c(es = "Con réplicas en cada celda, se comprobó con una prueba F si el efecto del tratamiento cambiaba entre bloques (solo como información).",
+      en = "With replicates in every cell, an F test checked whether the effect of the treatment changed between blocks (for information only)."),
+  bk_meth_naive = c(es = "Como referencia, se indica también lo que daría una t de Welch sin tener en cuenta el bloque.",
+      en = "For reference, what a Welch t-test ignoring the block would give is also reported.")
+))

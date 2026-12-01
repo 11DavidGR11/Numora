@@ -1,0 +1,23 @@
+Tanda 2b - ANCOVA (ancova_analysis), datos normales, alfa = 0,05
+4000 réplicas por escenario; de 0,043 a 0,057 es compatible con 0,05.
+F: F de tipo II del grupo (la de la app); F_hc3: la misma con HC3;
+FWER: alguna comparación por pares con p de Holm < 0,05 (sin efecto) o
+potencia de alguna (escenarios pot); cobertura: todos los IC de la familia
+contienen la diferencia verdadera (nivel de Bonferroni, >= 0,95 esperado);
+paralelas: rechazo de la prueba de pendientes paralelas (son paralelas).
+
+Escenario                                   F  F_hc3   FWER  cobert. paralelas
+n4 iguales                              0.050  0.039  0.038    0.962     0.049
+n6 iguales                              0.049  0.043  0.040    0.960     0.052
+n10 iguales                             0.047  0.039  0.038    0.962     0.049
+n6 covariable desequilibrada (1 DE)     0.051  0.043  0.043    0.957     0.044
+n4-6-10 iguales                         0.050  0.053  0.039    0.961     0.049
+n6 DE3 en un grupo                      0.071  0.042  0.059    0.941     0.085
+n4-6-10 DE3 en el de 4                  0.179  0.072  0.167    0.833     0.222
+n4-6-10 DE3 en el de 10                 0.026  0.041  0.018    0.982     0.019
+n6 dos covariables                      0.051  0.036  0.043    0.957     0.041
+n6 dos factores 3x2                     0.051  0.096  0.044    0.956     0.051
+pot n6 efecto 1 DE                      0.324  0.269  0.289    0.960     0.053
+pot n10 efecto 1 DE                     0.560  0.510  0.524    0.954     0.047
+
+Tiempo: 1.6 min

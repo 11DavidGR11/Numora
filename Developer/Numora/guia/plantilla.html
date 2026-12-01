@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numora · Primeros pasos</title>
+<style>
+  :root {
+    --acc: #1d4ed8; --acc-2: #3b82f6; --acc-bg: #eff6ff; --navy: #0f172a; --ink: #1e293b;
+    --muted: #64748b; --line: #e2e8f0; --card: #ffffff; --bg: #f1f5f9;
+    --green: #16a34a; --blue: #2563eb; --purple: #7c3aed; --orange: #ea580c; --pink: #db2777; --amber: #d97706; --red: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  a { color: var(--acc); }
+  .hero { background: radial-gradient(1200px 400px at 80% -100px, #1e3a8a 0%, transparent 70%), var(--navy); color: #fff; padding: 44px 16px 64px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 56px; height: 56px; }
+  .brand h1 { margin: 0; font-size: 2.3rem; letter-spacing: -.01em; line-height: 1.1; }
+  .brand small { display: block; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: #93c5fd; font-weight: 600; }
+  .lead { max-width: 780px; font-size: 1.12rem; color: #cbd5e1; margin: 18px 0 0; }
+  .lead b { color: #fff; }
+  .path { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .path a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; text-decoration: none;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: #e2e8f0; font-weight: 600; font-size: .92rem; }
+  .path a:hover { background: rgba(255,255,255,.16); }
+  .path b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: .8rem; color: #fff; }
+  main.wrap { margin-top: -34px; padding: 0 16px 40px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 30px -18px rgba(15,23,42,.35);
+    padding: 26px 28px; margin: 0 0 22px; scroll-margin-top: 16px; }
+  .step-h { display: flex; align-items: center; gap: 14px; margin: 0 0 6px; }
+  .num { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1.25rem; }
+  .step h2 { margin: 0; font-size: 1.45rem; color: var(--navy); line-height: 1.2; }
+  .step h2 span { display: block; font-size: .92rem; font-weight: 500; color: var(--muted); margin-top: 2px; }
+  .step h3 { margin: 22px 0 8px; font-size: 1.08rem; color: var(--navy); }
+  .cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 26px; align-items: start; margin-top: 14px; }
+  .cols.rev { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .do { margin: 0; padding: 0; list-style: none; counter-reset: d; }
+  .do li { position: relative; padding: 0 0 12px 36px; }
+  .do li::before { counter-increment: d; content: counter(d); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--acc-bg); color: var(--acc); border: 1px solid #bfdbfe; font-weight: 700; font-size: .78rem; display: grid; place-items: center; }
+  .btn { display: inline-block; padding: 1px 9px; border-radius: 7px; font-weight: 600; font-size: .9em; white-space: nowrap;
+    background: #fff; border: 1px solid #94a3b8; color: var(--navy); }
+  .btn.pri { background: var(--acc); border-color: var(--acc); color: #fff; }
+  kbd { font: 600 .85em ui-monospace, Consolas, monospace; background: #f8fafc; border: 1px solid #cbd5e1; border-bottom-width: 2px; border-radius: 6px; padding: 0 6px; }
+  code { font: .88em ui-monospace, Consolas, monospace; background: #f1f5f9; border: 1px solid var(--line); border-radius: 5px; padding: 0 4px; overflow-wrap: anywhere; }
+  .tip { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0 0; padding: 10px 12px; border-radius: 12px; background: #fffbeb; border: 1px solid #fde68a; font-size: .93rem; }
+  .tip.ok { background: var(--acc-bg); border-color: #bfdbfe; }
+  .tip.no { background: #fef2f2; border-color: #fecaca; }
+  .tip + .tip { margin-top: 10px; }
+  .tip i { font-style: normal; font-size: 1.1rem; line-height: 1.3; }
+  figure { margin: 0; }
+  .shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 12px 28px -16px rgba(15,23,42,.45);
+    cursor: zoom-in; background: #fff; }
+  figcaption { font-size: .85rem; color: var(--muted); margin: 8px 2px 0; }
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 26px; align-items: start; margin-top: 14px; }
+  .bat { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; background: #f8fafc; border: 1px dashed #94a3b8; }
+  .bat .ic { width: 52px; height: 52px; border-radius: 12px; background: var(--navy); display: grid; place-items: center; }
+  .bat .ic img { width: 34px; height: 34px; }
+  .bat b { display: block; font-size: 1.05rem; }
+  .bat span { color: var(--muted); font-size: .9rem; }
+  .flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+  .flow div { border-radius: 12px; padding: 12px; background: #f8fafc; border: 1px solid var(--line); font-size: .9rem; }
+  .flow div > b:first-child { display: block; color: var(--navy); }
+  .flow.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  .fit > div { border-radius: 14px; padding: 14px 16px; border: 1px solid var(--line); background: #f8fafc; }
+  .fit > div > b { display: block; color: var(--navy); margin-bottom: 6px; }
+  .fit ul { margin: 0; padding: 0; list-style: none; font-size: .93rem; }
+  .fit li { position: relative; padding: 0 0 6px 24px; }
+  .fit li::before { position: absolute; left: 0; top: 0; font-weight: 800; }
+  .fit .si li::before { content: "✓"; color: var(--green); }
+  .fit .no li::before { content: "✕"; color: var(--red); }
+  .mini { margin-top: 10px; overflow-x: auto; }
+  .mini table { border-collapse: collapse; font-size: .85rem; background: #fff; }
+  .mini th, .mini td { border: 1px solid var(--line); padding: 3px 9px; text-align: left; white-space: nowrap; }
+  .mini th { background: #f8fafc; color: var(--navy); }
+  .end { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .end div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; font-size: .93rem; }
+  .end div > b:first-child { display: block; color: var(--navy); margin-bottom: 4px; font-size: 1rem; }
+  .flow div > b:not(:first-child), .end div > b:not(:first-child) { color: var(--navy); }
+  footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 10px 16px 40px; }
+  #zoom { position: fixed; inset: 0; background: rgba(15,23,42,.88); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 10; cursor: zoom-out; }
+  #zoom.on { display: flex; }
+  #zoom img { max-width: 100%; max-height: 100%; border-radius: 10px; background: #fff; }
+  @media (max-width: 860px) {
+    .cols, .cols.rev, .duo, .flow, .flow.four, .fit { grid-template-columns: minmax(0, 1fr); }
+    .cols.rev > figure { order: 2; }
+    .duo > figure { max-width: 300px; margin: 0 auto; }
+    .step { padding: 20px 16px; }
+    .brand h1 { font-size: 1.8rem; }
+  }
+  @media print { .hero { padding-bottom: 30px; } main.wrap { margin-top: 10px; } .step { break-inside: avoid; box-shadow: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="{{logo}}" alt=""><h1><small>Guía rápida</small>Numora · primeros pasos</h1></div>
+    <p class="lead">Numora compara <b>grupos independientes</b> y te da el efecto con su intervalo de confianza. Es la hermana de BioTracker: <b>BioTracker</b> anota y calcula el experimento; <b>Numora</b> hace la estadística. Del archivo al informe en <b>7 pasos</b>, con los <b>ejemplos sintéticos</b> que trae la app.</p>
+    <ul class="path">
+      <li><a href="#p1"><b style="background:var(--navy);border:1px solid #475569">1</b>Abrir</a></li>
+      <li><a href="#p2"><b style="background:var(--blue)">2</b>Datos</a></li>
+      <li><a href="#p3"><b style="background:var(--green)">3</b>Variables</a></li>
+      <li><a href="#p4"><b style="background:var(--acc)">4</b>Depuración</a></li>
+      <li><a href="#p5"><b style="background:var(--purple)">5</b>Análisis</a></li>
+      <li><a href="#p6"><b style="background:var(--orange)">6</b>Resultados</a></li>
+      <li><a href="#p7"><b style="background:var(--pink)">7</b>Exportar</a></li>
+      <li><a href="#bt"><b style="background:var(--amber)">⇄</b>Desde BioTracker</a></li>
+      <li><a href="#err"><b style="background:var(--red)">!</b>Errores comunes</a></li>
+      <li><a href="#curvas"><b style="background:var(--green)">C</b>Curvas</a></li>
+      <li><a href="#respuestas"><b style="background:var(--orange)">#</b>Recuentos y categorías</a></li>
+      <li><a href="#covariables"><b style="background:var(--green)">+</b>Covariables</a></li>
+      <li><a href="#planificar"><b style="background:var(--navy);border:1px solid #475569">n</b>Planificar</a></li>
+      <li><a href="#reproducir"><b style="background:var(--pink)">↺</b>Reproducir</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="step" id="p1">
+    <div class="step-h"><div class="num" style="background:var(--navy)">1</div><h2>Abrir Numora<span>Un doble clic y se abre en el navegador</span></h2></div>
+    <div class="cols">
+      <div>
+        <ol class="do">
+          <li>En la carpeta <b>Numora</b>, haz doble clic en <b>Abrir Numora.bat</b>.</li>
+          <li>Se abre una ventana de R y Numora aparece en el navegador. <b>Deja esa ventana abierta</b>: al cerrarla se cierra la app.</li>
+          <li>La primera vez, si falta algún paquete de R, pregunta si descargarlo: responde <kbd>S</kbd>.</li>
+          <li>Numora y BioTracker pueden estar abiertos a la vez: cada uno tiene su ventana.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="bat"><div class="ic"><img src="{{logo}}" alt=""></div><div><b>Abrir Numora.bat</b><span>Numora › doble clic</span></div></div>
+        <p class="tip ok"><i>🔒</i><span><b>Nada sale de tu ordenador.</b> Numora lee el archivo del disco y lo procesa en memoria. No se conecta a internet, no sube nada y solo guarda lo que tú descargas.</span></p>
+      </div>
+    </div>
+    <figure style="margin-top:22px"><img class="shot" src="{{01_intro}}" alt="Introducción de Numora"><figcaption>Lo primero que ves es la <b>Introducción</b>: a qué datos se aplica y a cuáles no. Léela la primera vez. Luego pulsa <b>Empezar el análisis</b>. Arriba, la barra de progreso marca los seis pasos.</figcaption></figure>
+    <h3>Para qué sirve (y para qué no)</h3>
+    <div class="fit">
+      <div class="si"><b>Sirve para</b>
+        <ul>
+          <li>Comparar <b>grupos independientes</b>: cada botella o reactor está en un solo grupo.</li>
+          <li>Una respuesta <b>numérica y continua</b>: BMP, productividad de metano, eliminación de DQO…</li>
+          <li><b>Uno, dos o tres factores</b>, con dos o más niveles cada uno, también por bloques (el inóculo, la tanda).</li>
+          <li>Grupos de distinto tamaño y muestras pequeñas.</li>
+          <li>También <b>recuentos, proporciones y categorías</b>, <b>covariables</b> (ANCOVA y regresión), <b>curvas no lineales</b> (EC50, Monod, Gompertz) y <b>valores por debajo del límite de detección</b>.</li>
+        </ul>
+      </div>
+      <div class="no"><b>No sirve para</b>
+        <ul>
+          <li>Efectos aleatorios en general (los de las <b>Curvas</b>, sí).</li>
+          <li>Series temporales largas o análisis multivariante.</li>
+          <li>Una covariable y un tercer factor a la vez.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tip"><i>⚠️</i><span>Con esos datos Numora daría igualmente un p-valor, y sería <b>incorrecto sin parecerlo</b>. El archivo no lo revela: la estructura del experimento la conoces tú.</span></p>
+  </section>
+
+  <section class="step" id="p2">
+    <div class="step-h"><div class="num" style="background:var(--blue)">2</div><h2>Datos<span>Carga una tabla, el Excel para Numora de BioTracker o un ejemplo</span></h2></div>
+    <div class="cols">
+      <div>
+        <ol class="do">
+          <li><b>Tu archivo</b>: <b>Archivo (CSV, TXT, XLSX, XLS o XLSM)</b> › <span class="btn">Examinar…</span>. En un CSV, Numora averigua la codificación, el <b>Separador de campos</b> y el <b>Separador decimal</b> (<b>Automático</b>, por defecto): un CSV guardado por Excel en español («;» y coma decimal) se lee sin tocar nada. Debajo dice cómo lo ha leído; si no es así, elígelos a mano. Si encima de la tabla hay un título, Numora toma la cabecera de más abajo y lo avisa; si se equivoca, escribe la fila de los nombres en <b>La cabecera está en la fila</b>.</li>
+          <li><b>Desde BioTracker</b>: descarga allí el <b>Excel para Numora</b> (Exportar/Importar › Del estudio › <b>Numora sola</b>) y cárgalo en <b>Archivo</b>, como cualquier Excel. Numora lo reconoce. Mira <a href="#bt">Desde BioTracker</a>.</li>
+          <li><b>Para practicar</b>: <b>Cargar un ejemplo (datos sintéticos)</b> › <span class="btn">Abrir el ejemplo</span>: tres Excel para Numora exportados por BioTracker y seis CSV.</li>
+          <li>Revisa <b>Resumen del archivo</b>, <b>Columnas detectadas</b> y <b>Vista previa</b>. Después, <span class="btn pri">Continuar →</span>.</li>
+        </ol>
+        <p class="tip"><i>💡</i><span><b>Formato largo</b>: una fila por observación, una columna por factor y una por respuesta. Nada de una columna por tratamiento, ni tablas de medias.</span></p>
+        <p class="tip ok"><i>📦</i><span><b>Ficheros grandes</b>: el límite es de 500 MB; uno mayor se rechaza con un mensaje que dice qué hacer. Desde 10 000 filas, o con muchos pares de grupos y medias recortadas, el análisis va <b>en segundo plano</b>: la página sigue respondiendo y abre los Resultados sola al terminar; <span class="btn">Cancelar</span> lo para.</span></p>
+        <div class="mini"><table>
+          <tr><th>botella</th><th>tratamiento</th><th>bmp_net</th></tr>
+          <tr><td>CEL-1</td><td>Celulosa</td><td>352.4</td></tr>
+          <tr><td>LA-1</td><td>Lodo A</td><td>281.6</td></tr>
+          <tr><td>LB-1</td><td>Lodo B</td><td>228.7</td></tr>
+        </table></div>
+      </div>
+      <figure><img class="shot" src="{{02_datos}}" alt="Paso Datos con un Excel para Numora"><figcaption>El ejemplo <b>biotracker_bmp.xlsx</b>, un Excel para Numora. La tarjeta <b>Origen</b> dice de qué experimento viene, con su huella SHA-256 y la versión de BioTracker, y qué propone Numora para el paso 2.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="step" id="p3">
+    <div class="step-h"><div class="num" style="background:var(--green)">3</div><h2>Variables<span>Di qué es cada columna</span></h2></div>
+    <div class="cols rev">
+      <figure><img class="shot" src="{{03_variables}}" alt="Paso Variables"><figcaption>Con un Excel para Numora, la unidad, el factor y las respuestas vienen propuestos (se pueden cambiar). A la derecha, la unidad experimental y el número de unidades por grupo.</figcaption></figure>
+      <div>
+        <ol class="do">
+          <li><b>Variables respuesta</b>: lo que mediste y quieres comparar. Puedes elegir varias.</li>
+          <li><b>Factor principal</b>: la columna que forma los grupos. El <b>Segundo factor</b>, solo si tu diseño tiene dos: entonces Numora ejecuta por defecto el análisis de dos vías.</li>
+          <li><b>Identificador de la unidad experimental</b>: qué botella, reactor o matraz es cada fila. Es la elección más importante.</li>
+          <li><b>Orden de muestreo</b> es opcional: sirve para el diagnóstico de independencia.</li>
+          <li>Lee la tarjeta <b>Unidad experimental</b> y el <b>Diseño detectado</b>. Si Numora pregunta qué son las filas repetidas, contéstalo. Luego, <span class="btn pri">Continuar →</span>.</li>
+        </ol>
+        <p class="tip"><i>⚠️</i><span>Si un recuadro dice que algo bloquea el análisis, no aparece <b>Continuar</b> hasta que lo resuelvas. Por ejemplo, si el tiempo cambia dentro de un mismo identificador (la misma botella muestreada varias veces), cada unidad es una curva: elige <b>Curvas</b> (mira <a href="#curvas">Curvas de varias unidades</a>) o carga un valor por unidad (mira <a href="#err">Errores comunes</a>).</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="p4">
+    <div class="step-h"><div class="num" style="background:var(--acc)">4</div><h2>Depuración <small style="font-weight:500;color:var(--muted)">(opcional)</small><span>Decide qué observaciones entran en el análisis</span></h2></div>
+    <div class="cols">
+      <div>
+        <ol class="do">
+          <li>¿Nada que excluir? Pulsa <span class="btn pri">Aplicar y continuar</span> sin tocar nada. Es lo habitual.</li>
+          <li>Para quitar filas: <b>Reglas de exclusión</b> o <b>Exclusión manual de filas</b>. Cada exclusión pide un <b>motivo documentado</b>: fallo del instrumento, contaminación documentada…</li>
+          <li>El <b>Filtro de estabilidad</b> elige el <b>estado estacionario</b> de cada reactor o botella. Con datos de BioTracker, usa <b>Marcas de BioTracker</b> (las que revisaste allí) o <b>Tramos estables (criterio de BioTracker)</b>: N muestreos seguidos que no varían más de X (2 % por defecto) y sin tendencia. En <b>Tramo que entra</b> eliges <b>El último</b> (lo habitual), <b>Todos</b> o <b>El n-ésimo</b>; con columna de etapa, uno por etapa.</li>
+          <li>Con varios muestreos por unidad, elige el uso <b>Valor de cada unidad: su estado estacionario</b> y deja marcado <b>Resumir cada unidad en la media de su estado estacionario</b>: cada reactor entra con un valor, la media de su estado estacionario. Sin eso, los muestreos serían pseudorréplicas y el análisis se bloquea. Como <b>Escenario de sensibilidad</b>, el filtro solo se compara con el análisis principal.</li>
+          <li>Solo cuenta lo que aplicas con <span class="btn pri">Aplicar y continuar</span>. Si pasas a otro paso sin aplicarlo, Análisis, Resultados y Exportar te lo recuerdan.</li>
+          <li>Tu archivo no cambia. Las exclusiones y sus motivos salen en el informe.</li>
+        </ol>
+        <p class="tip no"><i>⛔</i><span><b>Un valor extremo no es un motivo.</b> Nunca excluyas por el valor ni después de ver los p-valores. Numora ya comprueba cuánto dependen las conclusiones de esos puntos.</span></p>
+      </div>
+      <figure><img class="shot" src="{{04_depuracion}}" alt="Paso Depuración"><figcaption>Antes de aplicar ves cuántas observaciones quedan en cada grupo.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="step" id="p5">
+    <div class="step-h"><div class="num" style="background:var(--purple)">5</div><h2>Análisis<span>Elige la pregunta, no el test</span></h2></div>
+    <div class="duo">
+      <div>
+        <ol class="do">
+          <li>El panel empieza por la <b>Pregunta del análisis</b>. <b>¿Qué diferencia quieres estimar?</b> Lo normal es <b>Diferencia de medias</b>. Las <b>medias recortadas</b> y el <b>desplazamiento basado en rangos</b> resisten valores extremos. Decídelo antes de ver los datos.</li>
+          <li><b>Nivel de referencia (control)</b> y <b>Qué comparar</b>: <b>Todos los pares</b> o <b>Cada tratamiento frente al control</b>. Un control positivo (la celulosa de un BMP) valida el ensayo y no se propone como referencia. Con tres grupos o más, <b>Controles de validación (fuera de las comparaciones)</b> marca los grupos que solo validan el ensayo: no entran en la prueba global, en las comparaciones ni en la corrección por multiplicidad, y se resumen aparte (media ± DE, n) en la pestaña <b>Controles de validación</b> de los resultados. Por defecto se marcan los controles positivos; un control de referencia (un blanco, el grupo sin tratar) no se marca.</li>
+          <li><b>Análisis a ejecutar</b> y <b>Opciones avanzadas</b> van plegados; la línea <b>Se ejecutará: …</b> dice qué se va a calcular. Con un segundo factor ya va marcado el <b>Análisis factorial de dos vías</b>. Déjalo todo como está si no tienes un motivo para cambiarlo.</li>
+          <li>En <b>Familia de hipótesis de cada respuesta</b>, di qué es cada respuesta antes de ver nada. <b>Primaria</b>: contesta la pregunta del experimento (lo normal es una). <b>Secundaria</b>: planificada, apoya o matiza la primaria; se corrige en su propia familia. <b>Exploratoria</b>: sin hipótesis previa; su corrección es menos estricta y un p bajo solo es un indicio. <b>¿Qué significa cada papel?</b>, debajo, lo explica entero.</li>
+          <li>Pulsa <span class="btn pri">Analizar</span>. Hasta entonces no se calcula nada. Si después cambias las variables o una opción, los resultados se retiran hasta que lo vuelvas a ejecutar: nunca ves unos que no corresponden.</li>
+        </ol>
+        <p class="tip ok"><i>🧭</i><span>Numora no elige el método con una prueba de normalidad. Lo eligen <b>tu pregunta</b> y <b>el diseño</b>. Las alternativas robustas se calculan igualmente, como comprobación.</span></p>
+      </div>
+      <figure><img class="shot" src="{{05_analisis}}" alt="La pregunta del análisis"><figcaption>La pregunta del análisis, en el panel de la izquierda.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="step" id="p6">
+    <div class="step-h"><div class="num" style="background:var(--orange)">6</div><h2>Resultados<span>Lee el efecto con su intervalo, no solo el p-valor</span></h2></div>
+    <figure style="margin-top:14px"><img class="shot" src="{{06_resultados}}" alt="Tarjetas de resultados"><figcaption>Una tarjeta por respuesta: arriba, el efecto que responde a tu pregunta, con su intervalo y un solo p-valor. En <b>Detalles</b>, la prueba global y lo demás. Debajo de las tarjetas, las pestañas con todas las tablas y los gráficos.</figcaption></figure>
+    <div class="flow">
+      <div><b>1 · El efecto y su intervalo</b>«Alga Portugal − Alga Almería: −50,5 [−56,1; −44,9]». Cuánto cambia, en las unidades de la respuesta, y con qué precisión. Un intervalo ancho es un dato impreciso, aunque p sea pequeño.</div>
+      <div><b>2 · El p-valor corregido</b>Uno por comparación, ya ajustado dentro de su familia de hipótesis (con varios pares, por ejemplo <b>Games-Howell, m = 3</b>; aquí la celulosa queda aparte como control de validación y solo hay un par, <b>m = 1</b>). La prueba global y el p sin corregir están en <b>Detalles</b>. Con pocas unidades por grupo, el p-valor apenas discrimina: manda el intervalo.</div>
+      <div><b>2b · Significativa o no</b>Arriba a la derecha: <b>Diferencia significativa</b> o <b>Sin diferencia significativa</b> (el p corregido frente a α = 0,05); en una exploratoria, <b>Indicio (exploratorio)</b>. Pasa el ratón por encima para leer qué quiere decir. «Sin diferencia significativa» no es «no hay efecto»: mira el intervalo.</div>
+      <div><b>3 · La confianza diagnóstica</b><b>alta</b>, <b>moderada</b> o <b>baja</b>. Debajo, <b>Lo que rebaja la confianza</b> dice por qué. Cuéntalo al presentar el resultado.</div>
+    </div>
+    <div class="cols" style="margin-top:22px">
+      <div>
+        <h3 style="margin-top:0">Por qué este método</h3>
+        <p style="margin:0 0 12px">Despliega <b>¿Por qué se eligió este análisis?</b> en cada tarjeta. Numora explica cada decisión, paso a paso: la unidad, el método, el tamaño de los grupos, las comparaciones y la corrección.</p>
+        <h3>Comprobaciones de sensibilidad</h3>
+        <p style="margin:0 0 12px">Numora repite la estimación con otras decisiones razonables: la alternativa robusta, sin valores extremos, sin las exclusiones o con el filtro de estabilidad. La pestaña <b>Sensibilidad</b> dice si cada escenario es <b>consistente</b>, <b>desplazado</b> o <b>INVERTIDO</b>. Si el efecto cambia de signo, no lo presentes como seguro.</p>
+        <p class="tip"><i>ℹ️</i><span>Con 4 unidades o menos por grupo no se calcula la alternativa robusta: no recortaría nada. La tarjeta lo explica, y a veces la pestaña <b>Sensibilidad</b> no aparece.</span></p>
+      </div>
+      <figure><img class="shot" src="{{07_porque}}" alt="¿Por qué se eligió este análisis?"><figcaption>«¿Por qué se eligió este análisis?», desplegado.</figcaption></figure>
+    </div>
+    <figure style="margin-top:14px"><img class="shot" src="{{12_sensibilidad}}" alt="Pestaña Sensibilidad"><figcaption>La pestaña <b>Sensibilidad</b> con el ejemplo <code>bmp_codigestion.csv</code> (seis botellas por mezcla): cada escenario, con su estimación y su intervalo, frente al análisis principal. Con la botella inhibida del 30 % de grasa, la diferencia con el lodo solo no es significativa (p = 0,070); sin ella o con el estimador robusto, sí: el escenario sale <b>desplazado</b> y la conclusión depende de esa botella.</figcaption></figure>
+    <p class="tip" style="margin-top:16px"><i>🗂️</i><span>Las pestañas: <b>Resultado principal</b>, <b>Comparaciones por pares</b>, <b>Frente al control</b>, <b>Descriptivos</b>, <b>Diagnósticos</b>, <b>Gráficos</b>, <b>Sensibilidad</b>, <b>Avisos del análisis</b> y <b>Procedencia</b>. Cada una tiene su <b>Cómo leer esto</b>.</span></p>
+    <p class="tip" style="margin-top:10px"><i>⚖️</i><span><b>Frente al control</b>, con medias y dos tratamientos o más, Numora usa el máximo de las t de Welch (<b>Welch (Dunnett)</b> en la tabla): el intervalo de cada tratamiento excluye el cero justo cuando su p corregido es significativo. Con rangos y grupos muy pequeños (tres grupos de 3, cuatro de 4…), donde ningún par de Mann-Whitney podría salir significativo, los pares usan la prueba de Dunn con su p exacto (<b>Dunn (Holm)</b>).</span></p>
+    <p class="tip" style="margin-top:10px"><i>🔀</i><span>Con dos factores, cada respuesta tiene su tarjeta del <b>modelo factorial</b>, antes que las demás: primero la interacción (¿cambia el efecto del primer factor según el segundo?), con su intervalo y un solo p-valor; después, los efectos simples del primer factor en cada nivel del segundo. Las pruebas F van en <b>Detalles</b> y todas las tablas, en la pestaña <b>Factorial</b>.</span></p>
+  </section>
+
+  <section class="step" id="p7">
+    <div class="step-h"><div class="num" style="background:var(--pink)">7</div><h2>Exportar<span>Informe, tablas, figuras y el texto de métodos</span></h2></div>
+    <figure style="margin-top:14px"><img class="shot" src="{{08_exportar}}" alt="Paso Exportar"><figcaption>Todo se genera en local, en tu propia sesión de R.</figcaption></figure>
+    <div class="flow">
+      <div><b>📄 Informe</b><b>Descargar informe (HTML)</b>: métodos, tarjetas, justificación de cada método, tablas, figuras, sensibilidad, avisos y procedencia. Se abre sin internet.</div>
+      <div><b>📊 Tablas y figuras</b><b>Descargar CSV</b> o <b>Descargar todas las tablas (Excel)</b>. El CSV, en <b>Excel en español</b> («;» y coma decimal, el que abre bien tu Excel) o <b>Estándar</b> («,» y punto, para R o Python). Las figuras, en PNG, PDF o SVG, con el ancho, el alto y la resolución que elijas.</div>
+      <div><b>✍️ Métodos y registro</b><b>Texto para el apartado de métodos</b> › <b>Copiar al portapapeles</b>. <b>Descargar registro (JSON)</b> guarda todo lo necesario para reproducir y auditar el análisis, y se puede volver a abrir en el paso 1.</div>
+      <div><b>📜 Guion de R</b><b>Guion R reproducible</b>: un guion <code>.R</code> y los datos analizados en <code>.csv</code> que rehacen el análisis sin Numora (<a href="#reproducir">más abajo</a>).</div>
+    </div>
+    <figure style="margin-top:22px"><img class="shot" src="{{09_informe}}" alt="Informe HTML de Numora"><figcaption>El informe: primero la estimación y su intervalo, después la justificación de cada método.</figcaption></figure>
+  </section>
+
+  <section class="step" id="bt">
+    <div class="step-h"><div class="num" style="background:var(--amber)">⇄</div><h2>Desde BioTracker<span>El Excel de «Numora sola» y la vuelta al estudio</span></h2></div>
+    <div class="flow four">
+      <div><b>1 · En BioTracker</b>Lo habitual se analiza sin salir de BioTracker, en <b>Estadística › Análisis</b>, con el mismo núcleo de Numora. Para lo demás (dos factores, covariables, dosis-respuesta…), <b>Exportar/Importar › Del estudio › Numora sola</b>, con uno o varios experimentos del estudio. Una fila por muestreo, con la unidad, el tratamiento, la etapa, el estado estacionario y su tramo.</div>
+      <div><b>2 · En Numora</b><b>Datos › Archivo</b> › <span class="btn">Examinar…</span>: Numora lo reconoce, comprueba su huella SHA-256 y propone la unidad, el factor y el tiempo, con las etiquetas y unidades de cada respuesta.</div>
+      <div><b>3 · Un valor por unidad</b>En <b>Depuración</b>, el filtro <b>Marcas de BioTracker</b> como <b>Valor de cada unidad</b>: cada reactor entra con la media de su estado estacionario.</div>
+      <div><b>4 · De vuelta al estudio</b>En <b>Exportar › Para BioTracker</b>, <span class="btn">Descargar para BioTracker (.zip)</span>; en BioTracker, <b>Exportar/Importar › Del estudio › Importar un análisis de Numora</b>. BioTracker comprueba que el Excel es uno de los que exportó el estudio, lo anota en el <b>cuaderno</b>, enseña el análisis en <b>Estadística › Análisis</b> y usa el párrafo de métodos en el manuscrito.</div>
+    </div>
+    <div class="cols" style="margin-top:22px">
+      <div>
+        <p class="tip"><i>💡</i><span>Numora abre el «Excel para Numora» de BioTracker; si tienes un paquete .zip, exporta de nuevo el experimento como «Excel para Numora».</span></p>
+        <p class="tip ok"><i>🔁</i><span>Numora no depende de BioTracker: un CSV o un Excel de cualquier origen se analiza igual.</span></p>
+        <p class="tip"><i>ℹ️</i><span>En un BMP, la celulosa (Papel = Control positivo) es el <b>control positivo</b>: Numora no la toma como referencia y, por defecto, la deja fuera de las comparaciones como control de validación: los intervalos de los lodos no pagan la corrección por un grupo que no es de la pregunta. Si quieres incluirla, desmárcala o marca <b>Incluirlos en las comparaciones de todos modos</b>. Si tu pregunta es de verdad frente a ella, elígela en <b>Nivel de referencia (control)</b>.</span></p>
+      </div>
+      <figure><img class="shot" src="{{10_filtro}}" alt="Filtro de estabilidad como valor de cada unidad"><figcaption>El ejemplo <b>biotracker_botellas.xlsx</b> en <b>Depuración</b>: 15 botellas muestreadas 7 veces. Con el filtro como <b>Valor de cada unidad</b>, cada botella entra con un valor (aquí, su último muestreo): 105 filas, 15 unidades.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="step" id="err">
+    <div class="step-h"><div class="num" style="background:var(--red)">!</div><h2>Errores comunes<span>Los que dan un p-valor falso sin que se note</span></h2></div>
+    <div class="cols" style="margin-top:14px">
+      <div>
+        <h3 style="margin-top:0">Pseudorreplicación</h3>
+        <p style="margin:0 0 10px">Los muestreos de un mismo reactor o de una misma botella <b>no son réplicas independientes</b>. 6 botellas muestreadas 5 veces son 6 unidades, no 30. Si las tratas como 30, el p-valor sale demasiado pequeño.</p>
+        <ol class="do">
+          <li>Indica la columna de la botella o el reactor como <b>Identificador de la unidad experimental</b>. Si el tiempo cambia dentro de cada identificador, cada unidad es una curva: con 3 o más por condición, elige <b>Curvas</b> (<a href="#curvas">más abajo</a>).</li>
+          <li>O reduce cada curva a un valor por unidad. Con el filtro de estabilidad como <b>Valor de cada unidad</b>: la media de su estado estacionario o su último muestreo. Para otros valores (máximo, velocidad…), prepáralos a mano.</li>
+          <li>Para generalizar un efecto hacen falta <b>varios reactores por condición</b>. Con uno solo, elige <b>Un solo reactor: describir sus etapas</b> (más abajo): Numora compara sus etapas teniendo en cuenta que muestreos seguidos se parecen, y el resultado solo describe ese reactor.</li>
+        </ol>
+      </div>
+      <figure><img class="shot" src="{{11_unidad}}" alt="Numora detecta unidades repetidas"><figcaption>El ejemplo <code>bottles_6x5.csv</code> con <code>botella</code> como identificador: cada botella se repite en el tiempo, así que es una curva. Numora no deja seguir hasta que elijas «Curvas» o cargues un valor por botella.</figcaption></figure>
+    </div>
+    <div class="flow">
+      <div><b>Las mismas unidades, como grupos</b>Si los mismos reactores se miden antes y después, compararlos como grupos sueltos mezcla lo que difieren entre sí con el cambio. Elige <b>Las mismas unidades en cada condición (pareado)</b>: cada unidad se compara consigo misma.</div>
+      <div><b>Mirar solo el p-valor</b>«p &lt; 0,05» no dice cuánto cambia nada. Presenta la estimación con su intervalo y la confianza diagnóstica.</div>
+      <div><b>Excluir por el valor</b>Quitar un punto porque «sale raro» sesga el resultado. Solo con un motivo documentado; para lo demás está la sensibilidad.</div>
+      <div><b>Formato ancho o medias</b>Una columna por tratamiento, o una tabla de medias, no sirve. Numora necesita cada observación.</div>
+      <div><b>Valores «&lt;LD» o «n.d.»</b>No son números. Numora no los sustituye por nada: analízalos con métodos de supervivencia (<a href="#censurados">más abajo</a>), resuélvelos en origen o declara esas celdas como ausentes.</div>
+      <div><b>Muchos análisis seguidos</b>La corrección cuenta las hipótesis de una ejecución. Si repites el análisis cambiando opciones o subconjuntos, eso no está corregido: el <b>Historial de análisis de esta sesión</b> lo deja a la vista en el informe.</div>
+    </div>
+  </section>
+
+  <section class="step" id="reactor">
+    <div class="step-h"><div class="num" style="background:var(--green)">R</div><h2>Un solo reactor<span>Describir sus etapas sin contar los muestreos como réplicas</span></h2></div>
+    <div class="cols" style="margin-top:14px">
+      <div>
+        <p style="margin:0 0 10px">Un reactor en continuo con varias etapas es <b>una sola unidad</b>: sus muestreos no son réplicas, y muestreos seguidos se parecen entre sí. Numora puede comparar sus etapas sin esa trampa.</p>
+        <ol class="do">
+          <li>En <b>2 · Variables</b>, la etapa es el factor. El identificador es la columna del reactor, o ninguno. En la tarjeta <b>Unidad experimental</b>, elige <b>Un solo reactor: describir sus etapas</b>.</li>
+          <li>Hace falta una columna de tiempo que no vuelva a empezar en cada etapa: un día, o la fecha con la hora. Conviene quedarse con los muestreos en estado estacionario (paso 3).</li>
+          <li>Cada variable tiene su tarjeta con la etiqueta <b>Solo describe este reactor</b>: la diferencia entre etapas con su intervalo y su p, la correlación entre muestreos seguidos y a cuántos muestreos independientes equivalen.</li>
+        </ol>
+        <p class="tip"><i>ℹ️</i><span>Una etapa con menos de 3 muestreos se describe, pero no entra en los contrastes; un contraste sin p dice hasta qué correlación entre muestreos seguidos sería significativo. Si la serie deriva sin parar, tampoco hay p. Lo que daría una t tratando los muestreos como réplicas sale en «Si los muestreos fueran independientes», solo para comparar.</span></p>
+      </div>
+      <figure><img class="shot" src="{{13_reactor}}" alt="Tarjetas de un solo reactor"><figcaption>El ejemplo <code>continuous_reactor.csv</code> con «Un solo reactor: describir sus etapas»: un reactor en tres etapas, 8 muestreos de estado estacionario en cada una.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="step" id="bloque">
+    <div class="step-h"><div class="num" style="background:var(--amber)">B</div><h2>Ensayos por bloques<span>Varios inóculos, varias tandas, varios días</span></h2></div>
+    <div class="cols" style="margin-top:14px">
+      <div>
+        <p style="margin:0 0 10px">Si repites el ensayo con otro inóculo, o lo montas en dos tandas, cada tanda mueve todas sus botellas a la vez. Si no se tiene en cuenta, esa variación se suma al error y esconde las diferencias entre tratamientos.</p>
+        <ol class="do">
+          <li>En <b>2 · Variables</b>, elige la columna del inóculo o la tanda en <b>Bloque (opcional)</b>. El factor sigue siendo el tratamiento, y la unidad, la botella.</li>
+          <li>Numora compara los tratamientos dentro de cada bloque. La tarjeta lleva <b>Ajustado por …</b>, dice cuánto difieren los bloques y cuánto ruido queda, y comprueba si el efecto cambia de un bloque a otro.</li>
+          <li>Cada tratamiento debería estar en cada bloque. Si un bloque tiene un solo tratamiento, o bloque y tratamiento van juntos, Numora lo dice.</li>
+        </ol>
+        <p class="tip"><i>ℹ️</i><span>Los contrastes usan errores robustos (HC2, con los grados de libertad de Bell-McCaffrey, que salen con decimales): no suponen que todos los tratamientos varíen igual. Con una sola botella por tratamiento y bloque se analiza, pero la potencia es poca; con 2 o 3 por celda gana mucho. Lo que daría ignorar el bloque sale en «Sin tener en cuenta el bloque», solo para comparar.</span></p>
+      </div>
+      <figure><img class="shot" src="{{14_bloque}}" alt="Tarjeta ajustada por el bloque"><figcaption>El ejemplo <code>bmp_tres_inoculos.csv</code> con <code>inoculo</code> como Bloque. Sin bloque, dos de las tres diferencias se perdían (p = 0,22).</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="step" id="dosis">
+    <div class="step-h"><div class="num" style="background:var(--purple)">D</div><h2>Dosis y correlación<span>Cuánto cambia por cada g/L, y qué va con qué</span></h2></div>
+    <div class="cols" style="margin-top:14px">
+      <div>
+        <p style="margin:0 0 10px">Si el factor es una dosis (0, 1, 2, 4 g/L), compararla como grupos sueltos desaprovecha lo que sabes. Numora puede estimar <b>cuánto cambia la respuesta por cada unidad de dosis</b>.</p>
+        <ol class="do">
+          <li>En <b>2 · Variables</b>, elige la dosis como factor. Si todos sus niveles son números, aparece la casilla <b>El factor es una dosis numérica: ajustar una recta</b>.</li>
+          <li>La tarjeta da la pendiente con su intervalo y busca si la respuesta se curva. Que no lo detecte no prueba que sea una recta (con pocas unidades por dosis la prueba apenas tiene potencia): mira el gráfico. Si la respuesta se curva, lo dice: entonces describe mejor la comparación por grupos (desmarca la casilla) o una curva (<a href="#nolineal">más abajo</a>).</li>
+          <li>Para saber si dos respuestas van juntas (AGV y CH₄), marca <b>Correlación entre respuestas</b> en el paso 4: Spearman con su intervalo, y Pearson al lado.</li>
+        </ol>
+        <p class="tip"><i>ℹ️</i><span>La pendiente usa la varianza de cada dosis (como Welch): no supone que todas las dosis varíen igual. Una correlación no dice qué causa qué.</span></p>
+      </div>
+      <figure><img class="shot" src="{{15_dosis}}" alt="Tarjetas de dosis–respuesta"><figcaption>El ejemplo <code>botellas_metanol_dosis.csv</code> con «metanol (g/L)» como dosis numérica: el CH₄ cae unos 26 mL por g/L y los AGV suben unos 67 mg/L por g/L.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="step" id="pareado">
+    <div class="step-h"><div class="num" style="background:var(--blue)">P</div><h2>Antes y después<span>Las mismas unidades en cada condición</span></h2></div>
+    <div class="cols" style="margin-top:14px">
+      <div>
+        <p style="margin:0 0 10px">Si mides los mismos reactores o botellas antes y después de un cambio (o con varios tratamientos por turno), cada unidad puede compararse <b>consigo misma</b>. Así se quita lo que las unidades difieren entre sí, que suele ser mucho más que el cambio.</p>
+        <ol class="do">
+          <li>En <b>2 · Variables</b>, elige la condición como factor y la columna de la unidad (reactor, botella) como identificador. Como cada unidad aparece en varias condiciones, Numora pregunta qué son: elige <b>Las mismas unidades en cada condición (pareado)</b>.</li>
+          <li>En el paso 4, la referencia propuesta es la condición que se llame «antes», «pre», «basal» o «t0»: cada cambio se lee «después − antes». El estimando decide la prueba: media (t pareado), media recortada (desde 6 pares) o rangos (Wilcoxon de rangos con signo).</li>
+          <li>La tarjeta da el cambio medio con su intervalo, cuántas unidades lo forman y, plegada, la comparación como si fueran grupos distintos: así ves lo que gana el emparejamiento.</li>
+        </ol>
+        <p class="tip"><i>ℹ️</i><span>Con menos de 3 pares no se da p. Con rangos, por debajo de 6 pares (más si hay varias respuestas) la prueba no puede ser significativa, y Numora lo avisa. Con menos de 50 pares, el Wilcoxon es exacto también con empates o diferencias nulas, y la tabla da el nivel real del intervalo. Si cada unidad tiene una serie en el tiempo dentro de cada condición, el análisis se bloquea: resume antes cada unidad con «Valor de cada unidad».</span></p>
+      </div>
+      <figure><img class="shot" src="{{16_pareado}}" alt="Tarjetas del diseño pareado"><figcaption>El ejemplo <code>reactores_antes_despues.csv</code>, con <code>reactor</code> como identificador: seis reactores muy distintos entre sí, y cada uno mejora tras añadir oligoelementos. Pareado, el cambio sale claro; como grupos, no.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="step" id="curvas">
+    <div class="step-h"><div class="num" style="background:var(--green)">C</div><h2>Curvas de varias unidades<span>Varios reactores o botellas por condición, cada uno seguido en el tiempo</span></h2></div>
+    <div class="cols" style="margin-top:14px">
+      <div>
+        <p style="margin:0 0 10px">Si cada condición tiene varios reactores o botellas y cada uno se muestrea muchas veces, cada unidad es <b>una curva</b>. Lo replicado son las unidades: 12 reactores muestreados 8 veces son 12, no 96. Numora compara las curvas sin olvidarlo.</p>
+        <ol class="do">
+          <li>En <b>2 · Variables</b>, elige la condición como factor y la columna del reactor o la botella como identificador. Como el tiempo cambia dentro de cada identificador, Numora pregunta qué son: elige <b>Curvas: varias unidades por condición, cada una seguida en el tiempo</b>. Hacen falta <b>3 unidades por condición</b> como mínimo y una columna de tiempo (día, fecha u orden del muestreo).</li>
+          <li>La tarjeta responde dos preguntas: el <b>nivel</b> (cuánto difieren las curvas en el tiempo medio) y la <b>tendencia</b> (cuánto más deprisa sube o baja cada condición, por día). Usa un modelo mixto con el nivel y la pendiente de cada unidad y la correlación entre muestreos seguidos, y los grados de libertad de las unidades.</li>
+          <li>Plegado, al lado, el resultado con <b>el valor de cada unidad</b> (su nivel y su pendiente, con Welch). Si dice otra cosa, Numora lo avisa. El gráfico dibuja la curva de cada unidad y la recta del modelo.</li>
+        </ol>
+        <p class="tip"><i>ℹ️</i><span>El modelo supone que cada curva es más o menos una recta. Si las curvas se doblan (una saturación, como el metano acumulado de un BMP), Numora lo detecta y responde con el valor de cada unidad. Para la producción final, la velocidad máxima o la latencia, elige <b>Gompertz modificado (P, Rm, λ)</b> (<a href="#nolineal">más abajo</a>).</span></p>
+      </div>
+      <figure><img class="shot" src="{{17_curvas}}" alt="Tarjeta de curvas de varias unidades"><figcaption>El ejemplo <code>reactores_curvas.csv</code>, con <code>reactor</code> como identificador y «Curvas»: doce digestores en tres condiciones. Frente al control, el rendimiento crece unos 1,9 mL/g SV por día más deprisa con Fe + Ni.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="step" id="respuestas">
+    <div class="step-h"><div class="num" style="background:var(--orange)">#</div><h2>Recuentos, proporciones y categorías<span>Cuando la respuesta no es una medida continua</span></h2></div>
+    <p style="margin:14px 0 10px">Colonias, semillas germinadas de 20 o «crece / no crece» no son medidas continuas: tratarlas como tales da intervalos que no cuadran. Dilo en <b>2 · Variables</b> con <b>Tipo de respuesta</b>.</p>
+    <div class="flow">
+      <div><b>Recuento</b>Colonias, células, huevos: modelo de Poisson. Con <b>Columna de exposición (opcional)</b> (mL sembrados, cm², horas) se compara el recuento por unidad de exposición. Da la <b>razón de tasas</b>.</div>
+      <div><b>Éxitos de n ensayos</b>Semillas germinadas de 20, botellas positivas de 6: modelo binomial, con la <b>Columna con el número de ensayos (n)</b>. Da la <b>razón de odds</b>.</div>
+      <div><b>Categoría</b>Un texto por unidad (crece / no crece; bajo / medio / alto), elegido en <b>Columnas de categorías</b>: tabla de contingencia con χ², o Fisher si hay pocos datos. Con dos categorías, la <b>diferencia de proporciones</b> con su intervalo.</div>
+    </div>
+    <p class="tip" style="margin-top:14px"><i>ℹ️</i><span>Las réplicas suelen variar más de lo que el modelo supone: Numora lo tiene en cuenta siempre. <b>Cada fila debe ser una unidad experimental</b>: la media de tres recuentos no es un recuento, y con réplicas técnicas sin identificar el análisis se bloquea. Ejemplo: <code>placas_fitotoxicidad.csv</code>.</span></p>
+  </section>
+
+  <section class="step" id="nolineal">
+    <div class="step-h"><div class="num" style="background:var(--purple)">∿</div><h2>Curvas no lineales<span>EC50, Monod y la cinética de un BMP</span></h2></div>
+    <div class="cols" style="margin-top:14px">
+      <div>
+        <p style="margin:0 0 10px">Si la respuesta frente a una dosis no sigue una recta, marca la dosis numérica y elige la <b>Forma de la dosis–respuesta</b>:</p>
+        <ol class="do">
+          <li><b>Log-logística de 4 parámetros (EC50)</b>: la dosis de efecto mitad, con los dos plateaus y la pendiente de Hill. Al menos 5 dosis. Ejemplo: <code>ensayo_inhibicion.csv</code>.</li>
+          <li><b>Monod (μmax, Ks)</b>: la velocidad frente a la concentración de sustrato. Al menos 4 niveles.</li>
+          <li>Con un segundo factor (inóculos, lodos), cada uno tiene su curva y se comparan: razón de EC50, diferencia de μmax, razón de Ks.</li>
+        </ol>
+      </div>
+      <div>
+        <p style="margin:0 0 10px">Para el metano o el hidrógeno acumulado de un BMP, declara las botellas como <b>Curvas</b> y, en <b>4 · Análisis</b>, en <b>Forma de las curvas</b>, elige <b>Gompertz modificado (P, Rm, λ)</b>: cada botella (con 5 muestreos o más) da su potencial P, su velocidad máxima Rm y su latencia λ, y se comparan entre condiciones. Ejemplo: <code>bmp_cinetica.csv</code>.</p>
+        <p class="tip"><i>ℹ️</i><span>Si una curva no converge, Numora lo dice («Sin convergencia») en lugar de dar un número. P, Rm y λ se corrigen juntos, como una sola familia: así, sin diferencias reales, no sale ninguno significativo por azar más de lo debido.</span></p>
+        <p class="tip"><i>⚠️</i><span><b>Con 3 botellas por grupo</b>, esa corrección cuesta mucha potencia: una diferencia real en P o en Rm a menudo no sale significativa. Mira los intervalos, y si puedes, monta más botellas.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="covariables">
+    <div class="step-h"><div class="num" style="background:var(--green)">+</div><h2>Covariables y tres factores<span>ANCOVA, regresión múltiple y el modelo de tres factores</span></h2></div>
+    <div class="cols" style="margin-top:14px">
+      <div>
+        <p style="margin:0 0 10px">Si cada unidad tiene un valor que mueve la respuesta sin ser el tratamiento (la masa de inóculo de cada botella, la carga inicial de cada reactor), elígelo en <b>Covariables (opcional)</b>, en <b>2 · Variables</b>.</p>
+        <ol class="do">
+          <li><b>Comparar los grupos ajustando por la covariable (ANCOVA)</b>: Numora compara los grupos como si todas las unidades tuvieran el mismo valor de la covariable. Quita ese ruido del error y las diferencias se ven mejor.</li>
+          <li><b>Efecto de cada predictor (regresión múltiple)</b>: cuánto cambia la respuesta con cada predictor, con los demás fijos. El <b>VIF</b> avisa de predictores que van juntos y cuyos efectos no se pueden separar.</li>
+          <li>Con un segundo factor elegido, el <b>Tercer factor (opcional)</b> da el modelo de tres factores. Si hay interacción, el efecto de un factor depende de los otros: manda el gráfico por celdas, no las medias marginales.</li>
+        </ol>
+      </div>
+      <div>
+        <p class="tip"><i>ℹ️</i><span>La covariable debe medirse antes del tratamiento o no depender de él. Numora comprueba que la pendiente sea la misma en todos los grupos; si no lo es, la diferencia depende del valor de la covariable y conviene leer la tabla <b>Comparaciones en valores de la covariable</b>.</span></p>
+        <p class="tip ok"><i>🛡️</i><span>La ANCOVA no supone varianzas iguales: cada término se prueba con hipótesis de tipo III, errores HC2 y la prueba HTZ, y las comparaciones entre grupos usan HC2 con los grados de libertad de Bell-McCaffrey. Vale también con grupos de distinto tamaño.</span></p>
+        <p class="tip"><i>⚠️</i><span>Con <b>3 o 4 unidades por grupo</b> y el grupo pequeño el más variable, el error de tipo I ronda el 6–7 % en lugar del 5 %: Numora lo avisa. La región de <b>Johnson-Neyman</b> y las comparaciones a valores de la covariable siguen con la t clásica. Numora no analiza a la vez una covariable y un tercer factor.</span></p>
+        <p class="tip ok"><i>🧪</i><span>Ejemplo: <code>bmp_inoculo_covariable.csv</code>, 24 botellas con la masa de inóculo como covariable. Sin ella, p = 0,09; con ANCOVA, p &lt; 0,001.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="censurados">
+    <div class="step-h"><div class="num" style="background:var(--amber)">&lt;</div><h2>Valores censurados<span>Por debajo del límite de detección, sin inventar números</span></h2></div>
+    <div class="cols" style="margin-top:14px">
+      <div>
+        <p style="margin:0 0 10px">Si una respuesta tiene valores por debajo del límite de detección («&lt;0,5», «n.d.»), en la tarjeta <b>Valores censurados</b> del paso 2 marca <b>Analizar con métodos de supervivencia (Kaplan-Meier, Turnbull y Peto-Peto)</b>. Es lo recomendado.</p>
+        <ol class="do">
+          <li>Numora no inventa ningún número: estima la distribución de cada grupo con Kaplan-Meier, o con Turnbull si los límites son distintos.</li>
+          <li>Compara los grupos y los pares con la prueba de Peto-Peto (Holm). Si el grupo más pequeño tiene menos de 15 unidades, el p es de permutación (exacto o Monte Carlo, con la semilla), y la columna <b>Cálculo del p</b> dice cuál.</li>
+          <li>Lee sobre todo la <b>mediana</b>. La media de Kaplan-Meier lleva «≤» cuando el valor más bajo del grupo es censurado, porque entonces solo es una cota superior.</li>
+        </ol>
+      </div>
+      <div>
+        <p class="tip"><i>ℹ️</i><span>Vale para grupos independientes con un valor por unidad. Con dos factores, dosis, bloques, pareado, curvas o un reactor, Numora lo rechaza y lo explica. Escribe el límite en cada celda («&lt;0,5»): con límites distintos hay que saber cuál es cada uno.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="complementarios">
+    <div class="step-h"><div class="num" style="background:var(--blue)">≈</div><h2>Análisis complementarios<span>Lecturas opcionales que no cambian el análisis principal</span></h2></div>
+    <p style="margin:14px 0 10px">En el paso 4, el panel plegado <b>Análisis complementarios</b> añade, sin cambiar el análisis principal, cuatro lecturas. Cada una tiene su pestaña en Resultados, su sección del informe y su frase de métodos.</p>
+    <div class="fit">
+      <div><b>Concordancia entre dos métodos (Bland-Altman)</b>Entre dos respuestas que miden lo mismo (dos métodos, dos equipos): el sesgo medio y los límites entre los que cae el 95 % de las diferencias, con su intervalo. Si la diferencia crece con el nivel, usa la <strong>Escala de la diferencia</strong> en logaritmos o porcentaje. Una correlación alta no prueba que dos métodos concuerden.</div>
+      <div><b>Correlación parcial</b>Si la relación entre dos respuestas se mantiene al descontar las <strong>Variables de control</strong> (temperatura, carga).</div>
+      <div><b>Pruebas de rangos: Friedman o dos factores (ART y ATS)</b>Friedman cuando las mismas unidades pasan por tres o más condiciones; ART y ATS con dos factores entre grupos, cuando los datos están lejos de la normalidad.</div>
+      <div><b>Factores de Bayes</b>Junto a cada prueba t. BF10 dice cuántas veces son más probables los datos con diferencia que sin ella, y BF01 lo contrario: así se puede hablar de evidencia a favor de «no hay diferencia». Escala de Jeffreys: 3–10 moderada, 10–30 fuerte, más de 100 extrema. Siempre al lado de p y del intervalo.</div>
+    </div>
+  </section>
+
+  <section class="step" id="planificar">
+    <div class="step-h"><div class="num" style="background:var(--navy)">n</div><h2>Planificar<span>Cuántas unidades hacen falta, antes del experimento</span></h2></div>
+    <div class="cols" style="margin-top:14px">
+      <div>
+        <ol class="do">
+          <li>Pulsa <b>Planificar</b> en la barra de arriba. No hace falta haber cargado datos.</li>
+          <li>En <b>Diseño y prueba</b>, elige el tuyo: dos grupos, pareado, varios grupos, dos proporciones, o (por simulación) Welch con varianzas distintas, Yuen o dos factores cruzados.</li>
+          <li>En <b>Cómo das el efecto</b>, escríbelo como tamaño estandarizado (d, f) o como diferencia y DE en tus unidades. Elige la <b>Potencia deseada</b> y pulsa <span class="btn pri">Calcular</span>: da n por grupo, n total y la curva de potencia.</li>
+        </ol>
+      </div>
+      <div>
+        <p class="tip"><i>💡</i><span>Escribe el <b>menor efecto que te importaría detectar</b>, no el que esperas. Si lo tomas del experimento analizado («Tomar el efecto del experimento analizado»), recuerda que suele estar inflado.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="reproducir">
+    <div class="step-h"><div class="num" style="background:var(--pink)">↺</div><h2>Corregir, llevarse el análisis y volver a él<span>Editor de datos, guion de R y registro reabrible</span></h2></div>
+    <div class="flow">
+      <div><b>✏️ Corregir celdas</b>Si en el paso 1 encuentras una errata de transcripción, corrige la celda con doble clic y anota el motivo. Cada cambio queda en la trazabilidad y en el informe con su valor anterior; <b>Deshacer el último cambio</b> lo revierte. El fichero del disco no se toca nunca: corrige también tu hoja original.</div>
+      <div><b>📜 Guion R reproducible</b>En Exportar, <b>Descargar el guion (.R)</b> y <b>Descargar los datos analizados (.csv)</b>. Ponlos en la misma carpeta y ejecuta el guion en R: repite el análisis sin Numora, solo con R, car y nlme, con los mismos efectos, intervalos, p y ajustes, en <b>todos los diseños</b>. Explica cada paso y, al final, qué no reproduce: las figuras, la sensibilidad y algunos diagnósticos y avisos (la lista exacta, en los «límites» de cada sección). Sirve como material suplementario.</div>
+      <div><b>🔁 Reabrir</b>Guarda el <b>Registro del análisis</b> (<code>.json</code>): lleva los resultados de todos los diseños, como números. Al cargarlo en el paso 1, Numora restaura los datos, las variables, las exclusiones y las opciones, y vuelve a calcular los resultados.</div>
+    </div>
+    <p class="tip" style="margin-top:14px"><i>🗒️</i><span>Numora guarda cada ejecución en el <b>Historial de análisis de esta sesión</b>, en Resultados y en el informe: se ve si el análisis informado fue el primero o uno de varios. Si una prueba previa eligió el método (la curvatura de las curvas, la falta de ajuste de la recta de dosis), la tabla <b>Pruebas previas y método elegido</b> dice cuál, con su p y por qué.</span></p>
+  </section>
+
+  <div class="end">
+    <div><b>🧪 ¿Dudas?</b>Pasa el ratón por los <b>?</b> junto a cada opción. Cada tabla tiene su <b>Cómo leer esto</b>. La <b>Introducción</b> repasa los límites, y el README de la carpeta de Numora lo explica todo con detalle.</div>
+    <div><b>🛟 Si algo sale mal</b>Cada paso tiene <span class="btn">← Volver</span>, y la barra de progreso te lleva a los pasos ya hechos. En Depuración, <b>Restablecer todo</b>. Cargar otro archivo borra los resultados anteriores: nunca se mezclan.</div>
+    <div><b>🌍 English</b>El selector de idioma, arriba a la derecha, cambia toda la app sin perder lo que ya has elegido.</div>
+    <div><b>🐞 Avisar de un error</b>Cuéntaselo al autor con lo que dice la pestaña <b>Avisos del análisis</b>. Si puedes, repítelo con uno de los <b>ejemplos</b>: no envíes nunca datos reales.</div>
+  </div>
+</main>
+
+<footer>Numora · guía rápida · capturas de los ejemplos con datos sintéticos · {{fecha}}</footer>
+
+<div id="zoom" role="dialog" aria-label="Imagen ampliada"><img alt=""></div>
+<script>
+  // Ampliar una captura al pulsarla (Esc o clic para cerrar).
+  var z = document.getElementById('zoom'), zi = z.querySelector('img');
+  document.querySelectorAll('.shot').forEach(function (im) {
+    im.addEventListener('click', function () { zi.src = im.src; zi.alt = im.alt; z.classList.add('on'); });
+  });
+  z.addEventListener('click', function () { z.classList.remove('on'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') z.classList.remove('on'); });
+</script>
+</body>
+</html>

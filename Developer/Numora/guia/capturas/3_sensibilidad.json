@@ -1,0 +1,45 @@
+{
+ "url": "http://127.0.0.1:7842/",
+ "w": 1440,
+ "h": 1000,
+ "firstWait": 9000,
+ "out": "{{GUIA}}/img",
+ "steps": [
+  {
+   "js": "const b = [...document.querySelectorAll('button')].find(x => /Empezar el an/.test(x.innerText)); if (!b) return 'sin «Empezar el análisis»'; b.click(); return 'datos';",
+   "wait": 3000
+  },
+  {
+   "js": "const espera = ms => new Promise(r => setTimeout(r, ms)); const side = document.querySelector('.bslib-sidebar-layout.sidebar-collapsed .collapse-toggle'); if (side) { side.click(); await espera(800); } for (let i = 0; i < 20 && !document.getElementById('data-example'); i++) await espera(500); const s = document.getElementById('data-example'); if (!s) return 'sin selector «Cargar un ejemplo»'; if (s.selectize) s.selectize.setValue('bmp_codigestion.csv'); else { s.value = 'bmp_codigestion.csv'; s.dispatchEvent(new Event('change', {bubbles: true})); } await espera(1000); const b = document.getElementById('data-example_open'); if (!b || !/Abrir el ejemplo/.test(b.innerText)) return 'sin botón «Abrir el ejemplo»'; b.click(); return 'ejemplo codigestión';",
+   "wait": 8000
+  },
+  {
+   "js": "const b = [...document.querySelectorAll('.tab-pane.active button')].filter(x => /Continuar/.test(x.innerText)); if (!b.length) return 'sin «Continuar» en Datos'; b[b.length-1].click(); return 'variables';",
+   "wait": 5000
+  },
+  {
+   "js": "const b = [...document.querySelectorAll('.tab-pane.active button')].filter(x => /Continuar/.test(x.innerText)); if (!b.length) return 'sin «Continuar» en Variables'; b[b.length-1].click(); return 'depuración';",
+   "wait": 5000
+  },
+  {
+   "js": "const b = [...document.querySelectorAll('.tab-pane.active button')].filter(x => /Aplicar y continuar/.test(x.innerText)); if (!b.length) return 'sin «Aplicar y continuar»'; b[b.length-1].click(); return 'análisis';",
+   "wait": 5000
+  },
+  {
+   "js": "const b = document.getElementById('analysis-run'); if (!b) return 'sin «Analizar»'; b.click(); return 'ejecutando';",
+   "wait": 20000
+  },
+  {
+   "js": "const t = [...document.querySelectorAll('a.nav-link, button.nav-link')].find(x => x.innerText.trim() === 'Sensibilidad'); if (!t) return 'sin pestaña «Sensibilidad»'; t.click(); return 'sensibilidad';",
+   "wait": 4000
+  },
+  {
+   "js": "const p = document.querySelector('.tab-pane.active .tab-pane.active'); if (!p) return 'sin contenido de «Sensibilidad»'; p.id = 'guia-sens'; p.scrollIntoView({block: 'start'}); return 'sens ' + Math.round(p.getBoundingClientRect().height);"
+  },
+  {
+   "name": "12_sensibilidad",
+   "clip": "#guia-sens",
+   "pad": 8
+  }
+ ]
+}

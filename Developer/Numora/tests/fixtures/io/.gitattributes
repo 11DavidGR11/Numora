@@ -1,0 +1,4 @@
+# Byte-exact copies of what Excel in Spanish writes (make_fixtures.R):
+# Windows-1252 or UTF-8 with a BOM, and CRLF line ends. Git must not
+# normalise them.
+excel_es_*.csv -text

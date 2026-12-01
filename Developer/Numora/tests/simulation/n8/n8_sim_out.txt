@@ -1,0 +1,85 @@
+N8, parte estadística.  2026-09-29 23:04 
+
+A. IC de Hodges-Lehmann (95 %) con empates
+   cob = cobertura del desplazamiento verdadero; disc = % de réplicas en que el IC y la p discrepan sobre el 0;
+   vacío = % en que la prueba rechaza todos los desplazamientos (sin IC; cuenta como no cubierto)
+
+                  escenario cob_antes disc_antes ancho_antes cob_ahora
+              0:4, 8+8, δ=0     0.992       3.00        3.21     0.962
+            0:4, 11+11, δ=0     0.995       4.55        2.69     0.950
+            0:4, 11+11, δ=1     0.995      19.25        2.69     0.950
+            0:2, 10+12, δ=0     0.998       2.90        1.63     0.969
+            0:2, 15+15, δ=1     0.999      49.45        1.32     0.956
+    normal red., 12+12, δ=0     0.996       3.70        2.14     0.959
+    normal red., 12+12, δ=1     0.996      28.40        2.14     0.959
+   0:4, 60+60, δ=0 (asint.)     1.000       4.70        1.03     0.953
+ 0:2, 200+150, δ=0 (asint.)     1.000       4.85        0.00     0.952
+ 0:2, 200+150, δ=1 (asint.)     1.000       0.00        0.00     0.952
+ disc_ahora ancho_ahora pct_vacio_ahora
+          0        3.21            0.00
+          0        2.68            0.00
+          0        2.68            0.00
+          0        1.51            0.00
+          0        1.27            0.00
+          0        2.08            0.00
+          0        2.08            0.00
+          0        1.03            0.00
+          0        0.00            4.85
+          0        0.00            4.85
+   réplicas por escenario: 2000 
+
+B. ε² de rangos, k = 3
+
+ n_por_grupo delta media_antes pct_grande_antes media_ahora media_sin_truncar
+           3   0.0      0.2501             63.7      0.1105          0.000193
+           5   0.0      0.1459             39.7      0.0608          0.003574
+          10   0.0      0.0696             13.2      0.0271          0.000691
+           3   1.5      0.4888             92.2      0.3458          0.318370
+          10   1.0      0.2324             73.0      0.1785          0.175584
+   réplicas por escenario: 4000 ; ahora no hay etiqueta de magnitud
+
+C. IC 95 % de la probabilidad de superioridad (normales, desplazamiento δ)
+
+     n delta theta cob_antes cob_ahora
+   3+3   0.0 0.500     0.899     1.000
+   3+4   0.0 0.500     0.943     1.000
+   4+4   0.0 0.500     0.944     0.971
+   5+5   0.0 0.500     0.945     0.968
+   6+6   0.0 0.500     0.958     0.958
+ 10+10   0.0 0.500     0.951     0.959
+   3+3   1.0 0.760     0.940     0.940
+   3+3   3.0 0.983     0.969     0.969
+   5+5   1.5 0.856     0.949     0.949
+   réplicas por escenario: 10000 
+
+D. Shapiro-Wilk de los residuos, % de p < 0,05
+
+ n_por_grupo grupos    DE  datos pct_antes pct_ahora
+           3      3     1 normal    2.4667      4.73
+           3      3 1/3/5 normal    2.4333      4.73
+           4      3 1/3/5 normal   10.5333      4.30
+           5      3 1/3/5 normal   15.0000      5.43
+           6      3 1/3/5 normal   18.6000      4.57
+          10      3     1 normal    4.5667      5.00
+          10      3 1/3/5 normal   34.0667      5.00
+          20      3 1/3/5 normal   63.1000      3.33
+           3      2  1/10 normal    0.0333      4.83
+           3      6     1 normal    2.3333      5.33
+           5      3     1  lnorm   55.7333     44.60
+          10      3     1  lnorm   94.7333     93.27
+          10      3 1/3/5  lnorm   92.5333     93.27
+   réplicas por escenario: 3000 
+
+E. Mann-Whitney con valores < LD (lognormales; LD en el cuantil q de la
+    distribución sin efecto), % de p < 0,05
+
+ n_por_grupo   q delta pct_antes_NA pct_ahora_empate
+           8 0.3   0.0         4.04             5.10
+           8 0.5   0.0         2.34             4.33
+          15 0.3   0.0         5.00             5.57
+           8 0.3   1.2        31.20            55.07
+           8 0.5   1.2        17.68            53.13
+          15 0.3   1.0        43.47            71.70
+   réplicas por escenario: 3000 
+
+Tiempo total: 0.6 mins 

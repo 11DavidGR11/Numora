@@ -1,0 +1,50 @@
+{
+ "url": "http://127.0.0.1:7842/",
+ "w": 1440,
+ "h": 1000,
+ "firstWait": 9000,
+ "out": "{{GUIA}}/img",
+ "steps": [
+  {
+   "js": "const b = [...document.querySelectorAll('button')].find(x => /Empezar el an/.test(x.innerText)); if (!b) return 'sin «Empezar el análisis»'; b.click(); return 'datos';",
+   "wait": 3000
+  },
+  {
+   "js": "const espera = ms => new Promise(r => setTimeout(r, ms)); const side = document.querySelector('.bslib-sidebar-layout.sidebar-collapsed .collapse-toggle'); if (side) { side.click(); await espera(800); } for (let i = 0; i < 20 && !document.getElementById('data-example'); i++) await espera(500); const s = document.getElementById('data-example'); if (!s) return 'sin selector «Cargar un ejemplo»'; if (s.selectize) s.selectize.setValue('continuous_reactor.csv'); else { s.value = 'continuous_reactor.csv'; s.dispatchEvent(new Event('change', {bubbles: true})); } await espera(1000); const b = document.getElementById('data-example_open'); if (!b || !/Abrir el ejemplo/.test(b.innerText)) return 'sin botón «Abrir el ejemplo»'; b.click(); return 'ejemplo reactor continuo';",
+   "wait": 8000
+  },
+  {
+   "js": "window.scrollTo(0, document.body.scrollHeight); const b = document.getElementById('data-go'); if (!b || !/Continuar/.test(b.innerText)) return 'sin botón «Continuar» (data-go)'; b.click(); return 'variables';",
+   "wait": 5000
+  },
+  {
+   "js": "const s = document.getElementById('vars-responses'); if (!s || !s.selectize) return 'sin selector de respuestas'; s.selectize.setValue(['CH4 (%)', 'pH']); const g = document.getElementById('vars-group'); if (g && g.selectize) g.selectize.setValue('etapa'); else if (g) { g.value = 'etapa'; g.dispatchEvent(new Event('change', {bubbles: true})); } return 'respuestas: ' + s.selectize.getValue().length;",
+   "wait": 3000
+  },
+  {
+   "js": "const r = document.querySelector('input[name=\"vars-unit_class\"][value=\"single_unit\"]'); if (!r) return 'sin «Un solo reactor: describir sus etapas»'; r.click(); return 'un solo reactor';",
+   "wait": 3000
+  },
+  {
+   "js": "window.scrollTo(0, document.body.scrollHeight); const b = document.getElementById('vars-go'); if (!b || !/Continuar/.test(b.innerText)) return 'sin botón «Continuar» (vars-go)'; b.click(); return 'depuración';",
+   "wait": 5000
+  },
+  {
+   "js": "window.scrollTo(0, document.body.scrollHeight); const b = document.getElementById('filter-apply'); if (!b || !/Aplicar y continuar/.test(b.innerText)) return 'sin botón «Aplicar y continuar» (filter-apply)'; b.click(); return 'análisis';",
+   "wait": 5000
+  },
+  {
+   "js": "window.scrollTo(0, 0); const b = document.getElementById('analysis-run'); if (!b || !/Analizar/.test(b.innerText)) return 'sin botón «Analizar»'; b.click(); return 'ejecutando'",
+   "wait": 20000
+  },
+  {
+   "js": "const c = document.querySelector('#results-body .rcards'); if (!c) return 'sin tarjetas del reactor'; if (!/Solo describe este reactor/.test(c.innerText)) return 'sin la etiqueta «Solo describe este reactor»'; c.id = 'guia-rx'; window.scrollTo(0, 0); return 'tarjetas: ' + c.children.length;"
+  },
+  {
+   "name": "13_reactor",
+   "clip": "#guia-rx",
+   "pad": 6,
+   "maxh": 1100
+  }
+ ]
+}

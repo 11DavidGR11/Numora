@@ -1,0 +1,5 @@
+# Text files are stored with LF; Windows launchers keep CRLF (cmd.exe misreads LF).
+* text=auto
+*.bat text eol=crlf
+*.sh text eol=lf
+desktop.ini text eol=crlf

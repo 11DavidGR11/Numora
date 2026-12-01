@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+title: "Numora: adaptive group comparison with estimation and sensitivity analysis"
+message: >-
+  If you use Numora in published work, please cite it. State the version, the
+  random seed and the exclusion criteria you applied as well: the application
+  writes them for you into the methods paragraph and the analysis record it
+  exports.
+type: software
+authors:
+  - family-names: Garrido Rodríguez
+    given-names: David
+    alias: 11DavidGR11
+    orcid: "https://orcid.org/0000-0001-5180-0006"
+abstract: >-
+  A local, bilingual (Spanish and English) Shiny application for comparing
+  groups of experimental units with an adaptive engine: design and
+  experimental unit first, then the estimand (difference in means, trimmed
+  means or a rank-based shift) and only then the model (Welch, Yuen,
+  Mann-Whitney or Kruskal-Wallis, with Games-Howell or Holm-corrected pairwise
+  comparisons, or each treatment against a control). Every estimate and effect
+  size is reported with its confidence interval, multiplicity is corrected
+  within hypothesis families, every comparison carries a sensitivity analysis
+  and a diagnostic confidence grade, and the application explains why each
+  method was selected. Beyond independent groups it fits two-factor designs
+  with Welch-James tests, simple effects and interaction contrasts; blocks;
+  numeric doses; the same units measured under several conditions (repeated
+  measures); growth curves of several units over time with a mixed model; and
+  a single reactor through its stages. It reads the Excel for Numora exported
+  by BioTracker with its origin and cell states. Every analysis can be taken
+  away as tables, figures, a self-contained report, a methods paragraph, a
+  machine-readable record that Numora can reopen to recompute the same
+  results, and a reproducible R script that redoes the estimates, intervals,
+  p-values and adjustments with base R, stats, car and nlme only. The data
+  never leave the computer it runs on.
+keywords:
+  - statistics
+  - shiny
+  - r
+  - group-comparison
+  - anova
+  - nonparametric
+  - robust-statistics
+  - repeated-measures
+  - mixed-models
+  - estimation
+  - effect-size
+  - reproducible-research
+license: GPL-3.0-or-later
+version: "2.0.0"
+date-released: "2026-10-06"

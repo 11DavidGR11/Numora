@@ -1,0 +1,42 @@
+== exacto, sin empates ==
+n=3+3                        app: est=  0.93699 CI=[       NA,        NA] p=0.200000 conf_ach=NA exact | wilcox: est=  0.93699 CI=[     -Inf,       Inf] p=0.200000 lvl=1
+n=4+4                        app: est=  0.06066 CI=[ -1.39859,   2.47151] p=1.000000 conf_ach=0.9714 exact | wilcox: est=  0.06066 CI=[ -1.39859,   2.47151] p=1.000000 lvl=0.9714
+n=3+5                        app: est=  1.04777 CI=[ -0.09435,   3.17733] p=0.071429 conf_ach=0.9643 exact | wilcox: est=  1.04777 CI=[ -0.09435,   3.17733] p=0.071429 lvl=0.9643
+n=5+6                        app: est=  2.07993 CI=[  0.34767,   3.39419] p=0.017316 conf_ach=0.9697 exact | wilcox: est=  2.07993 CI=[  0.34767,   3.39419] p=0.017316 lvl=0.9697
+n=8+10                       app: est=  0.55611 CI=[ -0.53110,   1.52374] p=0.359934 conf_ach=0.9566 exact | wilcox: est=  0.55611 CI=[ -0.53110,   1.52374] p=0.359934 lvl=0.9566
+n=20+25                      app: est=  1.20541 CI=[  0.65831,   1.79766] p=0.000047 conf_ach=0.9525 exact | wilcox: est=  1.20541 CI=[  0.65831,   1.79766] p=0.000047 lvl=0.9525
+n=49+40                      app: est=  1.32556 CI=[  0.85976,   1.83065] p=0.000000 conf_ach=0.9502 exact | wilcox: est=  1.32556 CI=[  0.85976,   1.83065] p=0.000000 lvl=0.9502
+
+== exacto, con empates (redondeo) ==
+ties n=4+4                   app: est=  1.00000 CI=[ -4.00000,   5.00000] p=0.657143 conf_ach=0.9714 exact | wilcox: est=  1.00000 CI=[ -4.00000,   5.00000] p=0.657143 lvl=1
+ties n=6+7                   app: est=  0.00000 CI=[ -3.00000,   2.00000] p=1.000000 conf_ach=0.965 exact | wilcox: est=  0.00000 CI=[ -3.00000,   2.00000] p=1.000000 lvl=0.9691
+ties n=10+12                 app: est=  0.00000 CI=[ -2.00000,   2.00000] p=0.728368 conf_ach=0.9574 exact | wilcox: est=  0.00000 CI=[ -2.00000,   2.00000] p=0.728368 lvl=0.9638
+ties n=30+30                 app: est=  1.00000 CI=[  0.00000,   2.00000] p=0.065103 conf_ach=0.9504 exact | wilcox: est=  1.00000 CI=[  0.00000,   2.00000] p=0.065103 lvl=0.9897
+
+== asintótico (n >= 50), sin empates ==
+n=50+50                      app: est=  0.39412 CI=[ -0.03540,   0.77008] p=0.078176 conf_ach=0.95 asymptotic | wilcox: est=  0.39418 CI=[ -0.03543,   0.77013] p=0.078176 lvl=0.95
+n=60+55                      app: est=  0.44202 CI=[  0.08005,   0.85050] p=0.017203 conf_ach=0.95 asymptotic | wilcox: est=  0.44202 CI=[  0.07999,   0.85055] p=0.017203 lvl=0.95
+n=120+80                     app: est=  0.38667 CI=[  0.08076,   0.69398] p=0.014182 conf_ach=0.95 asymptotic | wilcox: est=  0.38675 CI=[  0.08076,   0.69396] p=0.014182 lvl=0.95
+n=50+3                       app: est=  0.46541 CI=[ -1.41189,   1.71977] p=0.500581 conf_ach=0.95 asymptotic | wilcox: est=  0.45637 CI=[ -1.41184,   1.71973] p=0.500581 lvl=0.95
+
+== asintótico, con muchos empates ==
+ties n=50+50                 app: est=  0.00000 CI=[ -1.00000,   1.00000] p=0.608037 conf_ach=0.95 asymptotic | wilcox: est=  0.00004 CI=[ -0.99996,   1.00001] p=0.608037 lvl=0.95
+ties0.1 n=50+50              app: est=  0.70000 CI=[  0.00000,   1.50000] p=0.048575 conf_ach=0.95 asymptotic | wilcox: est=  0.70003 CI=[  0.00005,   1.49996] p=0.048575 lvl=0.95
+ties n=60+55                 app: est=  0.00000 CI=[  0.00000,   1.00000] p=0.339033 conf_ach=0.95 asymptotic | wilcox: est=  0.00004 CI=[ -0.00004,   1.00000] p=0.339033 lvl=0.95
+ties0.1 n=60+55              app: est=  0.30000 CI=[ -0.50000,   1.10000] p=0.388458 conf_ach=0.95 asymptotic | wilcox: est=  0.30005 CI=[ -0.50001,   1.09995] p=0.388458 lvl=0.95
+ties n=200+150               app: est=  1.00000 CI=[  0.00000,   1.00000] p=0.000835 conf_ach=0.95 asymptotic | wilcox: est=  0.99996 CI=[  0.00002,   1.00003] p=0.000835 lvl=0.95
+ties0.1 n=200+150            app: est=  0.40000 CI=[  0.00000,   0.90000] p=0.052448 conf_ach=0.95 asymptotic | wilcox: est=  0.40002 CI=[ -0.00004,   0.89996] p=0.052448 lvl=0.95
+
+== cobertura 95 % con empates fuertes (enteros 0-6), n=60+60, desplazamiento verdadero 1 ==
+cobertura app = 1  wilcox.test = 0.942 
+
+== niveles exactos alcanzables (95 % pedido) ==
+n=3+3 q=0 nivel=NA  p_min=0.1000
+n=3+4 q=0 nivel=NA  p_min=0.0571
+n=4+4 q=1 nivel=0.9714  p_min=0.0286
+n=3+5 q=1 nivel=0.9643  p_min=0.0357
+n=5+5 q=3 nivel=0.9683  p_min=0.0079
+Bonf m=3 n=3+3 q=0 nivel=NA
+Bonf m=3 n=4+4 q=0 nivel=NA
+Bonf m=3 n=5+5 q=2 nivel=0.9841
+Bonf m=3 n=6+6 q=4 nivel=0.9848

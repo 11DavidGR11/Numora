@@ -1,0 +1,28 @@
+== (a) GH: pares con IC de d_av que excluye 0 y p_GH >= 0.05 ==
+k=3 n=3 delta=1.5 :             pairs     es_excl_gh_ns diffci_excl_gh_ns            gh_sig 
+             6000               382                 0               367 
+k=3 n=3 delta=2.5 :             pairs     es_excl_gh_ns diffci_excl_gh_ns            gh_sig 
+             6000               810                 0               968 
+k=4 n=4 delta=1.5 :             pairs     es_excl_gh_ns diffci_excl_gh_ns            gh_sig 
+            12000              1243                 0               622 
+k=4 n=3 delta=2.5 :             pairs     es_excl_gh_ns diffci_excl_gh_ns            gh_sig 
+            12000              1614                 0               922 
+k=5 n=6 delta=1.0 :             pairs     es_excl_gh_ns diffci_excl_gh_ns            gh_sig 
+            20000              1723                 0               501 
+
+Ejemplo (k=4, n=4):
+  Contrast Estimate   CI_low CI_high P_adjusted Effect_size  ES_low ES_high
+1    B − A   2.0202 -0.58686  4.6273   0.119676      1.6911 0.10397  3.1915
+2    C − A   1.5547 -0.14907  3.2585   0.068701      2.0229 0.28270  3.6780
+
+== (b) k=2, 3 respuestas primarias ==
+semilla 1 
+  Parameter Estimate   CI_low CI_high Conf_level  P_value    P_adj Family_size
+1        y1  1.90449  0.23694  3.5720       0.95 0.032366 0.097097           3
+2        y2 -0.98199 -3.06311  1.0991       0.95 0.272825 0.545650           3
+3        y3 -0.63911 -2.68363  1.4054       0.95 0.420833 0.545650           3
+interpretation_text(): La diferencia estimada es positiva, y el intervalo de confianza del 95 % excluye el cero bajo el modelo especificado (0,24 a 3,57). 
+letras y1:
+  Group    Mean Letter
+1   ctl 0.07921      a
+2   trt 1.98370      a

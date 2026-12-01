@@ -1,0 +1,23 @@
+Package: Numora
+Type: Package
+Title: Adaptive Group Comparison with Estimation and Sensitivity Analysis
+Version: 2.0.0
+Authors@R: person("David", "Garrido Rodríguez", role = c("aut", "cre", "cph"),
+    comment = c(ORCID = "0000-0001-5180-0006"))
+Description: A local, bilingual (Spanish and English) Shiny application that
+    compares groups of experimental units: it identifies the experimental unit,
+    estimates the chosen effect (difference in means, trimmed means or a
+    rank-based shift) with its confidence interval, adjusts within hypothesis
+    families, fits two-factor, repeated-measures and growth-curve designs, and
+    checks every estimate with sensitivity analyses. It is not installed as a
+    package: open it with "Abrir Numora.bat" or R/run.R. This file records
+    the R version and the packages it needs (the same as R/deps.R) so that
+    the environment can be reproduced; R/versiones_paquetes.tsv lists the
+    exact versions last checked. nlme, used for growth curves, ships with R.
+License: GPL (>= 3)
+Encoding: UTF-8
+Depends: R (>= 4.2.0)
+Imports: shiny (>= 1.7.0), bslib (>= 0.6.0), DT (>= 0.4), ggplot2 (>= 3.4.0),
+    car, multcompView, readxl, openxlsx (>= 4.2.3), jsonlite, htmltools,
+    survival
+Suggests: nlme, testthat

@@ -1,0 +1,177 @@
+70 escenarios x 5000 réplicas, 5.9 min -> Developer/Numora/tests/simulation/fase_c/fase_c_out.csv
+
+## A. Pendiente: error de tipo I (dosis r het)
+      key   ols   hc2   hc3 means
+ 4 2 none 0.053 0.080 0.046 0.053
+ 5 2 none 0.049 0.083 0.046 0.050
+ 4 3 none 0.048 0.067 0.044 0.054
+ 5 3 none 0.046 0.067 0.049 0.049
+ 4 5 none 0.053 0.071 0.051 0.050
+ 5 5 none 0.052 0.068 0.052 0.047
+ 4 2 grow 0.116 0.136 0.081 0.069
+ 5 2 grow 0.179 0.167 0.114 0.156
+ 4 3 grow 0.120 0.112 0.081 0.072
+ 5 3 grow 0.180 0.129 0.096 0.161
+ 4 5 grow 0.126 0.095 0.074 0.074
+ 5 5 grow 0.171 0.093 0.071 0.158
+ 4 2 zero 0.070 0.076 0.040 0.046
+ 5 2 zero 0.054 0.066 0.038 0.032
+ 4 3 zero 0.081 0.071 0.040 0.042
+ 5 3 zero 0.053 0.059 0.040 0.038
+ 4 5 zero 0.080 0.067 0.049 0.041
+ 5 5 zero 0.050 0.050 0.038 0.036
+
+## A. Pendiente: cobertura (dosis r het forma)
+             key   ols   hc2   hc3 means
+   4 2 none null 0.947 0.920 0.954 0.947
+   5 2 none null 0.951 0.917 0.954 0.950
+   4 3 none null 0.952 0.933 0.956 0.946
+   5 3 none null 0.954 0.933 0.951 0.951
+   4 5 none null 0.947 0.929 0.949 0.950
+   5 5 none null 0.948 0.932 0.948 0.953
+   4 2 grow null 0.884 0.864 0.919 0.931
+   5 2 grow null 0.821 0.833 0.886 0.844
+   4 3 grow null 0.880 0.888 0.919 0.928
+   5 3 grow null 0.820 0.871 0.904 0.839
+   4 5 grow null 0.874 0.905 0.926 0.926
+   5 5 grow null 0.829 0.907 0.929 0.842
+   4 2 zero null 0.930 0.924 0.960 0.954
+   5 2 zero null 0.946 0.934 0.962 0.968
+   4 3 zero null 0.919 0.929 0.960 0.958
+   5 3 zero null 0.947 0.941 0.960 0.962
+   4 5 zero null 0.920 0.933 0.951 0.959
+   5 5 zero null 0.950 0.950 0.962 0.964
+ 4 2 none linear 0.953 0.924 0.958 0.954
+ 5 2 none linear 0.951 0.918 0.950 0.954
+ 4 3 none linear 0.954 0.929 0.956 0.952
+ 5 3 none linear 0.950 0.929 0.950 0.950
+ 4 5 none linear 0.952 0.942 0.955 0.956
+ 5 5 none linear 0.947 0.934 0.950 0.947
+ 4 2 grow linear 0.880 0.857 0.910 0.926
+ 5 2 grow linear 0.820 0.828 0.889 0.846
+ 4 3 grow linear 0.881 0.882 0.920 0.924
+ 5 3 grow linear 0.815 0.869 0.905 0.840
+ 4 5 grow linear 0.876 0.912 0.930 0.928
+ 5 5 grow linear 0.831 0.907 0.928 0.855
+ 4 2 zero linear 0.928 0.925 0.958 0.951
+ 5 2 zero linear 0.955 0.942 0.966 0.964
+ 4 3 zero linear 0.921 0.926 0.953 0.958
+ 5 3 zero linear 0.942 0.937 0.958 0.963
+ 4 5 zero linear 0.913 0.930 0.945 0.955
+ 5 5 zero linear 0.946 0.946 0.959 0.965
+    4 2 none sat 0.963 0.945 0.970 0.974
+    5 2 none sat 0.967 0.942 0.965 0.969
+    4 3 none sat 0.965 0.947 0.968 0.971
+    5 3 none sat 0.960 0.946 0.963 0.975
+    4 5 none sat 0.964 0.955 0.968 0.987
+    5 5 none sat 0.961 0.956 0.965 0.985
+    4 2 grow sat 0.880 0.855 0.911 0.923
+    5 2 grow sat 0.825 0.836 0.895 0.854
+    4 3 grow sat 0.893 0.896 0.927 0.937
+    5 3 grow sat 0.819 0.875 0.905 0.847
+    4 5 grow sat 0.886 0.915 0.935 0.927
+    5 5 grow sat 0.828 0.905 0.928 0.871
+    4 2 zero sat 0.927 0.925 0.954 0.951
+    5 2 zero sat 0.954 0.937 0.965 0.965
+    4 3 zero sat 0.924 0.934 0.955 0.946
+    5 3 zero sat 0.955 0.950 0.967 0.968
+    4 5 zero sat 0.924 0.935 0.951 0.954
+    5 5 zero sat 0.952 0.952 0.960 0.966
+
+## A. Pendiente: potencia con relación lineal
+      key   ols   hc2   hc3 means
+ 4 2 none 0.419 0.463 0.323 0.231
+ 5 2 none 0.494 0.525 0.405 0.340
+ 4 3 none 0.636 0.646 0.548 0.307
+ 5 3 none 0.721 0.728 0.641 0.464
+ 4 5 none 0.884 0.880 0.841 0.448
+ 5 5 none 0.918 0.909 0.884 0.650
+ 4 2 grow 0.170 0.182 0.119 0.109
+ 5 2 grow 0.240 0.215 0.154 0.208
+ 4 3 grow 0.198 0.175 0.130 0.118
+ 5 3 grow 0.278 0.193 0.150 0.247
+ 4 5 grow 0.247 0.180 0.148 0.153
+ 5 5 grow 0.318 0.192 0.158 0.289
+ 4 2 zero 0.248 0.239 0.151 0.142
+ 5 2 zero 0.287 0.294 0.210 0.202
+ 4 3 zero 0.338 0.291 0.229 0.183
+ 5 3 zero 0.403 0.394 0.325 0.289
+ 4 5 zero 0.494 0.415 0.371 0.275
+ 5 5 zero 0.583 0.556 0.518 0.417
+
+## A. Falta de ajuste: tipo I (lineal) y potencia (saturante)
+             key lof_classic lof_hc3
+ 4 2 none linear       0.052   0.061
+ 5 2 none linear       0.047   0.117
+ 4 3 none linear       0.053   0.057
+ 5 3 none linear       0.054   0.082
+ 4 5 none linear       0.054   0.051
+ 5 5 none linear       0.050   0.069
+ 4 2 grow linear       0.053   0.070
+ 5 2 grow linear       0.053   0.108
+ 4 3 grow linear       0.044   0.058
+ 5 3 grow linear       0.043   0.082
+ 4 5 grow linear       0.042   0.053
+ 5 5 grow linear       0.033   0.063
+ 4 2 zero linear       0.075   0.077
+ 5 2 zero linear       0.090   0.126
+ 4 3 zero linear       0.072   0.062
+ 5 3 zero linear       0.097   0.083
+ 4 5 zero linear       0.067   0.057
+ 5 5 zero linear       0.084   0.072
+    4 2 none sat       0.097   0.101
+    5 2 none sat       0.083   0.155
+    4 3 none sat       0.145   0.130
+    5 3 none sat       0.127   0.148
+    4 5 none sat       0.254   0.221
+    5 5 none sat       0.229   0.233
+    4 2 grow sat       0.067   0.081
+    5 2 grow sat       0.064   0.120
+    4 3 grow sat       0.051   0.066
+    5 3 grow sat       0.057   0.095
+    4 5 grow sat       0.052   0.079
+    5 5 grow sat       0.055   0.099
+    4 2 zero sat       0.108   0.096
+    5 2 zero sat       0.120   0.152
+    4 3 zero sat       0.105   0.091
+    5 3 zero sat       0.136   0.132
+    4 5 zero sat       0.132   0.111
+    5 5 zero sat       0.152   0.125
+
+## B. Correlación: rechazo (n rho dist)
+              key pearson spearman
+       5 0 normal   0.044    0.015
+       8 0 normal   0.051    0.047
+      12 0 normal   0.054    0.057
+      20 0 normal   0.050    0.051
+     5 0.5 normal   0.135    0.042
+     8 0.5 normal   0.259    0.199
+    12 0.5 normal   0.394    0.337
+    20 0.5 normal   0.639    0.557
+    5 0 lognormal   0.061    0.017
+    8 0 lognormal   0.066    0.047
+   12 0 lognormal   0.051    0.049
+   20 0 lognormal   0.053    0.051
+  5 0.5 lognormal   0.180    0.040
+  8 0.5 lognormal   0.276    0.194
+ 12 0.5 lognormal   0.331    0.339
+ 20 0.5 lognormal   0.463    0.570
+
+## B. Correlación: cobertura del IC 95 %
+              key pearson spearman
+       5 0 normal   0.959    0.918
+       8 0 normal   0.948    0.953
+      12 0 normal   0.944    0.948
+      20 0 normal   0.949    0.955
+     5 0.5 normal   0.958    0.947
+     8 0.5 normal   0.949    0.949
+    12 0.5 normal   0.952    0.950
+    20 0.5 normal   0.950    0.955
+    5 0 lognormal   0.941    0.918
+    8 0 lognormal   0.933    0.953
+   12 0 lognormal   0.949    0.955
+   20 0 lognormal   0.946    0.954
+  5 0.5 lognormal   0.900    0.948
+  8 0.5 lognormal   0.866    0.949
+ 12 0.5 lognormal   0.860    0.948
+ 20 0.5 lognormal   0.838    0.950

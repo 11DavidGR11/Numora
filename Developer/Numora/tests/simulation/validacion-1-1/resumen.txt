@@ -1,0 +1,175 @@
+Validación global de Numora (N23): 1353 filas de 6 bloques
+
+== Recuento por bloque y métrica (mín, máx y veredicto) ==
+              bloque              metrica   n    min     max  OK conservador fuera
+           A reactor            cobertura  76  0.927   0.996  75           0     1
+           A reactor          por familia   4  0.020   0.030   4           0     0
+           A reactor             potencia   8  0.064   0.366   0           0     0
+           A reactor               tipo I  68  0.004   0.058  68           0     0
+           B bloques            cobertura 117  0.976   1.000 117           0     0
+           B bloques          por familia 108  0.002   0.044 108           0     0
+           B bloques             potencia   9  0.018   0.428   0           0     0
+           B bloques               tipo I 108  0.000   0.028 108           0     0
+ C dosis/correlacion            cobertura  70  0.918   0.973  55           0    15
+ C dosis/correlacion             potencia  44  0.040   0.860   0           0     0
+ C dosis/correlacion               tipo I  26  0.015   0.081  20           0     6
+            D curvas          por familia  24  0.020   0.050  24           0     0
+            D curvas             potencia  24  0.072   0.604   0           0     0
+           D pareado            cobertura 126  0.725   0.972  86           0    40
+           D pareado          por familia  35  0.021   0.221  21           0    14
+           D pareado             potencia  49  0.000   0.950   0           0     0
+           D pareado               tipo I  77  0.000   0.180  59           0    18
+               motor            cobertura  66  0.876   0.991  44          18     4
+               motor cobertura simultanea  52  0.905   0.994  44           0     8
+               motor                  FCR   1  0.031   0.031   1           0     0
+               motor           frecuencia  25  0.000   0.000  25           0     0
+               motor                 info  87 -0.012 276.000   0           0     0
+               motor          por familia  29  0.000   0.095  24           0     5
+               motor             potencia  37  0.002   0.811   0           0     0
+               motor               tipo I  83  0.009   0.124  54          17    12
+
+== Fuera de la banda de Monte Carlo (123) ==
+ bloque              escenario descripcion                                                                          metrica              valor  MCSE   veredicto
+ motor               S04       normal, small group with large SD (8 vs 24), null | mean (welch_t)                   tipo I               0.0650 0.0069 LIBERAL  
+ motor               S04       normal, small group with large SD (8 vs 24), null | mean (welch_t) 95% CI            cobertura            0.9350 0.0069 LOW      
+ motor               S04       normal, small group with large SD (8 vs 24), null | rank (mann_whitney)              tipo I               0.1240 0.0069 LIBERAL  
+ motor               S04       normal, small group with large SD (8 vs 24), null | rank (mann_whitney) 95% CI       cobertura            0.8760 0.0069 LOW      
+ motor               S13       normal, k = 3, n 6/12/18 with SD 3/2/1, null | mean (welch_anova)                    tipo I               0.0650 0.0069 LIBERAL  
+ motor               S13       normal, k = 3, n 6/12/18 with SD 3/2/1, null | trimmed (trimmed_anova)               tipo I               0.0860 0.0069 LIBERAL  
+ motor               S13       normal, k = 3, n 6/12/18 with SD 3/2/1, null | trimmed pairs                         por familia          0.0770 0.0069 LIBERAL  
+ motor               S13       normal, k = 3, n 6/12/18 with SD 3/2/1, null | trimmed pairs                         cobertura simultanea 0.9230 0.0069 LOW      
+ motor               S13       normal, k = 3, n 6/12/18 with SD 3/2/1, null | rank (kruskal)                        tipo I               0.1160 0.0069 LIBERAL  
+ motor               S13       normal, k = 3, n 6/12/18 with SD 3/2/1, null | rank pairs                            por familia          0.0950 0.0069 LIBERAL  
+ motor               S13       normal, k = 3, n 6/12/18 with SD 3/2/1, null | rank pairs                            cobertura simultanea 0.9050 0.0069 LOW      
+ motor               S19       normal, k = 3, 3 each, mean 10, SD 1/2/3, null | control: exact permutation          tipo I               0.0700 0.0069 LIBERAL  
+ motor               S21       normal, k = 4, n 3/5/8/12, SD 1, null | mean pairs                                   por familia          0.0730 0.0069 LIBERAL  
+ motor               S21       normal, k = 4, n 3/5/8/12, SD 1, null | mean pairs                                   cobertura simultanea 0.9270 0.0069 LOW      
+ motor               S21       normal, k = 4, n 3/5/8/12, SD 1, null | trimmed (trimmed_anova)                      tipo I               0.0770 0.0069 LIBERAL  
+ motor               S21       normal, k = 4, n 3/5/8/12, SD 1, null | trimmed pairs                                por familia          0.0660 0.0069 LIBERAL  
+ motor               S21       normal, k = 4, n 3/5/8/12, SD 1, null | trimmed pairs                                cobertura simultanea 0.9340 0.0069 LOW      
+ motor               S22       normal, k = 4, n 3/5/8/12, SD 2/1.5/1/1, null | mean (welch_anova)                   tipo I               0.0710 0.0069 LIBERAL  
+ motor               S22       normal, k = 4, n 3/5/8/12, SD 2/1.5/1/1, null | mean pairs                           por familia          0.0730 0.0069 LIBERAL  
+ motor               S22       normal, k = 4, n 3/5/8/12, SD 2/1.5/1/1, null | mean pairs                           cobertura simultanea 0.9270 0.0069 LOW      
+ motor               S22       normal, k = 4, n 3/5/8/12, SD 2/1.5/1/1, null | trimmed (trimmed_anova)              tipo I               0.0710 0.0069 LIBERAL  
+ motor               S22       normal, k = 4, n 3/5/8/12, SD 2/1.5/1/1, null | rank (kruskal)                       tipo I               0.0700 0.0069 LIBERAL  
+ motor               S23       normal, k = 4, n 4/6/8/10, shifts 0/0.5/1/1.5 | mean pairs                           cobertura simultanea 0.9340 0.0069 LOW      
+ motor               S26       2x2, 3 per cell, one cell SD 3, null | term A                                        tipo I               0.0650 0.0069 LIBERAL  
+ motor               S26       2x2, 3 per cell, one cell SD 3, null | term B                                        tipo I               0.0640 0.0069 LIBERAL  
+ motor               S34       2 groups 3 + 3, SD 1, shift 1 | PS CI                                                cobertura            0.9250 0.0069 LOW      
+ motor               S36       2 groups 6 + 3, SD 1 / 2, shift 1 | Hodges-Lehmann CI (when estimable)               cobertura            0.9050 0.0069 LOW      
+ motor               S39       k = 4, 4 each, means 0/1.5/0.75/0.75, SD 1 | d_av, Games-Howell level - simultaneous cobertura simultanea 0.9350 0.0069 LOW      
+ motor               S40       k = 3, 10 each, means 0/1/0.5, SD 1 | d_av, Games-Howell level - simultaneous        cobertura simultanea 0.9310 0.0069 LOW      
+ A reactor           P015      reactor k=2 n=12 rho=0.8 reg sdr=1 delta=0                                           cobertura            0.9266 0.0097 baja     
+ C dosis/correlacion C007      dosis 4 r=2 het=grow forma=null                                                      tipo I               0.0688 0.0031 liberal  
+ C dosis/correlacion C008      dosis 5 r=2 het=grow forma=null                                                      tipo I               0.0806 0.0031 liberal  
+ C dosis/correlacion C009      dosis 4 r=3 het=grow forma=null                                                      tipo I               0.0638 0.0031 liberal  
+ C dosis/correlacion C010      dosis 5 r=3 het=grow forma=null                                                      tipo I               0.0706 0.0031 liberal  
+ C dosis/correlacion C011      dosis 4 r=5 het=grow forma=null                                                      tipo I               0.0572 0.0031 liberal  
+ C dosis/correlacion C057      correlacion n=12 rho=0 normal                                                        tipo I               0.0570 0.0031 liberal  
+ C dosis/correlacion C007      dosis 4 r=2 het=grow forma=null                                                      cobertura            0.9312 0.0031 baja     
+ C dosis/correlacion C008      dosis 5 r=2 het=grow forma=null                                                      cobertura            0.9194 0.0031 baja     
+ C dosis/correlacion C009      dosis 4 r=3 het=grow forma=null                                                      cobertura            0.9362 0.0031 baja     
+ C dosis/correlacion C010      dosis 5 r=3 het=grow forma=null                                                      cobertura            0.9294 0.0031 baja     
+ C dosis/correlacion C011      dosis 4 r=5 het=grow forma=null                                                      cobertura            0.9428 0.0031 baja     
+ C dosis/correlacion C025      dosis 4 r=2 het=grow forma=linear                                                    cobertura            0.9324 0.0031 baja     
+ C dosis/correlacion C026      dosis 5 r=2 het=grow forma=linear                                                    cobertura            0.9200 0.0031 baja     
+ C dosis/correlacion C027      dosis 4 r=3 het=grow forma=linear                                                    cobertura            0.9376 0.0031 baja     
+ C dosis/correlacion C028      dosis 5 r=3 het=grow forma=linear                                                    cobertura            0.9310 0.0031 baja     
+ C dosis/correlacion C043      dosis 4 r=2 het=grow forma=sat                                                       cobertura            0.9240 0.0031 baja     
+ C dosis/correlacion C044      dosis 5 r=2 het=grow forma=sat                                                       cobertura            0.9240 0.0031 baja     
+ C dosis/correlacion C045      dosis 4 r=3 het=grow forma=sat                                                       cobertura            0.9414 0.0031 baja     
+ C dosis/correlacion C046      dosis 5 r=3 het=grow forma=sat                                                       cobertura            0.9258 0.0031 baja     
+ C dosis/correlacion C055      correlacion n=5 rho=0 normal                                                         cobertura            0.9180 0.0031 baja     
+ C dosis/correlacion C063      correlacion n=5 rho=0 lognormal                                                      cobertura            0.9184 0.0031 baja     
+ D pareado           A015      pareado k=2 n=3 asim05 delta=0 mean                                                  tipo I               0.0774 0.0031 liberal  
+ D pareado           A016      pareado k=2 n=4 asim05 delta=0 mean                                                  tipo I               0.0830 0.0031 liberal  
+ D pareado           A017      pareado k=2 n=5 asim05 delta=0 mean                                                  tipo I               0.0822 0.0031 liberal  
+ D pareado           A018      pareado k=2 n=6 asim05 delta=0 mean                                                  tipo I               0.0866 0.0031 liberal  
+ D pareado           A019      pareado k=2 n=8 asim05 delta=0 mean                                                  tipo I               0.0742 0.0031 liberal  
+ D pareado           A020      pareado k=2 n=10 asim05 delta=0 mean                                                 tipo I               0.0854 0.0031 liberal  
+ D pareado           A021      pareado k=2 n=15 asim05 delta=0 mean                                                 tipo I               0.0728 0.0031 liberal  
+ D pareado           A022      pareado k=2 n=3 asim delta=0 mean                                                    tipo I               0.1622 0.0031 liberal  
+ D pareado           A023      pareado k=2 n=4 asim delta=0 mean                                                    tipo I               0.1758 0.0031 liberal  
+ D pareado           A024      pareado k=2 n=5 asim delta=0 mean                                                    tipo I               0.1784 0.0031 liberal  
+ D pareado           A025      pareado k=2 n=6 asim delta=0 mean                                                    tipo I               0.1802 0.0031 liberal  
+ D pareado           A026      pareado k=2 n=8 asim delta=0 mean                                                    tipo I               0.1626 0.0031 liberal  
+ D pareado           A027      pareado k=2 n=10 asim delta=0 mean                                                   tipo I               0.1526 0.0031 liberal  
+ D pareado           A028      pareado k=2 n=15 asim delta=0 mean                                                   tipo I               0.1532 0.0031 liberal  
+ D pareado           A074      pareado k=2 n=6 normal delta=0 trimmed                                               tipo I               0.0572 0.0031 liberal  
+ D pareado           A075      pareado k=2 n=8 normal delta=0 trimmed                                               tipo I               0.0614 0.0031 liberal  
+ D pareado           A076      pareado k=2 n=10 normal delta=0 trimmed                                              tipo I               0.0576 0.0031 liberal  
+ D pareado           A077      pareado k=2 n=15 normal delta=0 trimmed                                              tipo I               0.0570 0.0031 liberal  
+ D pareado           A141      pareado k=3 n=3 asim05 delta=0 mean                                                  por familia          0.0674 0.0031 liberal  
+ D pareado           A142      pareado k=3 n=4 asim05 delta=0 mean                                                  por familia          0.0796 0.0031 liberal  
+ D pareado           A143      pareado k=3 n=5 asim05 delta=0 mean                                                  por familia          0.0854 0.0031 liberal  
+ D pareado           A144      pareado k=3 n=6 asim05 delta=0 mean                                                  por familia          0.0850 0.0031 liberal  
+ D pareado           A145      pareado k=3 n=8 asim05 delta=0 mean                                                  por familia          0.0904 0.0031 liberal  
+ D pareado           A146      pareado k=3 n=10 asim05 delta=0 mean                                                 por familia          0.0824 0.0031 liberal  
+ D pareado           A147      pareado k=3 n=15 asim05 delta=0 mean                                                 por familia          0.0766 0.0031 liberal  
+ D pareado           A148      pareado k=3 n=3 asim delta=0 mean                                                    por familia          0.1696 0.0031 liberal  
+ D pareado           A149      pareado k=3 n=4 asim delta=0 mean                                                    por familia          0.2068 0.0031 liberal  
+ D pareado           A150      pareado k=3 n=5 asim delta=0 mean                                                    por familia          0.2178 0.0031 liberal  
+ D pareado           A151      pareado k=3 n=6 asim delta=0 mean                                                    por familia          0.2206 0.0031 liberal  
+ D pareado           A152      pareado k=3 n=8 asim delta=0 mean                                                    por familia          0.2196 0.0031 liberal  
+ D pareado           A153      pareado k=3 n=10 asim delta=0 mean                                                   por familia          0.2072 0.0031 liberal  
+ D pareado           A154      pareado k=3 n=15 asim delta=0 mean                                                   por familia          0.1950 0.0031 liberal  
+ D pareado           A015      pareado k=2 n=3 asim05 delta=0 mean                                                  cobertura            0.9226 0.0031 baja     
+ D pareado           A016      pareado k=2 n=4 asim05 delta=0 mean                                                  cobertura            0.9170 0.0031 baja     
+ D pareado           A017      pareado k=2 n=5 asim05 delta=0 mean                                                  cobertura            0.9178 0.0031 baja     
+ D pareado           A018      pareado k=2 n=6 asim05 delta=0 mean                                                  cobertura            0.9134 0.0031 baja     
+ D pareado           A019      pareado k=2 n=8 asim05 delta=0 mean                                                  cobertura            0.9258 0.0031 baja     
+ D pareado           A020      pareado k=2 n=10 asim05 delta=0 mean                                                 cobertura            0.9146 0.0031 baja     
+ D pareado           A021      pareado k=2 n=15 asim05 delta=0 mean                                                 cobertura            0.9272 0.0031 baja     
+ D pareado           A022      pareado k=2 n=3 asim delta=0 mean                                                    cobertura            0.8378 0.0031 baja     
+ D pareado           A023      pareado k=2 n=4 asim delta=0 mean                                                    cobertura            0.8242 0.0031 baja     
+ D pareado           A024      pareado k=2 n=5 asim delta=0 mean                                                    cobertura            0.8216 0.0031 baja     
+ D pareado           A025      pareado k=2 n=6 asim delta=0 mean                                                    cobertura            0.8198 0.0031 baja     
+ D pareado           A026      pareado k=2 n=8 asim delta=0 mean                                                    cobertura            0.8374 0.0031 baja     
+ D pareado           A027      pareado k=2 n=10 asim delta=0 mean                                                   cobertura            0.8474 0.0031 baja     
+ D pareado           A028      pareado k=2 n=15 asim delta=0 mean                                                   cobertura            0.8468 0.0031 baja     
+ D pareado           A050      pareado k=2 n=3 asim05 delta=0 rank                                                  cobertura            0.7368 0.0061 baja     
+ D pareado           A052      pareado k=2 n=5 asim05 delta=0 rank                                                  cobertura            0.9290 0.0034 baja     
+ D pareado           A057      pareado k=2 n=3 asim delta=0 rank                                                    cobertura            0.7254 0.0061 baja     
+ D pareado           A058      pareado k=2 n=4 asim delta=0 rank                                                    cobertura            0.8638 0.0047 baja     
+ D pareado           A059      pareado k=2 n=5 asim delta=0 rank                                                    cobertura            0.9154 0.0034 baja     
+ D pareado           A074      pareado k=2 n=6 normal delta=0 trimmed                                               cobertura            0.9430 0.0031 baja     
+ D pareado           A075      pareado k=2 n=8 normal delta=0 trimmed                                               cobertura            0.9386 0.0031 baja     
+ D pareado           A076      pareado k=2 n=10 normal delta=0 trimmed                                              cobertura            0.9424 0.0031 baja     
+ D pareado           A077      pareado k=2 n=15 normal delta=0 trimmed                                              cobertura            0.9432 0.0031 baja     
+ D pareado           A085      pareado k=2 n=3 asim05 delta=0 trimmed                                               cobertura            0.9430 0.0031 baja     
+ D pareado           A087      pareado k=2 n=5 asim05 delta=0 trimmed                                               cobertura            0.9422 0.0031 baja     
+ D pareado           A088      pareado k=2 n=6 asim05 delta=0 trimmed                                               cobertura            0.9392 0.0031 baja     
+ D pareado           A089      pareado k=2 n=8 asim05 delta=0 trimmed                                               cobertura            0.9426 0.0031 baja     
+ D pareado           A090      pareado k=2 n=10 asim05 delta=0 trimmed                                              cobertura            0.9362 0.0031 baja     
+ D pareado           A091      pareado k=2 n=15 asim05 delta=0 trimmed                                              cobertura            0.9354 0.0031 baja     
+ D pareado           A092      pareado k=2 n=3 asim delta=0 trimmed                                                 cobertura            0.9256 0.0031 baja     
+ D pareado           A093      pareado k=2 n=4 asim delta=0 trimmed                                                 cobertura            0.9312 0.0031 baja     
+ D pareado           A094      pareado k=2 n=5 asim delta=0 trimmed                                                 cobertura            0.9420 0.0031 baja     
+ D pareado           A095      pareado k=2 n=6 asim delta=0 trimmed                                                 cobertura            0.9242 0.0031 baja     
+ D pareado           A096      pareado k=2 n=8 asim delta=0 trimmed                                                 cobertura            0.9284 0.0031 baja     
+ D pareado           A097      pareado k=2 n=10 asim delta=0 trimmed                                                cobertura            0.9204 0.0031 baja     
+ D pareado           A098      pareado k=2 n=15 asim delta=0 trimmed                                                cobertura            0.9258 0.0031 baja     
+ D pareado           A110      pareado k=2 n=8 normal delta=1 mean                                                  cobertura            0.9434 0.0031 baja     
+ D pareado           A124      pareado k=2 n=8 normal delta=1 trimmed                                               cobertura            0.9426 0.0031 baja     
+ D pareado           A125      pareado k=2 n=10 normal delta=1 trimmed                                              cobertura            0.9416 0.0031 baja     
+ D pareado           A126      pareado k=2 n=15 normal delta=1 trimmed                                              cobertura            0.9394 0.0031 baja     
+
+== Motor: 1.0.1 frente a la validación de la 2.4.0 (380 métricas comunes de 380) ==
+diferencia absoluta: mediana 0.0000, máxima 0.0000
+veredictos:
+              ahora
+antes              conservative LIBERAL LOW  OK
+               124            0       0   0   0
+  conservative   0           35       0   0   0
+  LIBERAL        0            0      17   0   0
+  LOW            0            0       0  12   0
+  OK             0            0       0   0 192
+
+== Tiempos ==
+    job                    script reps cores minutes status
+ engine         validate_engine.R 1000    24   17.31      0
+      a       fase_a/fase_a_app.R  500    24    7.73      0
+      b       fase_b/fase_b_app.R 2000    24    3.87      0
+      c       fase_c/fase_c_app.R 5000    24    2.31      0
+      d       fase_d/fase_d_app.R 5000    24   12.18      0
+  mixto fase_d/fase_d_mixto_app.R 2000    24    5.75      0

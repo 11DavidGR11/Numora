@@ -1,0 +1,57 @@
+N4 -- IC del tamaño del efecto de cada par: antes (95 % individual) y ahora (el ajuste de su comparación).
+Tiempo: 536 s con 24 núcleos.
+ES_sin0_ns: IC del tamaño del efecto sin el 0 y par no significativo; ES_con0_s: par significativo con el 0 en el IC.
+dif_con0_s: par significativo (Holm) con el 0 en el IC de la diferencia (Bonferroni).
+cob_ind: cobertura por par; cob_sim: todos los pares de la réplica a la vez.
+nivel_tabla: el nivel que la tabla da al IC del tamaño del efecto (Games-Howell: el de familia, simultáneo; Holm: el de Bonferroni).
+dif_con0_s cuenta también los pares de Games-Howell: ahí es 0 por construcción.
+sin_IC: pares sin IC del tamaño del efecto (bootstrap con n < 10).
+
+      familia k  n delta  DE reps pares  sig sin_IC ES_sin0_ns_antes
+      GH d_av 3  3   1.5   1 4800 14400  956      0              916
+      GH d_av 3  3   2.5   1 4800 14400 2245      0             1742
+      GH d_av 4  4   1.5   1 4800 28800 1503      0             2887
+      GH d_av 5  6   1.0   1 4800 48000 1303      0             4181
+      GH d_av 4  3   2.5   1 2400 14400 1101      0             1833
+      GH d_av 4  4   0.0   1 2400 14400  146      0              405
+      GH d_av 4  4   1.5 1/2 2400 14400  666      0             1208
+      GH d_av 4 10   1.0   1 2400 14400 1356      0             1846
+ control d_av 4  4   1.5   1 2400  7200  705      0                0
+        MW PS 4  6   1.5   1 2400 14400 1051      0             2287
+        MW PS 3 10   1.0   1 2400  7200 1246      0              950
+     Yuen AKP 3 10   1.0   1 2400  7200 1018      0             1201
+ ES_sin0_ns_ahora ES_con0_s_antes ES_con0_s_ahora dif_con0_s cob_ind_antes
+                0               0               0          0         0.963
+                0               0               0          0         0.961
+                0               0               0          0         0.958
+                0               0               0          0         0.953
+                0               0               0          0         0.964
+                0               0               0          0         0.962
+                0               0               0          0         0.950
+                0               0               0          0         0.947
+                0              90              90         90         0.987
+                0               0             177        177         0.960
+                0               0             110        110         0.951
+              499              49             182         92         0.958
+ cob_ind_ahora cob_sim_antes cob_sim_ahora nivel_tabla_min nivel_tabla_max
+         0.984         0.902         0.957           0.950           0.950
+         0.982         0.897         0.951           0.950           0.950
+         0.990         0.817         0.951           0.950           0.950
+         0.993         0.717         0.946           0.950           0.950
+         0.989         0.832         0.942           0.950           0.950
+         0.990         0.836         0.952           0.950           0.950
+         0.987         0.798         0.935           0.950           0.950
+         0.989         0.781         0.944           0.950           0.950
+         0.987         0.965         0.965           0.983           0.983
+         0.990         0.819         0.947           0.992           0.992
+         0.982         0.877         0.953           0.983           0.983
+         0.984         0.894         0.956           0.983           0.983
+
+Nivel individual equivalente de Games-Howell (confianza de familia 0,95):
+ gl nivel.3 nivel.4 nivel.5 nivel.6
+  2  0.9724  0.9798  0.9835  0.9858
+  3  0.9750  0.9830  0.9869  0.9892
+  4  0.9765  0.9848  0.9887  0.9910
+  6  0.9780  0.9866  0.9905  0.9927
+ 10  0.9792  0.9879  0.9919  0.9940
+ 30  0.9804  0.9892  0.9931  0.9951

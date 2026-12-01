@@ -1,0 +1,570 @@
+Numora 1.0.1 -- simulation study, 1000 replicates per scenario (55 scenarios)
+R 4.6.1, 24 processes, chunks of 50, seed 20260929 + 7919 * scenario + chunk
+
+One factor (S01-S23), same layout as the 2.0.0 run
+ Sc  Truth  Estimand Test          Reject Cover Bias   FWER  SimCov Pooled Flag                 
+ S01 null   mean     welch_t       0.045  0.955 -0.001              0.046                       
+ S01 null   trimmed  yuen          0.054  0.946 -0.008              0.046                       
+ S01 null   rank     mann_whitney  0.042  0.958 -0.004              0.046                       
+ S02 effect mean     welch_t       0.534  0.963 -0.028              0.540                       
+ S02 effect trimmed  yuen          0.445  0.965 -0.030              0.540                       
+ S02 effect rank     mann_whitney  0.493  0.967 -0.031              0.540                       
+ S03 null   mean     welch_t       0.036  0.964 0.013               0.045                       
+ S03 null   trimmed  yuen          0.044  0.956 0.007               0.045                       
+ S03 null   rank     mann_whitney  0.055  0.945 0.011               0.045                       
+ S04 null   mean     welch_t       0.065  0.935 -0.015              0.227                       
+ S04 null   trimmed  yuen          0.062  0.938 -0.008              0.227                       
+ S04 null   rank     mann_whitney  0.124  0.876 -0.022              0.227  type I coverage      
+ S05 null   mean     welch_t       0.038  0.962 -0.045              0.004                       
+ S05 null   trimmed  yuen          0.039  0.961 -0.049              0.004                       
+ S05 null   rank     mann_whitney  0.009  0.991 -0.046              0.004  type I coverage      
+ S06 null   mean     welch_t       0.035  0.965 0.015               0.039                       
+ S06 null   trimmed  yuen          0.035  0.965 0.015               0.039                       
+ S06 null   rank     mann_whitney  0.024  0.976 0.018               0.039  type I coverage      
+ S07 null   mean     welch_t       0.055  0.945 -0.019              0.043                       
+ S07 null   trimmed  yuen          0.043  0.957 -0.020              0.043                       
+ S07 null   rank     mann_whitney  0.046  0.954 -0.017              0.043                       
+ S08 null   mean     welch_t       0.037  0.963 -0.001              0.041                       
+ S08 null   trimmed  yuen          0.038  0.962 0.012               0.041                       
+ S08 null   rank     mann_whitney  0.057  0.943 0.007               0.041                       
+ S09 effect mean     welch_t       0.390  0.966 -0.001              0.398                       
+ S09 effect trimmed  yuen          0.538  0.968 -0.004              0.398                       
+ S09 effect rank     mann_whitney  0.693  0.958 -0.008              0.398                       
+ S10 null   mean     welch_t       0.050  0.950 0.036               0.051                       
+ S10 null   trimmed  yuen          0.048  0.952 0.032               0.051                       
+ S10 null   rank     mann_whitney  0.056  0.944 0.033               0.051                       
+ S11 effect mean     welch_t       0.537  0.952 0.020               0.539                       
+ S11 effect trimmed  yuen          0.688  0.948 0.009               0.539                       
+ S11 effect rank     mann_whitney  0.681  0.939 0.012               0.539                       
+ S12 effect mean     welch_t       0.335  0.964 -0.023              0.340                       
+ S12 effect trimmed  yuen          0.514  0.956 -0.015              0.340                       
+ S12 effect rank     mann_whitney  0.520  0.953 -0.015              0.340                       
+ S13 null   mean     welch_anova   0.065               0.063 0.937  0.170                       
+ S13 null   trimmed  trimmed_anova 0.086               0.077 0.923  0.170  type I FWER sim. cov.
+ S13 null   rank     kruskal       0.116               0.095 0.905  0.170  type I FWER sim. cov.
+ S14 effect mean     welch_anova   0.626                     0.943  0.645                       
+ S14 effect trimmed  trimmed_anova 0.537                     0.952  0.645                       
+ S14 effect rank     kruskal       0.626                     0.950  0.645                       
+ S15 null   mean     welch_anova   0.059               0.023 0.977  0.042                       
+ S15 null   trimmed  trimmed_anova 0.055               0.029 0.971  0.042                       
+ S15 null   rank     kruskal       0.042               0.036 0.964  0.042                       
+ S16 null   mean     welch_anova   0.037               0.040 0.960  0.063                       
+ S16 null   trimmed  trimmed_anova 0.037               0.024 0.976  0.063                       
+ S16 null   rank     kruskal       0.015               0.000        0.063  type I               
+ S17 effect mean     welch_anova   0.279                     0.962  0.388                       
+ S17 effect trimmed  trimmed_anova 0.279                     0.982  0.388                       
+ S17 effect rank     kruskal       0.120                            0.388                       
+ S18 effect mean     welch_anova   0.768                     0.955  0.926                       
+ S18 effect trimmed  trimmed_anova 0.768                     0.970  0.926                       
+ S18 effect rank     kruskal       0.576                            0.926                       
+ S19 null   mean     welch_anova   0.042               0.049 0.951  0.067                       
+ S19 null   trimmed  trimmed_anova 0.042               0.025 0.975  0.067                       
+ S19 null   rank     kruskal       0.022               0.000        0.067  type I               
+ S20 null   mean     welch_anova   0.034               0.038 0.962  0.048                       
+ S20 null   trimmed  trimmed_anova 0.034               0.026 0.974  0.048                       
+ S20 null   rank     kruskal       0.010               0.000        0.048  type I               
+ S21 null   mean     welch_anova   0.063               0.073 0.927  0.056                       
+ S21 null   trimmed  trimmed_anova 0.077               0.066 0.934  0.056  type I               
+ S21 null   rank     kruskal       0.035               0.015        0.056                       
+ S22 null   mean     welch_anova   0.071               0.073 0.927  0.146                       
+ S22 null   trimmed  trimmed_anova 0.071               0.061 0.939  0.146                       
+ S22 null   rank     kruskal       0.070               0.046        0.146                       
+ S23 effect mean     welch_anova   0.472                     0.934  0.565                       
+ S23 effect trimmed  trimmed_anova 0.417                     0.965  0.565                       
+ S23 effect rank     kruskal       0.495                            0.565                       
+
+Reject: type I error (null) or power (effect). Cover: coverage of the 95% CI (k = 2).
+FWER / SimCov: familywise error and simultaneous coverage of the pairwise comparisons (k > 2).
+Flag: outside Bradley's band (as in 2.0.0). 9 of 69 rows flagged.
+
+Against the control (mean estimand, Welch t + Holm, margin +/-10%):
+ Scenario Truth  Ctrl_reject Ctrl_simcov Pct_cov Pct_bias Tost_equiv Perm_reject
+ S16      null   0.034       0.966       0.966   0.180    0.021      0.053      
+ S17      effect 0.264       0.975       0.971   0.543    0.002      0.307      
+ S18      effect 0.367       0.966       0.966   0.085    0.029      0.794      
+ S19      null   0.041       0.959       0.962   0.461    0.002      0.070      
+ S20      null   0.031       0.969       0.968   0.010    0.775      0.042      
+
+Two factors (S24-S33): rejection rate of each term (engine vs classical type II F)
+ Scenario Term Truth  Engine Classical_F Test_used        
+ S24      A    null   0.025  0.042       welch_james: 1000
+ S24      B    null   0.041  0.063       welch_james: 1000
+ S24      AxB  null   0.032  0.046       welch_james: 1000
+ S25      A    null   0.040  0.050       welch_james: 1000
+ S25      B    null   0.038  0.040       welch_james: 1000
+ S25      AxB  null   0.045  0.055       welch_james: 1000
+ S26      A    null   0.065  0.087       welch_james: 1000
+ S26      B    null   0.064  0.093       welch_james: 1000
+ S26      AxB  null   0.052  0.074       welch_james: 1000
+ S27      A    null   0.060  0.075       welch_james: 1000
+ S27      B    null   0.056  0.074       welch_james: 1000
+ S27      AxB  null   0.051  0.062       welch_james: 1000
+ S28      A    null   0.034  0.055       welch_james: 1000
+ S28      B    null   0.037  0.054       welch_james: 1000
+ S28      AxB  null   0.037  0.055       welch_james: 1000
+ S29      A    null   0.042  0.044       welch_james: 1000
+ S29      B    null   0.038  0.037       welch_james: 1000
+ S29      AxB  null   0.033  0.034       welch_james: 1000
+ S30      A    null   0.047  0.074       welch_james: 1000
+ S30      B    null   0.036  0.056       welch_james: 1000
+ S30      AxB  effect 0.811  0.872       welch_james: 1000
+ S31      A    effect 0.606  0.638       welch_james: 1000
+ S31      B    null   0.048  0.056       welch_james: 1000
+ S31      AxB  null   0.051  0.059       welch_james: 1000
+ S32      A    null   0.051  0.051       classical: 1000  
+ S32      B    null   0.044  0.044       classical: 1000  
+ S32      AxB  null   0.059  0.059       classical: 1000  
+ S33      A    null   0.053  0.053       classical: 1000  
+ S33      B    null   0.059  0.059       classical: 1000  
+ S33      AxB  null   0.059  0.059       classical: 1000  
+
+All results with their targets. Verdict: OK within 2 Monte Carlo SE of the target; LIBERAL / LOW outside on the wrong side;
+conservative outside on the safe side (one-sided targets have no conservative side).
+
+ Scenario Item                                                                                Expected           Value  MCSE  R    Verdict      Note             
+ S01      mean (welch_t)                                                                      type I (0.05)      0.045  0.007 1000 OK                            
+ S01      mean (welch_t) 95% CI                                                               coverage (0.95)    0.955  0.007 1000 OK                            
+ S01      trimmed (yuen)                                                                      type I (0.05)      0.054  0.007 1000 OK                            
+ S01      trimmed (yuen) 95% CI                                                               coverage (0.95)    0.946  0.007 1000 OK                            
+ S01      rank (mann_whitney)                                                                 type I (0.05)      0.042  0.007 1000 OK                            
+ S01      rank (mann_whitney) 95% CI                                                          coverage (0.95)    0.958  0.007 1000 OK                            
+ S01      Student t (reference)                                                               info               0.046        1000                               
+ S02      mean (welch_t)                                                                      power              0.534        1000                               
+ S02      mean (welch_t) 95% CI                                                               coverage (0.95)    0.963  0.007 1000 OK                            
+ S02      trimmed (yuen)                                                                      power              0.445        1000                               
+ S02      trimmed (yuen) 95% CI                                                               coverage (0.95)    0.965  0.007 1000 conservative                  
+ S02      rank (mann_whitney)                                                                 power              0.493        1000                               
+ S02      rank (mann_whitney) 95% CI                                                          coverage (0.95)    0.967  0.007 1000 conservative                  
+ S02      Student t (reference)                                                               info               0.540        1000                               
+ S03      mean (welch_t)                                                                      type I (0.05)      0.036  0.007 1000 conservative                  
+ S03      mean (welch_t) 95% CI                                                               coverage (0.95)    0.964  0.007 1000 conservative                  
+ S03      trimmed (yuen)                                                                      type I (0.05)      0.044  0.007 1000 OK                            
+ S03      trimmed (yuen) 95% CI                                                               coverage (0.95)    0.956  0.007 1000 OK                            
+ S03      rank (mann_whitney)                                                                 type I (0.05)      0.055  0.007 1000 OK                            
+ S03      rank (mann_whitney) 95% CI                                                          coverage (0.95)    0.945  0.007 1000 OK                            
+ S03      Student t (reference)                                                               info               0.045        1000                               
+ S04      mean (welch_t)                                                                      type I (0.05)      0.065  0.007 1000 LIBERAL                       
+ S04      mean (welch_t) 95% CI                                                               coverage (0.95)    0.935  0.007 1000 LOW                           
+ S04      trimmed (yuen)                                                                      type I (0.05)      0.062  0.007 1000 OK                            
+ S04      trimmed (yuen) 95% CI                                                               coverage (0.95)    0.938  0.007 1000 OK                            
+ S04      rank (mann_whitney)                                                                 type I (0.05)      0.124  0.007 1000 LIBERAL                       
+ S04      rank (mann_whitney) 95% CI                                                          coverage (0.95)    0.876  0.007 1000 LOW                           
+ S04      Student t (reference)                                                               info               0.227        1000                               
+ S05      mean (welch_t)                                                                      type I (0.05)      0.038  0.007 1000 OK                            
+ S05      mean (welch_t) 95% CI                                                               coverage (0.95)    0.962  0.007 1000 OK                            
+ S05      trimmed (yuen)                                                                      type I (0.05)      0.039  0.007 1000 OK                            
+ S05      trimmed (yuen) 95% CI                                                               coverage (0.95)    0.961  0.007 1000 OK                            
+ S05      rank (mann_whitney)                                                                 type I (0.05)      0.009  0.007 1000 conservative                  
+ S05      rank (mann_whitney) 95% CI                                                          coverage (0.95)    0.991  0.007 1000 conservative                  
+ S05      Student t (reference)                                                               info               0.004        1000                               
+ S06      mean (welch_t)                                                                      type I (0.05)      0.035  0.007 1000 conservative                  
+ S06      mean (welch_t) 95% CI                                                               coverage (0.95)    0.965  0.007 1000 conservative                  
+ S06      trimmed (yuen)                                                                      type I (0.05)      0.035  0.007 1000 conservative                  
+ S06      trimmed (yuen) 95% CI                                                               coverage (0.95)    0.965  0.007 1000 conservative                  
+ S06      rank (mann_whitney)                                                                 type I (0.05)      0.024  0.007 1000 conservative                  
+ S06      rank (mann_whitney) 95% CI                                                          coverage (0.95)    0.976  0.007 1000 conservative                  
+ S06      Student t (reference)                                                               info               0.039        1000                               
+ S07      mean (welch_t)                                                                      type I (0.05)      0.055  0.007 1000 OK                            
+ S07      mean (welch_t) 95% CI                                                               coverage (0.95)    0.945  0.007 1000 OK                            
+ S07      trimmed (yuen)                                                                      type I (0.05)      0.043  0.007 1000 OK                            
+ S07      trimmed (yuen) 95% CI                                                               coverage (0.95)    0.957  0.007 1000 OK                            
+ S07      rank (mann_whitney)                                                                 type I (0.05)      0.046  0.007 1000 OK                            
+ S07      rank (mann_whitney) 95% CI                                                          coverage (0.95)    0.954  0.007 1000 OK                            
+ S07      Student t (reference)                                                               info               0.043        1000                               
+ S08      mean (welch_t)                                                                      type I (0.05)      0.037  0.007 1000 OK                            
+ S08      mean (welch_t) 95% CI                                                               coverage (0.95)    0.963  0.007 1000 OK                            
+ S08      trimmed (yuen)                                                                      type I (0.05)      0.038  0.007 1000 OK                            
+ S08      trimmed (yuen) 95% CI                                                               coverage (0.95)    0.962  0.007 1000 OK                            
+ S08      rank (mann_whitney)                                                                 type I (0.05)      0.057  0.007 1000 OK                            
+ S08      rank (mann_whitney) 95% CI                                                          coverage (0.95)    0.943  0.007 1000 OK                            
+ S08      Student t (reference)                                                               info               0.041        1000                               
+ S09      mean (welch_t)                                                                      power              0.390        1000                               
+ S09      mean (welch_t) 95% CI                                                               coverage (0.95)    0.966  0.007 1000 conservative                  
+ S09      trimmed (yuen)                                                                      power              0.538        1000                               
+ S09      trimmed (yuen) 95% CI                                                               coverage (0.95)    0.968  0.007 1000 conservative                  
+ S09      rank (mann_whitney)                                                                 power              0.693        1000                               
+ S09      rank (mann_whitney) 95% CI                                                          coverage (0.95)    0.958  0.007 1000 OK                            
+ S09      Student t (reference)                                                               info               0.398        1000                               
+ S10      mean (welch_t)                                                                      type I (0.05)      0.050  0.007 1000 OK                            
+ S10      mean (welch_t) 95% CI                                                               coverage (0.95)    0.950  0.007 1000 OK                            
+ S10      trimmed (yuen)                                                                      type I (0.05)      0.048  0.007 1000 OK                            
+ S10      trimmed (yuen) 95% CI                                                               coverage (0.95)    0.952  0.007 1000 OK                            
+ S10      rank (mann_whitney)                                                                 type I (0.05)      0.056  0.007 1000 OK                            
+ S10      rank (mann_whitney) 95% CI                                                          coverage (0.95)    0.944  0.007 1000 OK                            
+ S10      Student t (reference)                                                               info               0.051        1000                               
+ S11      mean (welch_t)                                                                      power              0.537        1000                               
+ S11      mean (welch_t) 95% CI                                                               coverage (0.95)    0.952  0.007 1000 OK                            
+ S11      trimmed (yuen)                                                                      power              0.688        1000                               
+ S11      trimmed (yuen) 95% CI                                                               coverage (0.95)    0.948  0.007 1000 OK                            
+ S11      rank (mann_whitney)                                                                 power              0.681        1000                               
+ S11      rank (mann_whitney) 95% CI                                                          coverage (0.95)    0.939  0.007 1000 OK                            
+ S11      Student t (reference)                                                               info               0.539        1000                               
+ S12      mean (welch_t)                                                                      power              0.335        1000                               
+ S12      mean (welch_t) 95% CI                                                               coverage (0.95)    0.964  0.007 1000 conservative                  
+ S12      trimmed (yuen)                                                                      power              0.514        1000                               
+ S12      trimmed (yuen) 95% CI                                                               coverage (0.95)    0.956  0.007 1000 OK                            
+ S12      rank (mann_whitney)                                                                 power              0.520        1000                               
+ S12      rank (mann_whitney) 95% CI                                                          coverage (0.95)    0.953  0.007 1000 OK                            
+ S12      Student t (reference)                                                               info               0.340        1000                               
+ S13      mean (welch_anova)                                                                  type I (0.05)      0.065  0.007 1000 LIBERAL                       
+ S13      mean pairs                                                                          FWER (<= 0.05)     0.063  0.007 1000 OK                            
+ S13      mean pairs                                                                          coverage (>= 0.95) 0.937  0.007 1000 OK                            
+ S13      trimmed (trimmed_anova)                                                             type I (0.05)      0.086  0.007 1000 LIBERAL                       
+ S13      trimmed pairs                                                                       FWER (<= 0.05)     0.077  0.007 1000 LIBERAL                       
+ S13      trimmed pairs                                                                       coverage (>= 0.95) 0.923  0.007 1000 LOW                           
+ S13      rank (kruskal)                                                                      type I (0.05)      0.116  0.007 1000 LIBERAL                       
+ S13      rank pairs                                                                          FWER (<= 0.05)     0.095  0.007 1000 LIBERAL                       
+ S13      rank pairs                                                                          coverage (>= 0.95) 0.905  0.007 1000 LOW                           
+ S13      classical ANOVA (reference)                                                         info               0.170        1000                               
+ S14      mean (welch_anova)                                                                  power              0.626        1000                               
+ S14      mean pairs                                                                          coverage (>= 0.95) 0.943  0.007 1000 OK                            
+ S14      trimmed (trimmed_anova)                                                             power              0.537        1000                               
+ S14      trimmed pairs                                                                       coverage (>= 0.95) 0.952  0.007 1000 OK                            
+ S14      rank (kruskal)                                                                      power              0.626        1000                               
+ S14      rank pairs                                                                          coverage (>= 0.95) 0.950  0.007 1000 OK                            
+ S14      classical ANOVA (reference)                                                         info               0.645        1000                               
+ S15      mean (welch_anova)                                                                  type I (0.05)      0.059  0.007 1000 OK                            
+ S15      mean pairs                                                                          FWER (<= 0.05)     0.023  0.007 1000 OK                            
+ S15      mean pairs                                                                          coverage (>= 0.95) 0.977  0.007 1000 OK                            
+ S15      trimmed (trimmed_anova)                                                             type I (0.05)      0.055  0.007 1000 OK                            
+ S15      trimmed pairs                                                                       FWER (<= 0.05)     0.029  0.007 1000 OK                            
+ S15      trimmed pairs                                                                       coverage (>= 0.95) 0.971  0.007 1000 OK                            
+ S15      rank (kruskal)                                                                      type I (0.05)      0.042  0.007 1000 OK                            
+ S15      rank pairs                                                                          FWER (<= 0.05)     0.036  0.007 1000 OK                            
+ S15      rank pairs                                                                          coverage (>= 0.95) 0.964  0.007 1000 OK                            
+ S15      classical ANOVA (reference)                                                         info               0.042        1000                               
+ S16      mean (welch_anova)                                                                  type I (0.05)      0.037  0.007 1000 OK                            
+ S16      mean pairs                                                                          FWER (<= 0.05)     0.040  0.007 1000 OK                            
+ S16      mean pairs                                                                          coverage (>= 0.95) 0.960  0.007 1000 OK                            
+ S16      trimmed (trimmed_anova)                                                             type I (0.05)      0.037  0.007 1000 OK                            
+ S16      trimmed pairs                                                                       FWER (<= 0.05)     0.024  0.007 1000 OK                            
+ S16      trimmed pairs                                                                       coverage (>= 0.95) 0.976  0.007 1000 OK                            
+ S16      rank (kruskal)                                                                      type I (0.05)      0.015  0.007 1000 conservative                  
+ S16      rank pairs                                                                          FWER (<= 0.05)     0.000  0.007 1000 OK                            
+ S16      classical ANOVA (reference)                                                         info               0.063        1000                               
+ S16      control: Welch + Holm                                                               FWER (<= 0.05)     0.034  0.007 1000 OK                            
+ S16      control: Bonferroni CI of the differences                                           coverage (>= 0.95) 0.966  0.007 1000 OK                            
+ S16      control: CI of the % change                                                         coverage (>= 0.95) 0.966  0.007 1000 OK                            
+ S16      control: TOST +/-10 %                                                               power              0.021        1000                               
+ S16      control: exact permutation                                                          type I (0.05)      0.053  0.007 1000 OK                            
+ S17      mean (welch_anova)                                                                  power              0.279        1000                               
+ S17      mean pairs                                                                          coverage (>= 0.95) 0.962  0.007 1000 OK                            
+ S17      trimmed (trimmed_anova)                                                             power              0.279        1000                               
+ S17      trimmed pairs                                                                       coverage (>= 0.95) 0.982  0.007 1000 OK                            
+ S17      rank (kruskal)                                                                      power              0.120        1000                               
+ S17      classical ANOVA (reference)                                                         info               0.388        1000                               
+ S17      control: Welch + Holm                                                               power              0.264        1000                               
+ S17      control: Bonferroni CI of the differences                                           coverage (>= 0.95) 0.975  0.007 1000 OK                            
+ S17      control: CI of the % change                                                         coverage (>= 0.95) 0.971  0.007 1000 OK                            
+ S17      control: TOST +/-10 %                                                               FWER (<= 0.05)     0.002  0.007 1000 OK                            
+ S17      control: exact permutation                                                          power              0.307        1000                               
+ S18      mean (welch_anova)                                                                  power              0.768        1000                               
+ S18      mean pairs                                                                          coverage (>= 0.95) 0.955  0.007 1000 OK                            
+ S18      trimmed (trimmed_anova)                                                             power              0.768        1000                               
+ S18      trimmed pairs                                                                       coverage (>= 0.95) 0.970  0.007 1000 OK                            
+ S18      rank (kruskal)                                                                      power              0.576        1000                               
+ S18      classical ANOVA (reference)                                                         info               0.926        1000                               
+ S18      control: Welch + Holm                                                               power              0.367        1000                               
+ S18      control: Bonferroni CI of the differences                                           coverage (>= 0.95) 0.966  0.007 1000 OK                            
+ S18      control: CI of the % change                                                         coverage (>= 0.95) 0.966  0.007 1000 OK                            
+ S18      control: TOST +/-10 %                                                               FWER (<= 0.05)     0.029  0.007 1000 OK                            
+ S18      control: exact permutation                                                          power              0.794        1000                               
+ S19      mean (welch_anova)                                                                  type I (0.05)      0.042  0.007 1000 OK                            
+ S19      mean pairs                                                                          FWER (<= 0.05)     0.049  0.007 1000 OK                            
+ S19      mean pairs                                                                          coverage (>= 0.95) 0.951  0.007 1000 OK                            
+ S19      trimmed (trimmed_anova)                                                             type I (0.05)      0.042  0.007 1000 OK                            
+ S19      trimmed pairs                                                                       FWER (<= 0.05)     0.025  0.007 1000 OK                            
+ S19      trimmed pairs                                                                       coverage (>= 0.95) 0.975  0.007 1000 OK                            
+ S19      rank (kruskal)                                                                      type I (0.05)      0.022  0.007 1000 conservative                  
+ S19      rank pairs                                                                          FWER (<= 0.05)     0.000  0.007 1000 OK                            
+ S19      classical ANOVA (reference)                                                         info               0.067        1000                               
+ S19      control: Welch + Holm                                                               FWER (<= 0.05)     0.041  0.007 1000 OK                            
+ S19      control: Bonferroni CI of the differences                                           coverage (>= 0.95) 0.959  0.007 1000 OK                            
+ S19      control: CI of the % change                                                         coverage (>= 0.95) 0.962  0.007 1000 OK                            
+ S19      control: TOST +/-10 %                                                               power              0.002        1000                               
+ S19      control: exact permutation                                                          type I (0.05)      0.070  0.007 1000 LIBERAL                       
+ S20      mean (welch_anova)                                                                  type I (0.05)      0.034  0.007 1000 conservative                  
+ S20      mean pairs                                                                          FWER (<= 0.05)     0.038  0.007 1000 OK                            
+ S20      mean pairs                                                                          coverage (>= 0.95) 0.962  0.007 1000 OK                            
+ S20      trimmed (trimmed_anova)                                                             type I (0.05)      0.034  0.007 1000 conservative                  
+ S20      trimmed pairs                                                                       FWER (<= 0.05)     0.026  0.007 1000 OK                            
+ S20      trimmed pairs                                                                       coverage (>= 0.95) 0.974  0.007 1000 OK                            
+ S20      rank (kruskal)                                                                      type I (0.05)      0.010  0.007 1000 conservative                  
+ S20      rank pairs                                                                          FWER (<= 0.05)     0.000  0.007 1000 OK                            
+ S20      classical ANOVA (reference)                                                         info               0.048        1000                               
+ S20      control: Welch + Holm                                                               FWER (<= 0.05)     0.031  0.007 1000 OK                            
+ S20      control: Bonferroni CI of the differences                                           coverage (>= 0.95) 0.969  0.007 1000 OK                            
+ S20      control: CI of the % change                                                         coverage (>= 0.95) 0.968  0.007 1000 OK                            
+ S20      control: TOST +/-10 %                                                               power              0.775        1000                               
+ S20      control: exact permutation                                                          type I (0.05)      0.042  0.007 1000 OK                            
+ S21      mean (welch_anova)                                                                  type I (0.05)      0.063  0.007 1000 OK                            
+ S21      mean pairs                                                                          FWER (<= 0.05)     0.073  0.007 1000 LIBERAL                       
+ S21      mean pairs                                                                          coverage (>= 0.95) 0.927  0.007 1000 LOW                           
+ S21      trimmed (trimmed_anova)                                                             type I (0.05)      0.077  0.007 1000 LIBERAL                       
+ S21      trimmed pairs                                                                       FWER (<= 0.05)     0.066  0.007 1000 LIBERAL                       
+ S21      trimmed pairs                                                                       coverage (>= 0.95) 0.934  0.007 1000 LOW                           
+ S21      rank (kruskal)                                                                      type I (0.05)      0.035  0.007 1000 conservative                  
+ S21      rank pairs                                                                          FWER (<= 0.05)     0.015  0.007 1000 OK                            
+ S21      classical ANOVA (reference)                                                         info               0.056        1000                               
+ S22      mean (welch_anova)                                                                  type I (0.05)      0.071  0.007 1000 LIBERAL                       
+ S22      mean pairs                                                                          FWER (<= 0.05)     0.073  0.007 1000 LIBERAL                       
+ S22      mean pairs                                                                          coverage (>= 0.95) 0.927  0.007 1000 LOW                           
+ S22      trimmed (trimmed_anova)                                                             type I (0.05)      0.071  0.007 1000 LIBERAL                       
+ S22      trimmed pairs                                                                       FWER (<= 0.05)     0.061  0.007 1000 OK                            
+ S22      trimmed pairs                                                                       coverage (>= 0.95) 0.939  0.007 1000 OK                            
+ S22      rank (kruskal)                                                                      type I (0.05)      0.070  0.007 1000 LIBERAL                       
+ S22      rank pairs                                                                          FWER (<= 0.05)     0.046  0.007 1000 OK                            
+ S22      classical ANOVA (reference)                                                         info               0.146        1000                               
+ S23      mean (welch_anova)                                                                  power              0.472        1000                               
+ S23      mean pairs                                                                          coverage (>= 0.95) 0.934  0.007 1000 LOW                           
+ S23      trimmed (trimmed_anova)                                                             power              0.417        1000                               
+ S23      trimmed pairs                                                                       coverage (>= 0.95) 0.965  0.007 1000 OK                            
+ S23      rank (kruskal)                                                                      power              0.495        1000                               
+ S23      classical ANOVA (reference)                                                         info               0.565        1000                               
+ S24      term A                                                                              type I (0.05)      0.025  0.007 1000 conservative welch_james: 1000
+ S24      term A classical F (reference)                                                      info               0.042        1000                               
+ S24      term B                                                                              type I (0.05)      0.041  0.007 1000 OK           welch_james: 1000
+ S24      term B classical F (reference)                                                      info               0.063        1000                               
+ S24      term AxB                                                                            type I (0.05)      0.032  0.007 1000 conservative welch_james: 1000
+ S24      term AxB classical F (reference)                                                    info               0.046        1000                               
+ S25      term A                                                                              type I (0.05)      0.040  0.007 1000 OK           welch_james: 1000
+ S25      term A classical F (reference)                                                      info               0.050        1000                               
+ S25      term B                                                                              type I (0.05)      0.038  0.007 1000 OK           welch_james: 1000
+ S25      term B classical F (reference)                                                      info               0.040        1000                               
+ S25      term AxB                                                                            type I (0.05)      0.045  0.007 1000 OK           welch_james: 1000
+ S25      term AxB classical F (reference)                                                    info               0.055        1000                               
+ S26      term A                                                                              type I (0.05)      0.065  0.007 1000 LIBERAL      welch_james: 1000
+ S26      term A classical F (reference)                                                      info               0.087        1000                               
+ S26      term B                                                                              type I (0.05)      0.064  0.007 1000 LIBERAL      welch_james: 1000
+ S26      term B classical F (reference)                                                      info               0.093        1000                               
+ S26      term AxB                                                                            type I (0.05)      0.052  0.007 1000 OK           welch_james: 1000
+ S26      term AxB classical F (reference)                                                    info               0.074        1000                               
+ S27      term A                                                                              type I (0.05)      0.060  0.007 1000 OK           welch_james: 1000
+ S27      term A classical F (reference)                                                      info               0.075        1000                               
+ S27      term B                                                                              type I (0.05)      0.056  0.007 1000 OK           welch_james: 1000
+ S27      term B classical F (reference)                                                      info               0.074        1000                               
+ S27      term AxB                                                                            type I (0.05)      0.051  0.007 1000 OK           welch_james: 1000
+ S27      term AxB classical F (reference)                                                    info               0.062        1000                               
+ S28      term A                                                                              type I (0.05)      0.034  0.007 1000 conservative welch_james: 1000
+ S28      term A classical F (reference)                                                      info               0.055        1000                               
+ S28      term B                                                                              type I (0.05)      0.037  0.007 1000 OK           welch_james: 1000
+ S28      term B classical F (reference)                                                      info               0.054        1000                               
+ S28      term AxB                                                                            type I (0.05)      0.037  0.007 1000 OK           welch_james: 1000
+ S28      term AxB classical F (reference)                                                    info               0.055        1000                               
+ S29      term A                                                                              type I (0.05)      0.042  0.007 1000 OK           welch_james: 1000
+ S29      term A classical F (reference)                                                      info               0.044        1000                               
+ S29      term B                                                                              type I (0.05)      0.038  0.007 1000 OK           welch_james: 1000
+ S29      term B classical F (reference)                                                      info               0.037        1000                               
+ S29      term AxB                                                                            type I (0.05)      0.033  0.007 1000 conservative welch_james: 1000
+ S29      term AxB classical F (reference)                                                    info               0.034        1000                               
+ S30      term A                                                                              type I (0.05)      0.047  0.007 1000 OK           welch_james: 1000
+ S30      term A classical F (reference)                                                      info               0.074        1000                               
+ S30      term B                                                                              type I (0.05)      0.036  0.007 1000 conservative welch_james: 1000
+ S30      term B classical F (reference)                                                      info               0.056        1000                               
+ S30      term AxB                                                                            power              0.811        1000              welch_james: 1000
+ S30      term AxB classical F (reference)                                                    info               0.872        1000                               
+ S31      term A                                                                              power              0.606        1000              welch_james: 1000
+ S31      term A classical F (reference)                                                      info               0.638        1000                               
+ S31      term B                                                                              type I (0.05)      0.048  0.007 1000 OK           welch_james: 1000
+ S31      term B classical F (reference)                                                      info               0.056        1000                               
+ S31      term AxB                                                                            type I (0.05)      0.051  0.007 1000 OK           welch_james: 1000
+ S31      term AxB classical F (reference)                                                    info               0.059        1000                               
+ S32      term A                                                                              type I (0.05)      0.051  0.007 1000 OK           classical: 1000  
+ S32      term A classical F (reference)                                                      info               0.051        1000                               
+ S32      term B                                                                              type I (0.05)      0.044  0.007 1000 OK           classical: 1000  
+ S32      term B classical F (reference)                                                      info               0.044        1000                               
+ S32      term AxB                                                                            type I (0.05)      0.059  0.007 1000 OK           classical: 1000  
+ S32      term AxB classical F (reference)                                                    info               0.059        1000                               
+ S33      term A                                                                              type I (0.05)      0.053  0.007 1000 OK           classical: 1000  
+ S33      term A classical F (reference)                                                      info               0.053        1000                               
+ S33      term B                                                                              type I (0.05)      0.059  0.007 1000 OK           classical: 1000  
+ S33      term B classical F (reference)                                                      info               0.059        1000                               
+ S33      term AxB                                                                            type I (0.05)      0.059  0.007 1000 OK           classical: 1000  
+ S33      term AxB classical F (reference)                                                    info               0.059        1000                               
+ S34      Welch CI of the difference                                                          coverage (0.95)    0.969  0.007 1000 conservative                  
+ S34      d_av CI                                                                             coverage (0.95)    0.959  0.007 1000 OK                            
+ S34      d_av relative bias                                                                  info               0.004        1000                               
+ S34      d_av CI excludes 0 != Welch p < 0.05                                                count (0)          0            1000 OK                            
+ S34      PS CI                                                                               coverage (0.95)    0.925  0.007 1000 LOW                           
+ S34      Hodges-Lehmann CI: not estimable at 95 % (min. p 0.1)                               info               1.000        1000                               
+ S34      Hedges' g CI                                                                        coverage (0.95)    0.943  0.007 1000 OK                            
+ S34      Hedges' g relative bias                                                             info               0.014        1000                               
+ S35      Welch CI of the difference                                                          coverage (0.95)    0.963  0.007 1000 OK                            
+ S35      d_av CI                                                                             coverage (0.95)    0.965  0.007 1000 conservative                  
+ S35      d_av relative bias                                                                  info               -0.012       1000                               
+ S35      d_av CI excludes 0 != Welch p < 0.05                                                count (0)          0            1000 OK                            
+ S35      PS CI                                                                               coverage (0.95)    0.972  0.007 1000 conservative                  
+ S35      Hodges-Lehmann CI: not estimable at 95 % (min. p 0.1)                               info               1.000        1000                               
+ S35      Hedges' g CI                                                                        coverage (0.95)    0.955  0.007 1000 OK                            
+ S35      Hedges' g relative bias                                                             info               0.006        1000                               
+ S36      Welch CI of the difference                                                          coverage (0.95)    0.948  0.007 1000 OK                            
+ S36      d_av CI                                                                             coverage (0.95)    0.955  0.007 1000 OK                            
+ S36      d_av relative bias                                                                  info               0.036        1000                               
+ S36      d_av CI excludes 0 != Welch p < 0.05                                                count (0)          0            1000 OK                            
+ S36      PS CI                                                                               coverage (0.95)    0.945  0.007 1000 OK                            
+ S36      Hodges-Lehmann CI (when estimable)                                                  coverage (0.95)    0.905  0.007 1000 LOW                           
+ S37      Welch CI of the difference                                                          coverage (0.95)    0.952  0.007 1000 OK                            
+ S37      d_av CI                                                                             coverage (0.95)    0.950  0.007 1000 OK                            
+ S37      d_av relative bias                                                                  info               0.027        1000                               
+ S37      d_av CI excludes 0 != Welch p < 0.05                                                count (0)          0            1000 OK                            
+ S37      PS CI                                                                               coverage (0.95)    0.960  0.007 1000 OK                            
+ S37      Hodges-Lehmann CI (when estimable)                                                  coverage (0.95)    0.970  0.007 1000 conservative                  
+ S37      Hedges' g CI                                                                        coverage (0.95)    0.950  0.007 1000 OK                            
+ S37      Hedges' g relative bias                                                             info               0.027        1000                               
+ S37      AKP robust d CI (bootstrap)                                                         coverage (0.95)    0.955  0.007 1000 OK                            
+ S37      AKP relative bias                                                                   info               0.177        1000                               
+ S38      Welch CI of the difference                                                          coverage (0.95)    0.949  0.007 1000 OK                            
+ S38      d_av CI                                                                             coverage (0.95)    0.955  0.007 1000 OK                            
+ S38      d_av relative bias                                                                  info               0.002        1000                               
+ S38      d_av CI excludes 0 != Welch p < 0.05                                                count (0)          0            1000 OK                            
+ S38      PS CI                                                                               coverage (0.95)    0.964  0.007 1000 conservative                  
+ S38      Hodges-Lehmann CI (when estimable)                                                  coverage (0.95)    0.953  0.007 1000 OK                            
+ S38      Hedges' g CI                                                                        coverage (0.95)    0.954  0.007 1000 OK                            
+ S38      Hedges' g relative bias                                                             info               0.002        1000                               
+ S38      AKP robust d CI (bootstrap)                                                         coverage (0.95)    0.967  0.007 1000 conservative                  
+ S38      AKP relative bias                                                                   info               -0.004       1000                               
+ S39      d_av, Games-Howell level - per pair                                                 coverage (>= 0.95) 0.988  0.003 6000 OK                            
+ S39      d_av, Games-Howell level - simultaneous                                             coverage (>= 0.95) 0.935  0.007 1000 LOW                           
+ S39      d_av CI excludes 0 != Games-Howell significant                                      count (0)          0            6000 OK                            
+ S39      PS, Bonferroni (Mann-Whitney + Holm) - per pair                                     coverage (>= 0.95) 0.994  0.003 6000 OK                            
+ S39      PS, Bonferroni (Mann-Whitney + Holm) - simultaneous                                 coverage (>= 0.95) 0.965  0.007 1000 OK                            
+ S39      PS, Bonferroni (Mann-Whitney + Holm) - CI excludes null != Holm significant (pairs) info               0.000        6000                               
+ S40      d_av, Games-Howell level - per pair                                                 coverage (>= 0.95) 0.973  0.004 3000 OK                            
+ S40      d_av, Games-Howell level - simultaneous                                             coverage (>= 0.95) 0.931  0.007 1000 LOW                           
+ S40      d_av CI excludes 0 != Games-Howell significant                                      count (0)          0            3000 OK                            
+ S40      AKP, Bonferroni (Yuen + Holm) - per pair                                            coverage (>= 0.95) 0.976  0.004 3000 OK                            
+ S40      AKP, Bonferroni (Yuen + Holm) - simultaneous                                        coverage (>= 0.95) 0.939  0.007 1000 OK                            
+ S40      AKP, Bonferroni (Yuen + Holm) - CI excludes null != Holm significant (pairs)        info               276          3000                               
+ S40      PS, Bonferroni (Mann-Whitney + Holm) - per pair                                     coverage (>= 0.95) 0.979  0.004 3000 OK                            
+ S40      PS, Bonferroni (Mann-Whitney + Holm) - simultaneous                                 coverage (>= 0.95) 0.944  0.007 1000 OK                            
+ S40      PS, Bonferroni (Mann-Whitney + Holm) - CI excludes null != Holm significant (pairs) info               41           3000                               
+ S41      d_av, Games-Howell level - per pair                                                 coverage (>= 0.95) 0.989  0.003 6000 OK                            
+ S41      d_av, Games-Howell level - simultaneous                                             coverage (>= 0.95) 0.946  0.007 1000 OK                            
+ S41      d_av CI excludes 0 != Games-Howell significant                                      count (0)          0            6000 OK                            
+ S41      PS, Bonferroni (Mann-Whitney + Holm) - per pair                                     coverage (>= 0.95) 0.994  0.003 6000 OK                            
+ S41      PS, Bonferroni (Mann-Whitney + Holm) - simultaneous                                 coverage (>= 0.95) 0.969  0.007 1000 OK                            
+ S41      PS, Bonferroni (Mann-Whitney + Holm) - CI excludes null != Holm significant (pairs) info               74           6000                               
+ S42      Mann-Whitney (exact with ties)                                                      type I (0.05)      0.048  0.007 1000 OK                            
+ S42      Hodges-Lehmann CI (empty counts as not covering)                                    coverage (0.95)    0.952  0.007 1000 OK                            
+ S42      no CI (the test rejects every shift)                                                info               0.000        1000                               
+ S42      CI excludes 0 != p < 0.05                                                           count (0)          0            1000 OK                            
+ S43      Mann-Whitney (exact with ties)                                                      power              0.346        1000                               
+ S43      Hodges-Lehmann CI (empty counts as not covering)                                    coverage (0.95)    0.958  0.007 1000 OK                            
+ S43      no CI (the test rejects every shift)                                                info               0.000        1000                               
+ S43      CI excludes 0 != p < 0.05                                                           count (0)          0            1000 OK                            
+ S44      Mann-Whitney (exact with ties)                                                      type I (0.05)      0.031  0.007 1000 conservative                  
+ S44      Hodges-Lehmann CI (empty counts as not covering)                                    coverage (0.95)    0.969  0.007 1000 conservative                  
+ S44      no CI (the test rejects every shift)                                                info               0.000        1000                               
+ S44      CI excludes 0 != p < 0.05                                                           count (0)          0            1000 OK                            
+ S45      Mann-Whitney (exact with ties)                                                      power              0.460        1000                               
+ S45      Hodges-Lehmann CI (empty counts as not covering)                                    coverage (0.95)    0.955  0.007 1000 OK                            
+ S45      no CI (the test rejects every shift)                                                info               0.000        1000                               
+ S45      CI excludes 0 != p < 0.05                                                           count (0)          0            1000 OK                            
+ S46      Welch on unit means (run_analysis)                                                  type I (0.05)      0.042  0.007 1000 OK                            
+ S46      N different from the number of units                                                count (0)          0            1000 OK                            
+ S46      Welch CI of the difference                                                          coverage (0.95)    0.958  0.007 1000 OK                            
+ S46      rows as units, pseudoreplication (reference)                                        info               0.201        1000                               
+ S47      Welch on unit means (run_analysis)                                                  type I (0.05)      0.045  0.007 1000 OK                            
+ S47      N different from the number of units                                                count (0)          0            1000 OK                            
+ S47      Games-Howell pairs                                                                  FWER (<= 0.05)     0.051  0.007 1000 OK                            
+ S47      Games-Howell pairs                                                                  coverage (>= 0.95) 0.949  0.007 1000 OK                            
+ S47      rows as units, pseudoreplication (reference)                                        info               0.123        1000                               
+ S48      Welch on unit means (run_analysis)                                                  power              0.429        1000                               
+ S48      N different from the number of units                                                count (0)          0            1000 OK                            
+ S48      Welch CI of the difference                                                          coverage (0.95)    0.965  0.007 1000 conservative                  
+ S48      rows as units, pseudoreplication (reference)                                        info               0.648        1000                               
+ S49      Holm, FWER over the null responses                                                  FWER (<= 0.05)     0.024  0.007 1000 OK                            
+ S49      Holm, simultaneous coverage, CI 0.9833                                              coverage (>= 0.95) 0.976  0.007 1000 OK                            
+ S49      significant by Holm with 0 in the CI (allowed)                                      info               0.000        3000                               
+ S49      CI excludes 0 with corrected p >= 0.05                                              count (0)          0            3000 OK                            
+ S49      d_av CI excludes 0 with corrected p >= 0.05                                         count (0)          0            3000 OK                            
+ S50      Holm, FWER over the null responses                                                  FWER (<= 0.05)     0.015  0.007 1000 OK                            
+ S50      Holm, simultaneous coverage, CI 0.9833                                              coverage (>= 0.95) 0.968  0.007 1000 OK                            
+ S50      significant by Holm with 0 in the CI (allowed)                                      info               20           3000                               
+ S50      CI excludes 0 with corrected p >= 0.05                                              count (0)          0            3000 OK                            
+ S50      d_av CI excludes 0 with corrected p >= 0.05                                         count (0)          0            3000 OK                            
+ S51      BH, FCR of the intervals, CI 0.95-0.9833                                            FCR (<= 0.05)      0.031  0.007 1000 OK                            
+ S51      CI excludes 0 with corrected p >= 0.05                                              count (0)          0            3000 OK                            
+ S51      d_av CI excludes 0 with corrected p >= 0.05                                         count (0)          0            3000 OK                            
+ S52      Mann-Whitney, censored as a tie (run_analysis)                                      type I (0.05)      0.054  0.007 1000 OK                            
+ S52      analysis failed                                                                     count (0)          0            1000 OK                            
+ S52      censored declared missing (before 2.4.0, reference)                                 info               0.033         995                               
+ S52      mean share of censored values                                                       info               0.302        1000                               
+ S53      Mann-Whitney, censored as a tie (run_analysis)                                      type I (0.05)      0.041  0.007 1000 OK                            
+ S53      analysis failed                                                                     count (0)          0            1000 OK                            
+ S53      censored declared missing (before 2.4.0, reference)                                 info               0.018         933                               
+ S53      mean share of censored values                                                       info               0.504        1000                               
+ S54      Mann-Whitney, censored as a tie (run_analysis)                                      power              0.575        1000                               
+ S54      analysis failed                                                                     count (0)          0            1000 OK                            
+ S54      censored declared missing (before 2.4.0, reference)                                 info               0.305         999                               
+ S54      mean share of censored values                                                       info               0.173        1000                               
+ S55      Kruskal-Wallis, censored as a tie (run_analysis)                                    type I (0.05)      0.039  0.007 1000 OK                            
+ S55      analysis failed                                                                     count (0)          0            1000 OK                            
+ S55      censored declared missing (before 2.4.0, reference)                                 info               0.037         977                               
+ S55      mean share of censored values                                                       info               0.396        1000                               
+
+256 results with a target: 192 OK, 35 conservative, 29 outside on the wrong side.
+Outside on the wrong side:
+ Scenario Description                                      
+ S04      normal, small group with large SD (8 vs 24), null
+ S04      normal, small group with large SD (8 vs 24), null
+ S04      normal, small group with large SD (8 vs 24), null
+ S04      normal, small group with large SD (8 vs 24), null
+ S13      normal, k = 3, n 6/12/18 with SD 3/2/1, null     
+ S13      normal, k = 3, n 6/12/18 with SD 3/2/1, null     
+ S13      normal, k = 3, n 6/12/18 with SD 3/2/1, null     
+ S13      normal, k = 3, n 6/12/18 with SD 3/2/1, null     
+ S13      normal, k = 3, n 6/12/18 with SD 3/2/1, null     
+ S13      normal, k = 3, n 6/12/18 with SD 3/2/1, null     
+ S13      normal, k = 3, n 6/12/18 with SD 3/2/1, null     
+ S19      normal, k = 3, 3 each, mean 10, SD 1/2/3, null   
+ S21      normal, k = 4, n 3/5/8/12, SD 1, null            
+ S21      normal, k = 4, n 3/5/8/12, SD 1, null            
+ S21      normal, k = 4, n 3/5/8/12, SD 1, null            
+ S21      normal, k = 4, n 3/5/8/12, SD 1, null            
+ S21      normal, k = 4, n 3/5/8/12, SD 1, null            
+ S22      normal, k = 4, n 3/5/8/12, SD 2/1.5/1/1, null    
+ S22      normal, k = 4, n 3/5/8/12, SD 2/1.5/1/1, null    
+ S22      normal, k = 4, n 3/5/8/12, SD 2/1.5/1/1, null    
+ S22      normal, k = 4, n 3/5/8/12, SD 2/1.5/1/1, null    
+ S22      normal, k = 4, n 3/5/8/12, SD 2/1.5/1/1, null    
+ S23      normal, k = 4, n 4/6/8/10, shifts 0/0.5/1/1.5    
+ S26      2x2, 3 per cell, one cell SD 3, null             
+ S26      2x2, 3 per cell, one cell SD 3, null             
+ S34      2 groups 3 + 3, SD 1, shift 1                    
+ S36      2 groups 6 + 3, SD 1 / 2, shift 1                
+ S39      k = 4, 4 each, means 0/1.5/0.75/0.75, SD 1       
+ S40      k = 3, 10 each, means 0/1/0.5, SD 1              
+ Item                                    Value Target Verdict
+ mean (welch_t)                          0.065 0.05   LIBERAL
+ mean (welch_t) 95% CI                   0.935 0.95   LOW    
+ rank (mann_whitney)                     0.124 0.05   LIBERAL
+ rank (mann_whitney) 95% CI              0.876 0.95   LOW    
+ mean (welch_anova)                      0.065 0.05   LIBERAL
+ trimmed (trimmed_anova)                 0.086 0.05   LIBERAL
+ trimmed pairs                           0.077 0.05   LIBERAL
+ trimmed pairs                           0.923 0.95   LOW    
+ rank (kruskal)                          0.116 0.05   LIBERAL
+ rank pairs                              0.095 0.05   LIBERAL
+ rank pairs                              0.905 0.95   LOW    
+ control: exact permutation              0.070 0.05   LIBERAL
+ mean pairs                              0.073 0.05   LIBERAL
+ mean pairs                              0.927 0.95   LOW    
+ trimmed (trimmed_anova)                 0.077 0.05   LIBERAL
+ trimmed pairs                           0.066 0.05   LIBERAL
+ trimmed pairs                           0.934 0.95   LOW    
+ mean (welch_anova)                      0.071 0.05   LIBERAL
+ mean pairs                              0.073 0.05   LIBERAL
+ mean pairs                              0.927 0.95   LOW    
+ trimmed (trimmed_anova)                 0.071 0.05   LIBERAL
+ rank (kruskal)                          0.070 0.05   LIBERAL
+ mean pairs                              0.934 0.95   LOW    
+ term A                                  0.065 0.05   LIBERAL
+ term B                                  0.064 0.05   LIBERAL
+ PS CI                                   0.925 0.95   LOW    
+ Hodges-Lehmann CI (when estimable)      0.905 0.95   LOW    
+ d_av, Games-Howell level - simultaneous 0.935 0.95   LOW    
+ d_av, Games-Howell level - simultaneous 0.931 0.95   LOW    
+
+Elapsed: 17.3 min.
+Results written to Developer/Numora/tests/simulation/validacion-1-1/validate_engine.txt and Developer/Numora/tests/simulation/validacion-1-1/validate_engine.csv 

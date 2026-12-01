@@ -1,0 +1,31 @@
+"botella","experimento","tratamiento","papel","fecha","hora","tiempo_d","CH4 acumulado (mL)","pH"
+"B1","EXP-SYN-01","Lodo","control negativo","2026-03-02","10:00",0,0,7.16
+"B1","EXP-SYN-01","Lodo","control negativo","2026-03-05","10:15",3.01042,66.1,7.18
+"B1","EXP-SYN-01","Lodo","control negativo","2026-03-09","09:50",6.99306,114.7,7.14
+"B1","EXP-SYN-01","Lodo","control negativo","2026-03-16","10:05",14.00347,163.8,7.25
+"B1","EXP-SYN-01","Lodo","control negativo","2026-03-23","10:20",21.01389,177.7,7.2
+"B2","EXP-SYN-01","Lodo","control negativo","2026-03-02","10:00",0,0,7.21
+"B2","EXP-SYN-01","Lodo","control negativo","2026-03-05","10:15",3.01042,62.4,7.2
+"B2","EXP-SYN-01","Lodo","control negativo","2026-03-09","09:50",6.99306,104.6,7.21
+"B2","EXP-SYN-01","Lodo","control negativo","2026-03-16","10:05",14.00347,145.3,7.24
+"B2","EXP-SYN-01","Lodo","control negativo","2026-03-23","10:20",21.01389,160.8,7.14
+"B3","EXP-SYN-01","Lodo","control negativo","2026-03-02","10:00",0,1.1,7.16
+"B3","EXP-SYN-01","Lodo","control negativo","2026-03-05","10:15",3.01042,65.4,7.25
+"B3","EXP-SYN-01","Lodo","control negativo","2026-03-09","09:50",6.99306,100.8,7.17
+"B3","EXP-SYN-01","Lodo","control negativo","2026-03-16","10:05",14.00347,143.8,7.2
+"B3","EXP-SYN-01","Lodo","control negativo","2026-03-23","10:20",21.01389,153.1,7.17
+"B4","EXP-SYN-01","Lodo + FeCl3","tratamiento","2026-03-02","10:00",0,0,7.1
+"B4","EXP-SYN-01","Lodo + FeCl3","tratamiento","2026-03-05","10:15",3.01042,68.2,7.13
+"B4","EXP-SYN-01","Lodo + FeCl3","tratamiento","2026-03-09","09:50",6.99306,135.1,7.04
+"B4","EXP-SYN-01","Lodo + FeCl3","tratamiento","2026-03-16","10:05",14.00347,184.5,7.15
+"B4","EXP-SYN-01","Lodo + FeCl3","tratamiento","2026-03-23","10:20",21.01389,199.2,7.07
+"B5","EXP-SYN-01","Lodo + FeCl3","tratamiento","2026-03-02","10:00",0,0,7.09
+"B5","EXP-SYN-01","Lodo + FeCl3","tratamiento","2026-03-05","10:15",3.01042,71.5,7.11
+"B5","EXP-SYN-01","Lodo + FeCl3","tratamiento","2026-03-09","09:50",6.99306,130.1,7.07
+"B5","EXP-SYN-01","Lodo + FeCl3","tratamiento","2026-03-16","10:05",14.00347,175.8,7.1
+"B5","EXP-SYN-01","Lodo + FeCl3","tratamiento","2026-03-23","10:20",21.01389,188.1,7.14
+"B6","EXP-SYN-01","Lodo + FeCl3","tratamiento","2026-03-02","10:00",0,0.1,7.13
+"B6","EXP-SYN-01","Lodo + FeCl3","tratamiento","2026-03-05","10:15",3.01042,82.2,7.15
+"B6","EXP-SYN-01","Lodo + FeCl3","tratamiento","2026-03-09","09:50",6.99306,134.5,7.07
+"B6","EXP-SYN-01","Lodo + FeCl3","tratamiento","2026-03-16","10:05",14.00347,187.9,7.19
+"B6","EXP-SYN-01","Lodo + FeCl3","tratamiento","2026-03-23","10:20",21.01389,206.4,7.12

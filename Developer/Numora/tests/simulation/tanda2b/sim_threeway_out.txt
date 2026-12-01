@@ -1,0 +1,41 @@
+Tanda 2b - tres factores (threeway_anova), datos normales sin efectos, alfa = 0,05
+4000 réplicas por escenario; de 0,043 a 0,057 es compatible con 0,05.
+Cada fila: error de tipo I de A, B, C, AxB, AxC, BxC, AxBxC con la prueba de la
+app (WJ = Welch-James en la fracción indicada) y con la F clásica de tipo II;
+FWER y cobertura: comparaciones por pares de las medias marginales de A.
+
+2x2x2, 3 por celda  (WJ en 100 %; FWER A 0.036; cobertura A 0.964)
+   app     0.036 0.037 0.034 0.041 0.033 0.037 0.038
+   clásica 0.047 0.048 0.046 0.054 0.047 0.046 0.050
+2x2x2, 5  (WJ en 100 %; FWER A 0.048; cobertura A 0.952)
+   app     0.048 0.039 0.045 0.042 0.048 0.048 0.052
+   clásica 0.050 0.041 0.048 0.045 0.051 0.051 0.057
+3x2x2, 3  (WJ en 100 %; FWER A 0.027; cobertura A 0.973)
+   app     0.032 0.042 0.042 0.032 0.032 0.038 0.034
+   clásica 0.046 0.050 0.052 0.053 0.048 0.045 0.050
+3x3x2, 3  (WJ en 100 %; FWER A 0.030; cobertura A 0.970)
+   app     0.036 0.040 0.047 0.031 0.042 0.036 0.028
+   clásica 0.051 0.051 0.053 0.050 0.053 0.052 0.052
+2x2x2, 2 (F clásica)  (WJ en 0 %; FWER A 0.019; cobertura A 0.981)
+   app     0.048 0.056 0.046 0.056 0.051 0.052 0.044
+   clásica 0.048 0.056 0.046 0.056 0.051 0.052 0.044
+2x2x2, 1 (sin la triple)  (WJ en 0 %; FWER A 0.046; cobertura A 0.954)
+   app     0.046 0.045 0.045 0.045 0.052 0.047 0.000
+   clásica 0.046 0.045 0.045 0.045 0.052 0.047 0.000
+3x2x2, 1 (sin la triple)  (WJ en 0 %; FWER A 0.036; cobertura A 0.964)
+   app     0.055 0.051 0.053 0.051 0.054 0.058 0.000
+   clásica 0.055 0.051 0.053 0.051 0.054 0.058 0.000
+2x2x2, 2-5 desequilibrado  (WJ en 100 %; FWER A 0.041; cobertura A 0.959)
+   app     0.041 0.041 0.040 0.044 0.037 0.048 0.040
+   clásica 0.052 0.053 0.048 0.049 0.046 0.055 0.047
+2x2x2, 3, DE3 en una celda  (WJ en 100 %; FWER A 0.043; cobertura A 0.957)
+   app     0.043 0.044 0.049 0.048 0.046 0.043 0.049
+   clásica 0.067 0.066 0.066 0.065 0.064 0.064 0.072
+2x2x2, 6, DE3 en una celda  (WJ en 100 %; FWER A 0.045; cobertura A 0.955)
+   app     0.045 0.051 0.047 0.045 0.049 0.052 0.050
+   clásica 0.054 0.059 0.059 0.054 0.056 0.061 0.060
+3x2x2, 3, DE3 en una celda  (WJ en 100 %; FWER A 0.030; cobertura A 0.970)
+   app     0.035 0.048 0.049 0.041 0.040 0.045 0.037
+   clásica 0.068 0.065 0.064 0.070 0.070 0.062 0.069
+
+Tiempo: 1.2 min

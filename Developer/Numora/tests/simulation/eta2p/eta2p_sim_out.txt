@@ -1,0 +1,26 @@
+Réplicas: 4000 
+
+2x3, n = 4 (N = 24, gl del error = 18); η² parcial verdadera: A = 0.200, B = 0.200
+  cob_N_total cob_gl1+gl2+1 anch_N_total anch_gl1+gl2+1
+A      0.9488         0.947       0.4290         0.4661
+B      0.9510         0.949       0.4434         0.4713
+
+2x3, n = 4 (N = 24, gl del error = 18); η² parcial verdadera: A = 0.500, B = 0.000
+  cob_N_total cob_gl1+gl2+1 anch_N_total anch_gl1+gl2+1
+A      0.9485        0.9440       0.4838         0.4920
+B      0.9752        0.9752       0.2628         0.2873
+
+3x4, n = 3 (N = 36, gl del error = 24); η² parcial verdadera: A = 0.138, B = 0.390
+  cob_N_total cob_gl1+gl2+1 anch_N_total anch_gl1+gl2+1
+A      0.9568        0.9412       0.3498         0.4092
+B      0.9528        0.9378       0.4492         0.4762
+
+2x2, n = 3 (N = 12, gl del error = 8); η² parcial verdadera: A = 0.390, B = 0.390
+  cob_N_total cob_gl1+gl2+1 anch_N_total anch_gl1+gl2+1
+A      0.9462        0.9498       0.6147         0.6405
+B      0.9510        0.9548       0.6153         0.6414
+
+3x3, n = 5 (N = 45, gl del error = 36); η² parcial verdadera: A = 0.083, B = 0.083
+  cob_N_total cob_gl1+gl2+1 anch_N_total anch_gl1+gl2+1
+A      0.9528        0.9495       0.2675         0.2941
+B      0.9435        0.9428       0.2669         0.2933

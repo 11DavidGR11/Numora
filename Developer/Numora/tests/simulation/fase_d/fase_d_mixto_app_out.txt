@@ -1,0 +1,36 @@
+fase_d_mixto_app.R: 2000 réplicas por escenario, 23 núcleos, 5.3 mins 
+columnas: proporción de réplicas con algún p corregido (Holm, 3 pares) < 0,05;
+alt_ = valor de cada unidad (Welch) siempre; bent = curvas que se doblan
+(la app responde con el valor de cada unidad); units = el modelo no
+convergió; no_car1 = convergió sin la correlación
+
+== ERROR POR FAMILIA (sin efecto) ==
+ k shape miss  level  trend alt_level alt_trend   bent units no_car1
+ 3  line  0.0 0.0340 0.0370    0.0320    0.0235 0.0435     0  0.0115
+ 4  line  0.0 0.0435 0.0365    0.0360    0.0295 0.0435     0  0.0130
+ 6  line  0.0 0.0445 0.0345    0.0400    0.0385 0.0560     0  0.0025
+ 3   sat  0.0 0.0345 0.0295    0.0345    0.0295 1.0000     0  0.0000
+ 4   sat  0.0 0.0360 0.0315    0.0360    0.0315 1.0000     0  0.0000
+ 6   sat  0.0 0.0395 0.0340    0.0395    0.0340 1.0000     0  0.0000
+ 3  line  0.2 0.0500 0.0380    0.0290    0.0220 0.0455     0  0.0090
+ 4  line  0.2 0.0475 0.0400    0.0325    0.0320 0.0385     0  0.0105
+ 6  line  0.2 0.0425 0.0395    0.0340    0.0350 0.0335     0  0.0060
+ 3   sat  0.2 0.0315 0.0205    0.0315    0.0205 0.9985     0  0.0000
+ 4   sat  0.2 0.0295 0.0210    0.0295    0.0210 0.9990     0  0.0000
+ 6   sat  0.2 0.0385 0.0235    0.0385    0.0235 1.0000     0  0.0000
+
+== POTENCIA (asíntota de C un 30 % mayor) ==
+ k shape miss level  trend alt_level alt_trend   bent units no_car1
+ 3  line  0.0 0.120 0.1380     0.068    0.0760 0.0475     0  0.0120
+ 4  line  0.0 0.179 0.2085     0.120    0.1350 0.0420     0  0.0100
+ 6  line  0.0 0.298 0.3580     0.229    0.2735 0.0515     0  0.0050
+ 3   sat  0.0 0.140 0.1620     0.140    0.1620 1.0000     0  0.0000
+ 4   sat  0.0 0.297 0.3230     0.297    0.3230 1.0000     0  0.0000
+ 6   sat  0.0 0.545 0.6040     0.545    0.6040 1.0000     0  0.0000
+ 3  line  0.2 0.104 0.1335     0.054    0.0705 0.0405     0  0.0080
+ 4  line  0.2 0.166 0.2000     0.128    0.1420 0.0440     0  0.0075
+ 6  line  0.2 0.294 0.3485     0.228    0.2715 0.0355     0  0.0080
+ 3   sat  0.2 0.111 0.0725     0.111    0.0725 0.9990     0  0.0000
+ 4   sat  0.2 0.213 0.1270     0.213    0.1270 1.0000     0  0.0000
+ 6   sat  0.2 0.470 0.2415     0.470    0.2415 1.0000     0  0.0000
+

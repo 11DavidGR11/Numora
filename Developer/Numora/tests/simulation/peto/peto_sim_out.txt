@@ -1,0 +1,82 @@
+Peto-Peto: asintótico (survdiff) frente a permutación
+Réplicas por escenario: 2000  núcleos: 6  minutos: 23.3 
+Error de Monte Carlo cerca de 0,05: 0.0049 
+asint/perm: P(rechazo) de la prueba global; pairs_*: P(algún par con Holm < 0,05) (3 grupos)
+
+Desplazamiento 0 (error de tipo I)
+ k  n cens          lds shift reps  asint   perm pairs_asint pairs_perm
+ 2  5  0.2          one     0 2000 0.0545 0.0390         NaN        NaN
+ 3  5  0.2          one     0 2000 0.0685 0.0505      0.0445     0.0445
+ 2  8  0.2          one     0 2000 0.0470 0.0440         NaN        NaN
+ 3  8  0.2          one     0 2000 0.0620 0.0530      0.0570     0.0445
+ 2 12  0.2          one     0 2000 0.0625 0.0580         NaN        NaN
+ 3 12  0.2          one     0 2000 0.0555 0.0505      0.0500     0.0435
+ 2  5  0.5          one     0 1985 0.0413 0.0348         NaN        NaN
+ 3  5  0.5          one     0 2000 0.0525 0.0420      0.0220     0.0220
+ 2  8  0.5          one     0 1999 0.0520 0.0375         NaN        NaN
+ 3  8  0.5          one     0 2000 0.0535 0.0490      0.0405     0.0290
+ 2 12  0.5          one     0 2000 0.0535 0.0465         NaN        NaN
+ 3 12  0.5          one     0 2000 0.0550 0.0510      0.0475     0.0430
+ 2  5  0.2   two_random     0 2000 0.0535 0.0385         NaN        NaN
+ 3  5  0.2   two_random     0 2000 0.0580 0.0460      0.0370     0.0380
+ 2  8  0.2   two_random     0 2000 0.0540 0.0490         NaN        NaN
+ 3  8  0.2   two_random     0 2000 0.0660 0.0560      0.0520     0.0450
+ 2 12  0.2   two_random     0 2000 0.0535 0.0500         NaN        NaN
+ 3 12  0.2   two_random     0 2000 0.0545 0.0450      0.0435     0.0375
+ 2  5  0.5   two_random     0 1980 0.0434 0.0263         NaN        NaN
+ 3  5  0.5   two_random     0 1999 0.0575 0.0510      0.0175     0.0105
+ 2  8  0.5   two_random     0 1998 0.0556 0.0460         NaN        NaN
+ 3  8  0.5   two_random     0 2000 0.0580 0.0525      0.0450     0.0400
+ 2 12  0.5   two_random     0 2000 0.0465 0.0405         NaN        NaN
+ 3 12  0.5   two_random     0 2000 0.0550 0.0510      0.0430     0.0415
+ 2  5  0.2 two_by_group     0 2000 0.0535 0.0375         NaN        NaN
+ 3  5  0.2 two_by_group     0 2000 0.0660 0.0465      0.0390     0.0395
+ 2  8  0.2 two_by_group     0 2000 0.0580 0.0505         NaN        NaN
+ 3  8  0.2 two_by_group     0 2000 0.0580 0.0425      0.0440     0.0305
+ 2 12  0.2 two_by_group     0 2000 0.0540 0.0475         NaN        NaN
+ 3 12  0.2 two_by_group     0 2000 0.0630 0.0550      0.0495     0.0455
+ 2  5  0.5 two_by_group     0 1984 0.0126 0.0126         NaN        NaN
+ 3  5  0.5 two_by_group     0 2000 0.0530 0.0405      0.0150     0.0150
+ 2  8  0.5 two_by_group     0 2000 0.0335 0.0205         NaN        NaN
+ 3  8  0.5 two_by_group     0 2000 0.0435 0.0345      0.0235     0.0120
+ 2 12  0.5 two_by_group     0 2000 0.0510 0.0240         NaN        NaN
+ 3 12  0.5 two_by_group     0 2000 0.0500 0.0395      0.0480     0.0220
+
+Desplazamiento 0,8 en escala log (potencia)
+ k  n cens          lds shift reps  asint   perm pairs_asint pairs_perm
+ 2  5  0.2          one   0.8 2000 0.2100 0.1490         NaN        NaN
+ 3  5  0.2          one   0.8 2000 0.2040 0.1840      0.1595     0.1595
+ 2  8  0.2          one   0.8 2000 0.2890 0.2820         NaN        NaN
+ 3  8  0.2          one   0.8 2000 0.3045 0.3015      0.2985     0.2525
+ 2 12  0.2          one   0.8 2000 0.4505 0.4300         NaN        NaN
+ 3 12  0.2          one   0.8 2000 0.4480 0.4580      0.4320     0.4115
+ 2  5  0.5          one   0.8 1998 0.1802 0.1446         NaN        NaN
+ 3  5  0.5          one   0.8 2000 0.1825 0.1605      0.1350     0.1350
+ 2  8  0.5          one   0.8 2000 0.2790 0.2605         NaN        NaN
+ 3  8  0.5          one   0.8 2000 0.2845 0.2825      0.2775     0.2430
+ 2 12  0.5          one   0.8 2000 0.4075 0.3915         NaN        NaN
+ 3 12  0.5          one   0.8 2000 0.4110 0.4225      0.3990     0.3785
+ 2  5  0.2   two_random   0.8 2000 0.2080 0.1505         NaN        NaN
+ 3  5  0.2   two_random   0.8 2000 0.1955 0.1830      0.1535     0.1540
+ 2  8  0.2   two_random   0.8 2000 0.3060 0.2950         NaN        NaN
+ 3  8  0.2   two_random   0.8 2000 0.3135 0.3135      0.3005     0.2615
+ 2 12  0.2   two_random   0.8 2000 0.4595 0.4420         NaN        NaN
+ 3 12  0.2   two_random   0.8 2000 0.4400 0.4520      0.4290     0.3995
+ 2  5  0.5   two_random   0.8 1997 0.1607 0.1382         NaN        NaN
+ 3  5  0.5   two_random   0.8 2000 0.1435 0.1430      0.1015     0.0935
+ 2  8  0.5   two_random   0.8 2000 0.2840 0.2635         NaN        NaN
+ 3  8  0.5   two_random   0.8 2000 0.2595 0.2565      0.2375     0.2225
+ 2 12  0.5   two_random   0.8 2000 0.4100 0.4000         NaN        NaN
+ 3 12  0.5   two_random   0.8 2000 0.3810 0.3870      0.3625     0.3550
+ 2  5  0.2 two_by_group   0.8 2000 0.2055 0.1405         NaN        NaN
+ 3  5  0.2 two_by_group   0.8 2000 0.2020 0.1850      0.1440     0.1440
+ 2  8  0.2 two_by_group   0.8 2000 0.3050 0.2925         NaN        NaN
+ 3  8  0.2 two_by_group   0.8 2000 0.3120 0.3145      0.3065     0.2575
+ 2 12  0.2 two_by_group   0.8 2000 0.4525 0.4375         NaN        NaN
+ 3 12  0.2 two_by_group   0.8 2000 0.4310 0.4400      0.4145     0.3900
+ 2  5  0.5 two_by_group   0.8 2000 0.1315 0.1165         NaN        NaN
+ 3  5  0.5 two_by_group   0.8 2000 0.1700 0.1570      0.1035     0.1040
+ 2  8  0.5 two_by_group   0.8 2000 0.2385 0.1715         NaN        NaN
+ 3  8  0.5 two_by_group   0.8 2000 0.2865 0.2790      0.2660     0.2185
+ 2 12  0.5 two_by_group   0.8 2000 0.3475 0.2750         NaN        NaN
+ 3 12  0.5 two_by_group   0.8 2000 0.4110 0.4145      0.3935     0.3310

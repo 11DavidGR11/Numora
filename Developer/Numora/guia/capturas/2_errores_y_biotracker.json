@@ -1,0 +1,50 @@
+{
+ "url": "http://127.0.0.1:7842/",
+ "w": 1440,
+ "h": 900,
+ "out": "{{GUIA}}/img",
+ "firstWait": 9000,
+ "steps": [
+  {
+   "js": "const b = [...document.querySelectorAll('button')].find(b => /Empezar el análisis/.test(b.innerText)); if (!b) return 'sin botón «Empezar el análisis»'; b.click(); return 'datos';",
+   "wait": 3000
+  },
+  {
+   "js": "const espera = ms => new Promise(r => setTimeout(r, ms)); const side = document.querySelector('.bslib-sidebar-layout.sidebar-collapsed .collapse-toggle'); if (side) { side.click(); await espera(800); } for (let i = 0; i < 20 && !document.getElementById('data-example'); i++) await espera(500); const s = document.getElementById('data-example'); if (!s) return 'sin selector «Cargar un ejemplo»'; if (s.selectize) s.selectize.setValue('biotracker_botellas.xlsx'); else { s.value = 'biotracker_botellas.xlsx'; s.dispatchEvent(new Event('change', {bubbles: true})); } await espera(1000); const b = document.getElementById('data-example_open'); if (!b || !/Abrir el ejemplo/.test(b.innerText)) return 'sin botón «Abrir el ejemplo»'; b.click(); return 'ejemplo botellas (Excel para Numora)';",
+   "wait": 8000
+  },
+  {
+   "js": "const espera = ms => new Promise(r => setTimeout(r, ms)); Shiny.setInputValue('nav_goto', 'filter', {priority: 'event'}); await espera(4000); const acc = [...document.querySelectorAll('.accordion-button')].find(b => /Filtro de estabilidad/.test(b.innerText)); if (!acc) return 'sin «Filtro de estabilidad»'; if (acc.classList.contains('collapsed')) acc.click(); await espera(800); const cb = document.getElementById('filter-enabled'); if (!cb) return 'sin «Aplicar un filtro de estabilidad»'; if (!cb.checked) cb.click(); await espera(1500); const t = document.querySelector('input[name=\"filter-method\"][value=\"tail\"]'); if (!t) return 'sin «Últimas observaciones»'; t.click(); await espera(800); Shiny.setInputValue('filter-n_tail', 1); const n = document.getElementById('filter-n_tail'); if (n) n.value = 1; return 'filtro: valor de cada unidad, último muestreo';",
+   "wait": 5000
+  },
+  {
+   "js": "window.scrollTo(0, 0); const side = document.querySelector('.tab-pane.active .sidebar'); const main = document.querySelector('.tab-pane.active .main'); if (!side || !main) return 'sin la depuración'; if (!/Valor de cada unidad/.test(side.innerText)) return 'sin «Valor de cada unidad»'; const a = side.getBoundingClientRect(), z = main.getBoundingClientRect(); const d = document.createElement('div'); d.id = 'guia-filtro'; d.style.cssText = `position:absolute;pointer-events:none;left:${a.left + scrollX}px;top:${a.top + scrollY}px;width:${z.right - a.left}px;height:900px`; document.body.appendChild(d); return 'filtro ' + Math.round(z.right - a.left);"
+  },
+  {
+   "name": "10_filtro",
+   "clip": "#guia-filtro",
+   "pad": 0,
+   "maxh": 900
+  },
+  {
+   "js": "const espera = ms => new Promise(r => setTimeout(r, ms)); const side = document.querySelector('.bslib-sidebar-layout.sidebar-collapsed .collapse-toggle'); if (side) { side.click(); await espera(800); } for (let i = 0; i < 20 && !document.getElementById('data-example'); i++) await espera(500); const s = document.getElementById('data-example'); if (!s) return 'sin selector «Cargar un ejemplo»'; if (s.selectize) s.selectize.setValue('bottles_6x5.csv'); else { s.value = 'bottles_6x5.csv'; s.dispatchEvent(new Event('change', {bubbles: true})); } await espera(1000); const b = document.getElementById('data-example_open'); if (!b || !/Abrir el ejemplo/.test(b.innerText)) return 'sin botón «Abrir el ejemplo»'; b.click(); return 'ejemplo 6 botellas x 5 muestreos';",
+   "wait": 6000
+  },
+  {
+   "js": "window.scrollTo(0, document.body.scrollHeight); const b = document.getElementById('data-go'); if (!b || !/Continuar/.test(b.innerText)) return 'sin botón «Continuar» (data-go)'; b.click(); return 'variables';",
+   "wait": 5000
+  },
+  {
+   "js": "const s = document.getElementById('vars-id_col'); if (!s) return 'sin «Identificador de la unidad experimental»'; if (s.selectize) s.selectize.setValue('botella'); else { s.value = 'botella'; s.dispatchEvent(new Event('change', {bubbles: true})); } return 'identificador: botella';",
+   "wait": 5000
+  },
+  {
+   "js": "window.scrollTo(0, 0); const u = document.getElementById('vars-unit'); if (!u || !/serie temporal/.test(u.innerText)) return 'sin el bloqueo por serie temporal'; const card = u.closest('.card'), top = document.getElementById('vars-body'); if (!card || !top) return 'sin tarjeta de la unidad'; const al = document.querySelector('.tab-pane.active .main .alert'); const a = (al || top.firstElementChild || card).getBoundingClientRect(), z = card.getBoundingClientRect(); const d = document.createElement('div'); d.id = 'guia-unidad'; d.style.cssText = `position:absolute;pointer-events:none;left:${z.left + scrollX}px;top:${a.top + scrollY}px;width:${z.width}px;height:${z.bottom - a.top}px`; document.body.appendChild(d); return 'unidad ' + Math.round(z.width) + ' x ' + Math.round(z.bottom - a.top);"
+  },
+  {
+   "name": "11_unidad",
+   "clip": "#guia-unidad",
+   "pad": 8
+  }
+ ]
+}

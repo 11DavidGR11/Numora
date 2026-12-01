@@ -1,0 +1,104 @@
+Tanda 3: calibration of N20 (censored values) and N22 (power). 
+Run: 2026-10-02 07:07:44 with 23 cores, 1.7 min
+
+A. Peto-Peto, rejection rate at alpha = 0.05 (shift 0: type I error; 0.8: power)
+ k  n cens          lds shift censored reps rejection
+ 2  5  0.2          one   0.0     0.20 4000    0.0530
+ 2  5  0.5          one   0.0     0.50 3969    0.0544
+ 2  8  0.2          one   0.0     0.20 4000    0.0555
+ 2  8  0.5          one   0.0     0.50 4000    0.0462
+ 2 15  0.2          one   0.0     0.20 4000    0.0488
+ 2 15  0.5          one   0.0     0.50 4000    0.0530
+ 3  5  0.2          one   0.0     0.20 4000    0.0643
+ 3  5  0.5          one   0.0     0.50 3998    0.0560
+ 3  8  0.2          one   0.0     0.20 4000    0.0660
+ 3  8  0.5          one   0.0     0.50 4000    0.0612
+ 3 15  0.2          one   0.0     0.20 4000    0.0545
+ 3 15  0.5          one   0.0     0.50 4000    0.0528
+ 2  5  0.2 two_by_group   0.0     0.19 4000    0.0552
+ 2  5  0.5 two_by_group   0.0     0.50 3980    0.0108
+ 2  8  0.2 two_by_group   0.0     0.20 4000    0.0480
+ 2  8  0.5 two_by_group   0.0     0.50 4000    0.0318
+ 2 15  0.2 two_by_group   0.0     0.20 4000    0.0542
+ 2 15  0.5 two_by_group   0.0     0.50 4000    0.0530
+ 3  5  0.2 two_by_group   0.0     0.17 4000    0.0660
+ 3  5  0.5 two_by_group   0.0     0.42 4000    0.0488
+ 3  8  0.2 two_by_group   0.0     0.17 4000    0.0585
+ 3  8  0.5 two_by_group   0.0     0.41 4000    0.0500
+ 3 15  0.2 two_by_group   0.0     0.17 4000    0.0562
+ 3 15  0.5 two_by_group   0.0     0.42 4000    0.0450
+ 2  5  0.2   two_random   0.0     0.20 4000    0.0585
+ 2  5  0.5   two_random   0.0     0.50 3954    0.0435
+ 2  8  0.2   two_random   0.0     0.20 4000    0.0560
+ 2  8  0.5   two_random   0.0     0.50 3999    0.0545
+ 2 15  0.2   two_random   0.0     0.20 4000    0.0540
+ 2 15  0.5   two_random   0.0     0.50 4000    0.0490
+ 3  5  0.2   two_random   0.0     0.20 4000    0.0625
+ 3  5  0.5   two_random   0.0     0.50 4000    0.0490
+ 3  8  0.2   two_random   0.0     0.20 4000    0.0575
+ 3  8  0.5   two_random   0.0     0.50 4000    0.0580
+ 3 15  0.2   two_random   0.0     0.20 4000    0.0512
+ 3 15  0.5   two_random   0.0     0.50 4000    0.0517
+ 2  5  0.2          one   0.8     0.13 4000    0.2075
+ 2  5  0.5          one   0.8     0.36 3996    0.2007
+ 2  8  0.2          one   0.8     0.13 4000    0.3165
+ 2  8  0.5          one   0.8     0.36 4000    0.3035
+ 2 15  0.2          one   0.8     0.13 4000    0.5425
+ 2 15  0.5          one   0.8     0.36 4000    0.5145
+ 3  5  0.2          one   0.8     0.10 4000    0.2035
+ 3  5  0.5          one   0.8     0.31 4000    0.1915
+ 3  8  0.2          one   0.8     0.10 4000    0.2988
+ 3  8  0.5          one   0.8     0.31 4000    0.2758
+ 3 15  0.2          one   0.8     0.10 4000    0.5568
+ 3 15  0.5          one   0.8     0.31 4000    0.5190
+ 2  5  0.2 two_by_group   0.8     0.10 4000    0.2070
+ 2  5  0.5 two_by_group   0.8     0.35 3999    0.1135
+ 2  8  0.2 two_by_group   0.8     0.10 4000    0.3008
+ 2  8  0.5 two_by_group   0.8     0.35 4000    0.2402
+ 2 15  0.2 two_by_group   0.8     0.10 4000    0.5357
+ 2 15  0.5 two_by_group   0.8     0.35 4000    0.4500
+ 3  5  0.2 two_by_group   0.8     0.07 4000    0.1995
+ 3  5  0.5 two_by_group   0.8     0.26 4000    0.1730
+ 3  8  0.2 two_by_group   0.8     0.07 4000    0.2945
+ 3  8  0.5 two_by_group   0.8     0.26 4000    0.2868
+ 3 15  0.2 two_by_group   0.8     0.07 4000    0.5347
+ 3 15  0.5 two_by_group   0.8     0.26 4000    0.5078
+ 2  5  0.2   two_random   0.8     0.13 4000    0.2082
+ 2  5  0.5   two_random   0.8     0.38 3997    0.1626
+ 2  8  0.2   two_random   0.8     0.13 4000    0.3038
+ 2  8  0.5   two_random   0.8     0.38 4000    0.2680
+ 2 15  0.2   two_random   0.8     0.13 4000    0.5468
+ 2 15  0.5   two_random   0.8     0.38 4000    0.4943
+ 3  5  0.2   two_random   0.8     0.10 4000    0.1835
+ 3  5  0.5   two_random   0.8     0.34 4000    0.1670
+ 3  8  0.2   two_random   0.8     0.10 4000    0.2978
+ 3  8  0.5   two_random   0.8     0.34 4000    0.2620
+ 3 15  0.2   two_random   0.8     0.10 4000    0.5385
+ 3 15  0.5   two_random   0.8     0.34 4000    0.4640
+
+Type I error over all null scenarios: range 0.0108 - 0.066 
+
+B. Kaplan-Meier mean and median of one group (true mean exp(0.5) = 1.649, median 1)
+  n cens        lds reps mean_bias coverage_mean median_bias median_na lowest_censored
+  8  0.2        one 3000     0.073         0.832      -0.022     0.054           0.824
+ 15  0.2        one 3000     0.074         0.880       0.061     0.004           0.964
+ 30  0.2        one 3000     0.050         0.899      -0.006     0.000           0.999
+  8  0.5        one 2893     0.460         0.830       0.376     0.632           0.998
+ 15  0.5        one 2999     0.348         0.904       0.319     0.491           1.000
+ 30  0.5        one 3000     0.274         0.943       0.187     0.576           1.000
+  8  0.2 two_random 3000     0.080         0.843      -0.037     0.034           0.543
+ 15  0.2 two_random 3000     0.022         0.860       0.047     0.002           0.633
+ 30  0.2 two_random 3000     0.024         0.898      -0.015     0.000           0.785
+  8  0.5 two_random 2895     0.277         0.825       0.114     0.170           0.657
+ 15  0.5 two_random 2999     0.137         0.885       0.075     0.079           0.875
+ 30  0.5 two_random 3000     0.085         0.919       0.032     0.017           0.986
+
+C. power_plan(): n for 80 % power, checked with 10000 new replicates
+ design                      params  n power_plan power_new_data   mcse power_at_n_minus_1
+  welch delta=1 sd1=1 sd2=2 ratio=1 41      0.805          0.803 0.0040              0.793
+  welch delta=1 sd1=1 sd2=3 ratio=2 43      0.800          0.797 0.0040              0.788
+   yuen           d=0.8 dist=normal 29      0.803          0.798 0.0040              0.782
+   yuen               d=0.8 dist=t3 16      0.831          0.822 0.0038              0.793
+ twoway      f=0.4 a=2 b=3 effect=A  9      0.819          0.822 0.0038              0.774
+ twoway     f=0.4 a=2 b=3 effect=AB 11      0.814          0.814 0.0039              0.773
+ twoway     f=0.25 a=3 b=3 effect=B 18      0.809          0.813 0.0039              0.793

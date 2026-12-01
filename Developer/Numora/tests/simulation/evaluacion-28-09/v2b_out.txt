@@ -1,0 +1,37 @@
+
+== (b) k=2, 3 respuestas primarias ==
+semilla 1 
+  Parameter Estimate   CI_low CI_high Conf_level  P_value    P_adj Family_size
+1        y1  1.90449  0.23694  3.5720       0.95 0.032366 0.097097           3
+2        y2 -0.98199 -3.06311  1.0991       0.95 0.272825 0.545650           3
+3        y3 -0.63911 -2.68363  1.4054       0.95 0.420833 0.545650           3
+interpretation_text(): La diferencia estimada es positiva, y el intervalo de confianza del 95 % excluye el cero bajo el modelo especificado (0,24 a 3,57). 
+letras y1:
+  Group    Mean Letter
+1   ctl 0.07921      a
+2   trt 1.98370      a
+n=3+3, 3 respuestas: IC excluye 0 en 778 casos; de ellos P_adj >= 0.05 en 459 ( 59 % )
+
+== (c) BMP de ejemplo, con y sin celulosa ==
+estado: ok  referencia:  pos: Celulosa 
+-- con celulosa --
+   Parameter k        Test Statistic    P_value      P_adj Estimate CI_low CI_high
+1    bmp_net 3 welch_anova    134.82 2.1818e-04 2.1818e-04       NA     NA      NA
+2 vs_removal 3 welch_anova    379.06 2.8407e-05 5.6814e-05       NA     NA      NA
+   Parameter          Contrast  Estimate   CI_low  CI_high P_adjusted       Method
+1    bmp_net Lodo A − Celulosa  -70.5000  -94.885 -46.1146 1.1781e-03 Games-Howell
+2    bmp_net Lodo B − Celulosa -124.6333 -149.736 -99.5302 1.4670e-04 Games-Howell
+3    bmp_net   Lodo B − Lodo A  -54.1333  -77.626 -30.6403 2.6945e-03 Games-Howell
+4 vs_removal Lodo A − Celulosa  -30.9333  -35.759 -26.1081 6.5020e-05 Games-Howell
+5 vs_removal Lodo B − Celulosa  -38.8000  -43.926 -33.6744 3.8551e-05 Games-Howell
+6 vs_removal   Lodo B − Lodo A   -7.8667  -13.087  -2.6468 1.2794e-02 Games-Howell
+-- sin celulosa --
+   Parameter k    Test Statistic   P_value     P_adj Estimate  CI_low  CI_high
+1    bmp_net 2 welch_t   -8.2365 0.0012176 0.0024351 -54.1333 -72.427 -35.8397
+2 vs_removal 2 welch_t   -5.3930 0.0058625 0.0058625  -7.8667 -11.931  -3.8027
+
+qtukey(0.95,k,df)/sqrt(2) frente a qt(0.975,df):
+df= 2.5  k=2 3.575  k=3 4.776  k=4 5.559  (k=3/k=2 = 1.336, k=4/k=3 = 1.164)
+df= 4.0  k=2 2.776  k=3 3.564  k=4 4.071  (k=3/k=2 = 1.284, k=4/k=3 = 1.142)
+df= 6.0  k=2 2.447  k=3 3.068  k=4 3.462  (k=3/k=2 = 1.254, k=4/k=3 = 1.128)
+df=10.0  k=2 2.228  k=3 2.741  k=4 3.059  (k=3/k=2 = 1.230, k=4/k=3 = 1.116)

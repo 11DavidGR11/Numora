@@ -1,0 +1,13 @@
+"botella","experimento","material","tipo","BMP (NmL CH4/g SV)","CH4 neto (NmL)","CH4 bruto (NmL)","eliminacion SV (%)","B0 (NmL/g SV)","k (1/d)","S/I"
+"B01","BMP-SYN-01","Celulosa","control",359.3,179.6,229.2,89.8,369.4,0.351,2
+"B02","BMP-SYN-01","Celulosa","control",334.3,167.1,210.3,91.1,345.9,0.346,2
+"B03","BMP-SYN-01","Celulosa","control",344.7,172.4,215.7,91.1,352.5,0.347,2
+"B04","BMP-SYN-01","Lodo A","sustrato",273.6,136.8,184.2,56.5,289.5,0.23,2
+"B05","BMP-SYN-01","Lodo A","sustrato",298.8,149.4,192.9,57.4,302.8,0.226,2
+"B06","BMP-SYN-01","Lodo A","sustrato",293.7,146.9,189.8,57.9,295.8,0.214,2
+"B07","BMP-SYN-01","Lodo B","sustrato",259.8,129.9,176.4,47.9,263.7,0.197,2
+"B08","BMP-SYN-01","Lodo B","sustrato",233.5,116.7,159.5,46.6,238.2,0.171,2
+"B09","BMP-SYN-01","Lodo B","sustrato",234.8,117.4,167.1,45.6,246.6,0.176,2
+"B10","BMP-SYN-01","Paja","sustrato",234.4,117.2,159.7,43.5,246.4,0.121,2
+"B11","BMP-SYN-01","Paja","sustrato",257.5,128.7,174.9,38.2,261.5,0.114,2
+"B12","BMP-SYN-01","Paja","sustrato",257.2,128.6,172.4,40.3,262.1,0.118,2

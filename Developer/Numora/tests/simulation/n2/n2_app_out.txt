@@ -1,0 +1,117 @@
+N2: Numora 2.4.0 (two_way_anova), tasa de rechazo con alfa = 0,05, 4000 réplicas por escenario
+(sin efecto: error de tipo I, de 0,043 a 0,057 es compatible con 0,05; POT: potencia)
+
+-- 2x2 n=2 -- prueba usada: welch_james 0, classical 4000 
+             A     B  A:B
+app 2.4.0 0.05 0.048 0.05
+clasica   0.05 0.048 0.05
+-- 2x2 n=3 -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.037 0.037 0.031
+clasica   0.053 0.052 0.045
+-- 2x2 n=5 -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.041 0.048 0.041
+clasica   0.047 0.055 0.047
+-- 2x2 n=10 -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.048 0.048 0.045
+clasica   0.050 0.049 0.046
+-- 2x2 n=2,3,4,6 -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.047 0.044 0.048
+clasica   0.052 0.050 0.050
+-- 2x3 n=3 -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.040 0.032 0.032
+clasica   0.053 0.057 0.050
+-- 2x3 n=4 -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.040 0.043 0.039
+clasica   0.046 0.052 0.052
+-- 3x3 n=3 -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.029 0.033 0.028
+clasica   0.043 0.052 0.051
+-- 3x3 n=5 -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.047 0.041 0.044
+clasica   0.051 0.046 0.054
+-- 2x2 n=2 DE3 -- prueba usada: welch_james 0, classical 4000 
+              A     B   A:B
+app 2.4.0 0.078 0.081 0.086
+clasica   0.078 0.081 0.086
+-- 2x2 n=3 DE3 -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.055 0.057 0.053
+clasica   0.086 0.080 0.080
+-- 2x2 n=2,3,4,6 DE3 en 2 -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.088 0.096 0.097
+clasica   0.118 0.157 0.217
+-- 2x2 n=2,3,4,6 DE3 en 6 -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.040 0.044 0.042
+clasica   0.028 0.023 0.012
+-- 2x3 n=3 DE3 -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.051 0.047 0.044
+clasica   0.076 0.088 0.085
+-- 3x3 n=3 DE3 -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.040 0.046 0.048
+clasica   0.078 0.082 0.096
+-- 2x2 n=6 DE3 -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.053 0.045 0.052
+clasica   0.069 0.058 0.065
+-- 2x3 n=2 -- prueba usada: welch_james 0, classical 4000 
+              A     B   A:B
+app 2.4.0 0.046 0.052 0.046
+clasica   0.046 0.052 0.046
+-- 3x3 n=2 -- prueba usada: welch_james 0, classical 4000 
+             A     B   A:B
+app 2.4.0 0.05 0.052 0.051
+clasica   0.05 0.052 0.051
+-- 2x2 n=2,2,3,3 -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.030 0.029 0.029
+clasica   0.049 0.050 0.044
+-- 2x3 n=2 DE3 -- prueba usada: welch_james 0, classical 4000 
+              A     B   A:B
+app 2.4.0 0.077 0.094 0.092
+clasica   0.077 0.094 0.092
+-- POT 2x3 n=2 (1,5) -- prueba usada: welch_james 0, classical 4000 
+              A    B   A:B
+app 2.4.0 0.817 0.13 0.122
+clasica   0.817 0.13 0.122
+-- POT 2x2 n=2 (1,5) -- prueba usada: welch_james 0, classical 4000 
+              A     B   A:B
+app 2.4.0 0.668 0.138 0.135
+clasica   0.668 0.138 0.135
+-- POT 2x2 n=3 (1,5) -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.875 0.158 0.169
+clasica   0.927 0.207 0.218
+-- POT 2x3 n=3 (1,5) -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.961 0.126 0.127
+clasica   0.975 0.201 0.212
+-- POT 2x2 n=5 (1,2) -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.960 0.228 0.226
+clasica   0.966 0.246 0.245
+-- POT 3x3 n=3 (1,5) -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.639 0.099 0.115
+clasica   0.762 0.154 0.196
+-- POT-AB 2x2 n=3 (2) -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.036 0.030 0.789
+clasica   0.055 0.046 0.860
+-- POT-AB 2x3 n=3 (2) -- prueba usada: welch_james 4000, classical 0 
+              A     B   A:B
+app 2.4.0 0.033 0.027 0.615
+clasica   0.048 0.046 0.771
+
+Tiempo: 2.4 mins 

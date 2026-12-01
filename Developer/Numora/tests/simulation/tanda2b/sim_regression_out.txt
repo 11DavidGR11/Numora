@@ -1,0 +1,19 @@
+Tanda 2b - regresión múltiple (regression_analysis), alfa = 0,05
+4000 réplicas por escenario.
+tipo I: p de x2 (nulo) < 0,05, sin ajustar y ajustado (Holm entre términos);
+cob. x1/x3: el IC de la app (nivel de Bonferroni 1 - 0,05/3) contiene el valor;
+cob. x1 95: IC al 95 % sin ajustar; est. x1: IC estandarizado de la app
+(condicionado a las DE de la muestra: aproximado); VIF>5: avisos de colinealidad.
+
+Escenario                       tipo I  ajust.  cob. x1 cob.x1 95  cob. x3  est. x1   VIF>5
+n12 independientes               0.051   0.030    0.984     0.946    0.982    0.993   0.002
+n20 independientes               0.048   0.033    0.985     0.950    0.986    0.995   0.000
+n40 independientes               0.048   0.043    0.987     0.953    0.981    0.996   0.000
+n20 rho 0,8                      0.053   0.029    0.980     0.946    0.980    0.984   0.445
+n20 rho 0,95                     0.050   0.018    0.982     0.950    0.983    0.983   1.000
+n40 rho 0,95                     0.054   0.021    0.983     0.952    0.981    0.984   1.000
+n18 con factor de 3 niveles      0.051   0.020    0.988     0.953    0.987    0.994   0.000
+n20 heterocedástico             0.053   0.029    0.910     0.824    0.984    0.960   0.000
+n40 heterocedástico             0.046   0.035    0.899     0.824    0.984    0.958   0.000
+
+Tiempo: 0.4 min

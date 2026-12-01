@@ -1,0 +1,90 @@
+# Pruebas de Numora en Linux (GitHub Actions), SOLO A MANO.
+#
+# Cómo lanzarlo: en GitHub, pestaña «Actions» › «Pruebas de Numora» › botón
+# «Run workflow» (elige la rama y pulsa el botón verde). No se lanza nunca
+# solo: ni al subir cambios, ni en las pull requests, ni por horario.
+#
+# Coste: nada. En un repositorio privado los minutos de GitHub Actions en Linux
+# se descuentan de los minutos gratuitos del mes de la cuenta (2000 en el plan
+# Free), y una ejecución tarda unos 15-25 minutos la primera vez (casi todo es
+# instalar R y los paquetes; después salen de la caché y baja a unos 5-10).
+# Mientras no se pasen esos minutos gratuitos no se cobra nada; en un
+# repositorio público son gratuitos siempre.
+#
+# Qué hace: instala R, los paquetes de Numora/R/deps.R y los que usan las
+# pruebas y las tandas de ampliación (testthat, WRS2, PMCMRplus, emmeans,
+# effectsize, MBESS, NADA, BayesFactor y rstatix; la aplicación funciona sin
+# ellos), ejecuta
+#   Rscript Developer/Numora/tests/run_tests.R
+# y sube el registro como artefacto («registro-pruebas-numora»).
+# Solo descarga Numora/ y Developer/Numora/ del repositorio.
+
+name: Pruebas de Numora
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+      TZ: Europe/Madrid
+    steps:
+      - name: Descargar Numora y sus pruebas
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            Numora
+            Developer/Numora
+          sparse-checkout-cone-mode: true
+
+      - name: Instalar R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.5"
+          use-public-rspm: true
+
+      - name: Bibliotecas del sistema (GMP y MPFR para PMCMRplus y BayesFactor)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tzdata libgmp-dev libmpfr-dev libglpk-dev
+
+      - name: Caché de los paquetes de R
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.R_LIBS_USER }}
+          key: r-numora-${{ runner.os }}-${{ hashFiles('Numora/R/deps.R', 'Numora/R/DESCRIPTION') }}
+
+      - name: Instalar los paquetes de Numora y los de las pruebas
+        run: |
+          Rscript -e 'd <- new.env(); source("Numora/R/deps.R", local = d, encoding = "UTF-8")' \
+                  -e 'extra <- c("testthat", "nlme", "WRS2", "PMCMRplus", "emmeans", "effectsize", "MBESS", "NADA", "BayesFactor", "rstatix")' \
+                  -e 'pk <- unique(c(d$REQUIRED_PACKAGES, extra))' \
+                  -e 'falta <- pk[!vapply(pk, requireNamespace, logical(1), quietly = TRUE)]' \
+                  -e 'if (length(falta)) install.packages(falta)' \
+                  -e 'p <- d$dependency_problems(); if (nrow(p)) { print(p); quit(status = 1) }' \
+                  -e 'no <- pk[!vapply(pk, requireNamespace, logical(1), quietly = TRUE)]; if (length(no)) cat("No instalados:", no, "\n")'
+
+      - name: Versiones de R y de los paquetes
+        run: Rscript Developer/Numora/herramientas/versiones.R
+
+      - name: Ejecutar las pruebas
+        run: |
+          set -o pipefail
+          Rscript Developer/Numora/tests/run_tests.R 2>&1 | tee registro-pruebas.txt
+
+      - name: Subir el registro
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: registro-pruebas-numora
+          path: |
+            registro-pruebas.txt
+            Numora/R/versiones_paquetes.tsv
+          retention-days: 30

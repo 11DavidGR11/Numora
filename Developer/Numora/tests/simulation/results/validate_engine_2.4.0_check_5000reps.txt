@@ -1,0 +1,151 @@
+Numora 2.4.0 -- simulation study, 5000 replicates per scenario (8 scenarios)
+(Re-run of the scenarios outside their target at 1000 replicates; chunks 1-20 are the same data as the 1000-replicate run.)
+R 4.6.1, 24 processes, chunks of 50, seed 20260929 + 7919 * scenario + chunk
+
+One factor (S01-S23), same layout as the 2.0.0 run
+ Sc  Truth  Estimand Test          Reject Cover Bias   FWER  SimCov Pooled Flag                 
+ S04 null   mean     welch_t       0.055  0.945 -0.009              0.214                       
+ S04 null   trimmed  yuen          0.057  0.943 -0.007              0.214                       
+ S04 null   rank     mann_whitney  0.124  0.876 -0.008              0.214  type I coverage      
+ S13 null   mean     welch_anova   0.053               0.052 0.948  0.164                       
+ S13 null   trimmed  trimmed_anova 0.071               0.060 0.940  0.164                       
+ S13 null   rank     kruskal       0.100               0.086 0.914  0.164  type I FWER sim. cov.
+ S21 null   mean     welch_anova   0.069               0.076 0.924  0.053  FWER sim. cov.       
+ S21 null   trimmed  trimmed_anova 0.073               0.058 0.942  0.053                       
+ S21 null   rank     kruskal       0.041               0.023        0.053                       
+ S22 null   mean     welch_anova   0.076               0.080 0.920  0.161  type I FWER sim. cov.
+ S22 null   trimmed  trimmed_anova 0.084               0.067 0.933  0.161  type I               
+ S22 null   rank     kruskal       0.082               0.053        0.161  type I               
+ S23 effect mean     welch_anova   0.475                     0.939  0.570                       
+ S23 effect trimmed  trimmed_anova 0.422                     0.963  0.570                       
+ S23 effect rank     kruskal       0.493                            0.570                       
+
+Reject: type I error (null) or power (effect). Cover: coverage of the 95% CI (k = 2).
+FWER / SimCov: familywise error and simultaneous coverage of the pairwise comparisons (k > 2).
+Flag: outside Bradley's band (as in 2.0.0). 6 of 15 rows flagged.
+
+All results with their targets. Verdict: OK within 2 Monte Carlo SE of the target; LIBERAL / LOW outside on the wrong side;
+conservative outside on the safe side (one-sided targets have no conservative side).
+
+ Scenario Item                                                                                Expected           Value  MCSE  R     Verdict      Note
+ S04      mean (welch_t)                                                                      type I (0.05)      0.055  0.003  5000 OK               
+ S04      mean (welch_t) 95% CI                                                               coverage (0.95)    0.945  0.003  5000 OK               
+ S04      trimmed (yuen)                                                                      type I (0.05)      0.057  0.003  5000 LIBERAL          
+ S04      trimmed (yuen) 95% CI                                                               coverage (0.95)    0.943  0.003  5000 LOW              
+ S04      rank (mann_whitney)                                                                 type I (0.05)      0.124  0.003  5000 LIBERAL          
+ S04      rank (mann_whitney) 95% CI                                                          coverage (0.95)    0.876  0.003  5000 LOW              
+ S04      Student t (reference)                                                               info               0.214         5000                  
+ S13      mean (welch_anova)                                                                  type I (0.05)      0.053  0.003  5000 OK               
+ S13      mean pairs                                                                          FWER (<= 0.05)     0.052  0.003  5000 OK               
+ S13      mean pairs                                                                          coverage (>= 0.95) 0.948  0.003  5000 OK               
+ S13      trimmed (trimmed_anova)                                                             type I (0.05)      0.071  0.003  5000 LIBERAL          
+ S13      trimmed pairs                                                                       FWER (<= 0.05)     0.060  0.003  5000 LIBERAL          
+ S13      trimmed pairs                                                                       coverage (>= 0.95) 0.940  0.003  5000 LOW              
+ S13      rank (kruskal)                                                                      type I (0.05)      0.100  0.003  5000 LIBERAL          
+ S13      rank pairs                                                                          FWER (<= 0.05)     0.086  0.003  5000 LIBERAL          
+ S13      rank pairs                                                                          coverage (>= 0.95) 0.914  0.003  5000 LOW              
+ S13      classical ANOVA (reference)                                                         info               0.164         5000                  
+ S21      mean (welch_anova)                                                                  type I (0.05)      0.069  0.003  5000 LIBERAL          
+ S21      mean pairs                                                                          FWER (<= 0.05)     0.076  0.003  5000 LIBERAL          
+ S21      mean pairs                                                                          coverage (>= 0.95) 0.924  0.003  5000 LOW              
+ S21      trimmed (trimmed_anova)                                                             type I (0.05)      0.073  0.003  5000 LIBERAL          
+ S21      trimmed pairs                                                                       FWER (<= 0.05)     0.058  0.003  5000 LIBERAL          
+ S21      trimmed pairs                                                                       coverage (>= 0.95) 0.942  0.003  5000 LOW              
+ S21      rank (kruskal)                                                                      type I (0.05)      0.041  0.003  5000 conservative     
+ S21      rank pairs                                                                          FWER (<= 0.05)     0.023  0.003  5000 OK               
+ S21      classical ANOVA (reference)                                                         info               0.053         5000                  
+ S22      mean (welch_anova)                                                                  type I (0.05)      0.076  0.003  5000 LIBERAL          
+ S22      mean pairs                                                                          FWER (<= 0.05)     0.080  0.003  5000 LIBERAL          
+ S22      mean pairs                                                                          coverage (>= 0.95) 0.920  0.003  5000 LOW              
+ S22      trimmed (trimmed_anova)                                                             type I (0.05)      0.084  0.003  5000 LIBERAL          
+ S22      trimmed pairs                                                                       FWER (<= 0.05)     0.067  0.003  5000 LIBERAL          
+ S22      trimmed pairs                                                                       coverage (>= 0.95) 0.933  0.003  5000 LOW              
+ S22      rank (kruskal)                                                                      type I (0.05)      0.082  0.003  5000 LIBERAL          
+ S22      rank pairs                                                                          FWER (<= 0.05)     0.053  0.003  5000 OK               
+ S22      classical ANOVA (reference)                                                         info               0.161         5000                  
+ S23      mean (welch_anova)                                                                  power              0.475         5000                  
+ S23      mean pairs                                                                          coverage (>= 0.95) 0.939  0.003  5000 LOW              
+ S23      trimmed (trimmed_anova)                                                             power              0.422         5000                  
+ S23      trimmed pairs                                                                       coverage (>= 0.95) 0.963  0.003  5000 OK               
+ S23      rank (kruskal)                                                                      power              0.493         5000                  
+ S23      classical ANOVA (reference)                                                         info               0.570         5000                  
+ S34      Welch CI of the difference                                                          coverage (0.95)    0.965  0.003  5000 conservative     
+ S34      d_av CI                                                                             coverage (0.95)    0.961  0.003  5000 conservative     
+ S34      d_av relative bias                                                                  info               -0.007        5000                  
+ S34      d_av CI excludes 0 != Welch p < 0.05                                                count (0)          0             5000 OK               
+ S34      PS CI                                                                               coverage (0.95)    0.928  0.003  5000 LOW              
+ S34      Hodges-Lehmann CI: not estimable at 95 % (min. p 0.1)                               info               1.000         5000                  
+ S34      Hedges' g CI                                                                        coverage (0.95)    0.947  0.003  5000 OK               
+ S34      Hedges' g relative bias                                                             info               0.005         5000                  
+ S39      d_av, Games-Howell level - per pair                                                 coverage (>= 0.95) 0.990  0.001 30000 OK               
+ S39      d_av, Games-Howell level - simultaneous                                             coverage (>= 0.95) 0.945  0.003  5000 OK               
+ S39      d_av CI excludes 0 != Games-Howell significant                                      count (0)          0            30000 OK               
+ S39      PS, Bonferroni (Mann-Whitney + Holm) - per pair                                     coverage (>= 0.95) 0.994  0.001 30000 OK               
+ S39      PS, Bonferroni (Mann-Whitney + Holm) - simultaneous                                 coverage (>= 0.95) 0.965  0.003  5000 OK               
+ S39      PS, Bonferroni (Mann-Whitney + Holm) - CI excludes null != Holm significant (pairs) info               0.000        30000                  
+ S40      d_av, Games-Howell level - per pair                                                 coverage (>= 0.95) 0.980  0.002 15000 OK               
+ S40      d_av, Games-Howell level - simultaneous                                             coverage (>= 0.95) 0.948  0.003  5000 OK               
+ S40      d_av CI excludes 0 != Games-Howell significant                                      count (0)          0            15000 OK               
+ S40      AKP, Bonferroni (Yuen + Holm) - per pair                                            coverage (>= 0.95) 0.983  0.002 15000 OK               
+ S40      AKP, Bonferroni (Yuen + Holm) - simultaneous                                        coverage (>= 0.95) 0.954  0.003  5000 OK               
+ S40      AKP, Bonferroni (Yuen + Holm) - CI excludes null != Holm significant (pairs)        info               1386         15000                  
+ S40      PS, Bonferroni (Mann-Whitney + Holm) - per pair                                     coverage (>= 0.95) 0.987  0.002 15000 OK               
+ S40      PS, Bonferroni (Mann-Whitney + Holm) - simultaneous                                 coverage (>= 0.95) 0.965  0.003  5000 OK               
+ S40      PS, Bonferroni (Mann-Whitney + Holm) - CI excludes null != Holm significant (pairs) info               240          15000                  
+
+50 results with a target: 22 OK, 3 conservative, 25 outside on the wrong side.
+Outside on the wrong side:
+ Scenario Description                                      
+ S04      normal, small group with large SD (8 vs 24), null
+ S04      normal, small group with large SD (8 vs 24), null
+ S04      normal, small group with large SD (8 vs 24), null
+ S04      normal, small group with large SD (8 vs 24), null
+ S13      normal, k = 3, n 6/12/18 with SD 3/2/1, null     
+ S13      normal, k = 3, n 6/12/18 with SD 3/2/1, null     
+ S13      normal, k = 3, n 6/12/18 with SD 3/2/1, null     
+ S13      normal, k = 3, n 6/12/18 with SD 3/2/1, null     
+ S13      normal, k = 3, n 6/12/18 with SD 3/2/1, null     
+ S13      normal, k = 3, n 6/12/18 with SD 3/2/1, null     
+ S21      normal, k = 4, n 3/5/8/12, SD 1, null            
+ S21      normal, k = 4, n 3/5/8/12, SD 1, null            
+ S21      normal, k = 4, n 3/5/8/12, SD 1, null            
+ S21      normal, k = 4, n 3/5/8/12, SD 1, null            
+ S21      normal, k = 4, n 3/5/8/12, SD 1, null            
+ S21      normal, k = 4, n 3/5/8/12, SD 1, null            
+ S22      normal, k = 4, n 3/5/8/12, SD 2/1.5/1/1, null    
+ S22      normal, k = 4, n 3/5/8/12, SD 2/1.5/1/1, null    
+ S22      normal, k = 4, n 3/5/8/12, SD 2/1.5/1/1, null    
+ S22      normal, k = 4, n 3/5/8/12, SD 2/1.5/1/1, null    
+ S22      normal, k = 4, n 3/5/8/12, SD 2/1.5/1/1, null    
+ S22      normal, k = 4, n 3/5/8/12, SD 2/1.5/1/1, null    
+ S22      normal, k = 4, n 3/5/8/12, SD 2/1.5/1/1, null    
+ S23      normal, k = 4, n 4/6/8/10, shifts 0/0.5/1/1.5    
+ S34      2 groups 3 + 3, SD 1, shift 1                    
+ Item                       Value  Target Verdict
+ trimmed (yuen)             0.0568 0.05   LIBERAL
+ trimmed (yuen) 95% CI      0.9432 0.95   LOW    
+ rank (mann_whitney)        0.1238 0.05   LIBERAL
+ rank (mann_whitney) 95% CI 0.8762 0.95   LOW    
+ trimmed (trimmed_anova)    0.0706 0.05   LIBERAL
+ trimmed pairs              0.0600 0.05   LIBERAL
+ trimmed pairs              0.9400 0.95   LOW    
+ rank (kruskal)             0.1004 0.05   LIBERAL
+ rank pairs                 0.0864 0.05   LIBERAL
+ rank pairs                 0.9136 0.95   LOW    
+ mean (welch_anova)         0.0686 0.05   LIBERAL
+ mean pairs                 0.0756 0.05   LIBERAL
+ mean pairs                 0.9244 0.95   LOW    
+ trimmed (trimmed_anova)    0.0730 0.05   LIBERAL
+ trimmed pairs              0.0584 0.05   LIBERAL
+ trimmed pairs              0.9416 0.95   LOW    
+ mean (welch_anova)         0.0762 0.05   LIBERAL
+ mean pairs                 0.0804 0.05   LIBERAL
+ mean pairs                 0.9196 0.95   LOW    
+ trimmed (trimmed_anova)    0.0840 0.05   LIBERAL
+ trimmed pairs              0.0668 0.05   LIBERAL
+ trimmed pairs              0.9332 0.95   LOW    
+ rank (kruskal)             0.0818 0.05   LIBERAL
+ mean pairs                 0.9390 0.95   LOW    
+ PS CI                      0.9278 0.95   LOW    
+
+Elapsed: 11.3 min.

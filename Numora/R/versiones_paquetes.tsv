@@ -1,0 +1,16 @@
+paquete	version_instalada	version_minima	tipo
+R	4.6.1	4.2.0	necesario
+shiny	1.14.0	1.7.0	necesario
+bslib	0.12.0	0.6.0	necesario
+DT	0.34.0	0.4	necesario
+ggplot2	4.0.3	3.4.0	necesario
+car	3.1-5		necesario
+multcompView	0.1-12		necesario
+readxl	1.5.0.1		necesario
+openxlsx	4.2.9	4.2.3	necesario
+jsonlite	2.0.0		necesario
+htmltools	0.5.9		necesario
+survival	3.8-6		necesario
+nlme	3.1-169		con R
+httpuv	1.6.17		con shiny
+later	1.4.8		con shiny
